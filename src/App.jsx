@@ -7,20 +7,25 @@ import {
   Cpu,
   Download,
   ExternalLink,
+  Flame,
+  GitBranch,
   Github,
   GraduationCap,
+  Layers,
   Linkedin,
   Mail,
   Pause,
   Play,
+  ShieldCheck,
   Sparkles,
   Terminal
 } from 'lucide-react';
 import {
   CERTIFICATIONS,
-  CONSTELLATION_TILES,
+  CORE_STACK_GRID,
   EDUCATION,
   EXPERIENCE,
+  HERO_CODE_TABS,
   PROFILE,
   PROJECTS,
   SKILL_GROUPS
@@ -33,6 +38,12 @@ import EmailModal from './components/EmailModal';
 gsap.registerPlugin(ScrollTrigger);
 
 const CircuitScene = lazy(() => import('./components/CircuitScene'));
+const CubeCluster3D = lazy(() =>
+  import('./components/Bento3DVisuals').then((m) => ({ default: m.CubeCluster3D }))
+);
+const DottedGlobe3D = lazy(() =>
+  import('./components/Bento3DVisuals').then((m) => ({ default: m.DottedGlobe3D }))
+);
 
 function isWebGLAvailable() {
   try {
@@ -59,25 +70,42 @@ class WebGLErrorBoundary extends Component {
   }
 }
 
+function EclipseRuneSigil({ className = 'h-4 w-4' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={className} aria-hidden="true">
+      <path d="M12 2L17 8L12 13L7 8L12 2Z" />
+      <path d="M12 13L17 18L12 22L7 18L12 13Z" />
+      <path d="M12 2V22" />
+      <path d="M6.5 8.5L17.5 17.5" />
+      <path d="M17.5 8.5L6.5 17.5" />
+    </svg>
+  );
+}
+
 const NAV_ITEMS = [
-  { id: 'about', label: 'About me' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'hub', label: '3D Hub' },
+  { id: 'overview', label: 'Overview' },
+  { id: 'architecture', label: '3D Architecture' },
   { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' }
 ];
 
 export default function App() {
-  const [activeNav, setActiveNav] = useState('about');
+  const [theme, setTheme] = useState('berserk');
+  const [activeNav, setActiveNav] = useState('overview');
+  const [activeCodeTab, setActiveCodeTab] = useState(HERO_CODE_TABS[0].id);
   const [selectedProject, setSelectedProject] = useState(null);
   const [emailModalOpen, setEmailModalOpen] = useState(false);
   const [webglSupported, setWebglSupported] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [motionPaused, setMotionPaused] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   useEffect(() => {
     setWebglSupported(isWebGLAvailable());
@@ -89,7 +117,7 @@ export default function App() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      ['about', 'skills', 'hub', 'projects', 'contact'].forEach((id) => {
+      ['overview', 'architecture', 'projects', 'skills', 'contact'].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
         ScrollTrigger.create({
@@ -106,62 +134,40 @@ export default function App() {
 
   const scrollToSection = (id) => {
     setActiveNav(id);
-    const targetId = id === 'experience' || id === 'education' ? 'about' : id;
-    const el = document.getElementById(targetId);
+    const map = { experience: 'overview', education: 'overview', hub: 'architecture' };
+    const el = document.getElementById(map[id] || id);
     if (el) el.scrollIntoView({ behavior: motionPaused ? 'auto' : 'smooth', block: 'start' });
   };
 
-  const handleConstellationMove = (e) => {
-    if (motionPaused) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    setTilt({ rx: -y * 12, ry: x * 14 });
-  };
+  const currentTab = HERO_CODE_TABS.find((t) => t.id === activeCodeTab) || HERO_CODE_TABS[0];
+  const isBerserk = theme === 'berserk';
 
-  const fallback3D = (
+  const fallback3DCircuit = (
     <StaticCircuitFallback activeSection={activeNav} onSelectSection={scrollToSection} />
   );
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#030014] text-slate-100">
-      <StarfieldBlackHoleCanvas paused={motionPaused} />
-
-      {/* Cosmic Black-Hole Horizon Glow (Inspired by Uploaded Space Portfolio) */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[540px] overflow-hidden">
-        <div
-          className="mx-auto -mt-56 h-[440px] w-[min(920px,130vw)] rounded-full opacity-80 blur-2xl"
-          style={{
-            background:
-              'radial-gradient(ellipse at center, rgba(255,255,255,0.85) 0%, rgba(168,85,247,0.75) 26%, rgba(112,66,248,0.45) 48%, rgba(0,216,255,0.18) 66%, transparent 76%)'
-          }}
-        />
-        <div className="mx-auto -mt-44 h-44 w-56 rounded-full bg-[#030014] shadow-[0_0_90px_30px_rgba(168,85,247,0.55)]" />
-      </div>
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--bg-void)] text-slate-100">
+      <StarfieldBlackHoleCanvas paused={motionPaused} theme={theme} />
 
       <a
         href="#hero-title"
-        className="fixed -top-24 left-4 z-50 rounded-lg bg-[#00d8ff] px-4 py-2 font-mono text-xs font-bold text-[#030014] focus:top-4"
+        className="fixed -top-24 left-4 z-50 rounded-lg bg-white px-4 py-2 font-mono text-xs font-bold text-black focus:top-4"
       >
         Skip to main content
       </a>
 
-      {/* Glass Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-[#7042f8]/20 bg-[#030014]/65 backdrop-blur-lg">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      {/* Floating Top Bar */}
+      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--card-border)] bg-black/75 px-3.5 py-2 backdrop-blur-xl">
           <a href="#top" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#a855f7]/50 bg-[#120c2c] font-mono text-xs font-bold text-[#00d8ff] shadow-[0_0_14px_rgba(112,66,248,0.5)]">
+            <span className="eclipse-sphere flex h-8 w-8 items-center justify-center rounded-full border border-[var(--card-border-hover)] font-mono text-[11px] font-bold text-white">
               SCB
             </span>
-            <span className="font-display text-sm font-bold tracking-wide text-white sm:text-base">
-              S Charan Babu
-            </span>
+            <span className="font-display text-sm font-bold text-white">S Charan Babu</span>
           </a>
 
-          <nav
-            aria-label="Primary navigation"
-            className="flex items-center gap-1 rounded-full border border-[#7042f8]/35 bg-[#0a0624]/80 px-2 py-1 backdrop-blur-md"
-          >
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
             {NAV_ITEMS.map((item) => {
               const active = activeNav === item.id;
               return (
@@ -170,10 +176,8 @@ export default function App() {
                   type="button"
                   onClick={() => scrollToSection(item.id)}
                   aria-current={active ? 'location' : undefined}
-                  className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors sm:px-4 ${
-                    active
-                      ? 'bg-[#7042f8]/35 text-white shadow-[0_0_12px_rgba(112,66,248,0.45)]'
-                      : 'text-slate-300 hover:text-white'
+                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                    active ? 'bg-white/10 text-white ring-1 ring-[var(--card-border-hover)]' : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -182,285 +186,372 @@ export default function App() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setTheme((t) => (t === 'berserk' ? 'violet' : 'berserk'))}
+              title="Toggle between Berserk Crimson Eclipse and Cosmic Violet theme"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[var(--card-border)] bg-black/70 px-2.5 py-1 font-mono text-[11px] text-slate-200 hover:border-[var(--card-border-hover)]"
+            >
+              {isBerserk ? (
+                <Flame className="h-3.5 w-3.5 text-red-500" aria-hidden="true" />
+              ) : (
+                <Sparkles className="h-3.5 w-3.5 text-purple-400" aria-hidden="true" />
+              )}
+              <span>{isBerserk ? 'ECLIPSE' : 'COSMIC'}</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setMotionPaused((p) => !p)}
-              className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[#7042f8]/35 bg-[#0d0826] px-2.5 py-1 font-mono text-[11px] text-[#00d8ff] hover:border-[#00d8ff]"
+              className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[var(--card-border)] bg-black/70 px-2.5 py-1 font-mono text-[11px] text-slate-200 hover:border-[var(--card-border-hover)]"
             >
               {motionPaused ? <Play className="h-3 w-3" aria-hidden="true" /> : <Pause className="h-3 w-3" aria-hidden="true" />}
-              <span>{motionPaused ? 'PLAY FX' : 'PAUSE FX'}</span>
+              <span>{motionPaused ? 'PLAY 3D' : 'PAUSE 3D'}</span>
             </button>
+
             <a
-              href={PROFILE.github}
+              href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub profile"
-              className="hidden h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#0d0826] text-slate-200 hover:border-[#00d8ff] sm:inline-flex"
+              className="btn-accent inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold text-white"
             >
-              <Github className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile"
-              className="hidden h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#0d0826] text-slate-200 hover:border-[#00d8ff] sm:inline-flex"
-            >
-              <Linkedin className="h-4 w-4" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Resume</span>
             </a>
           </div>
         </div>
       </header>
 
       <main id="top" className="relative z-10">
-        {/* 1. HERO (Space Black-Hole + Gradient Headline + 3D Floating Tech Constellation) */}
-        <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16" aria-labelledby="hero-title">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#7042f8]/45 bg-[#120b2e]/80 px-3.5 py-1.5 text-xs font-medium text-purple-200 shadow-[0_0_20px_rgba(112,66,248,0.25)]">
-                <Sparkles className="h-3.5 w-3.5 text-[#00d8ff]" aria-hidden="true" />
-                <span>BCA Graduate (2026) · Infrastructure, AI &amp; Data Portfolio</span>
+        {/* 1. HERO: BLACK SUN ECLIPSE + INTERACTIVE CODING TELEMETRY */}
+        <section className="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16" aria-labelledby="hero-title">
+          {/* Concentric Orbital Rings & Glowing Eclipse Sphere */}
+          <div aria-hidden="true" className="pointer-events-none relative mx-auto mb-6 flex justify-center">
+            <div className="absolute -top-10 h-[360px] w-[360px] rounded-full border border-[var(--card-border)] sm:h-[440px] sm:w-[440px]" />
+            <div className="absolute -top-24 h-[480px] w-[480px] rounded-full border border-dashed border-[var(--card-border)] opacity-70 sm:h-[580px] sm:w-[580px]" />
+            <div className="eclipse-sphere h-56 w-56 rounded-full sm:h-72 sm:w-72" />
+          </div>
+
+          <div className="relative -mt-44 text-center sm:-mt-56">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--card-border-hover)] bg-black/85 px-3.5 py-1 font-mono text-[11px] text-slate-200">
+              {isBerserk && <EclipseRuneSigil className="h-3.5 w-3.5 text-red-500" />}
+              <span>BCA GRADUATE 2026 · BENGALURU · 8.22 CGPA</span>
+            </span>
+
+            <h1
+              id="hero-title"
+              tabIndex={-1}
+              className="gradient-text mx-auto mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl"
+            >
+              Engineering Resilient Code, Pipelines &amp; AI.
+            </h1>
+
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              S Charan Babu — building Java/Spring Boot &amp; Node.js backend APIs, CI/CD-gated Docker deployments, and
+              automated Python ML workflows.
+            </p>
+
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => scrollToSection('projects')}
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-white px-5 py-2 text-sm font-semibold text-black hover:bg-slate-200"
+              >
+                <Code2 className="h-4 w-4" aria-hidden="true" />
+                <span>Explore Code &amp; Projects</span>
+              </button>
+              <a
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[var(--card-border-hover)] bg-black/85 px-5 py-2 text-sm font-semibold text-white hover:bg-white/5"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Download Resume</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setEmailModalOpen(true)}
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-white/25 bg-black/75 px-5 py-2 text-sm font-semibold text-white hover:border-[var(--accent-2)]"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>Email Me</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Interactive Coding & Telemetry Dashboard Mockup */}
+          <div className="bento-card mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/75 px-4 py-2.5">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-600" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                <span className="ml-2 font-mono text-[11px] text-slate-400">dev-telemetry // workspace</span>
               </div>
 
-              <h1
-                id="hero-title"
-                tabIndex={-1}
-                className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-6xl"
-              >
-                Providing <span className="gradient-text">the best</span> engineering experience.
-              </h1>
-
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                I&apos;m <strong className="text-white">{PROFILE.name}</strong>, a BCA graduate (8.22 CGPA) in
-                Bengaluru building full-stack platforms, automated CI/CD pipelines, and AI/ML data workflows. Check out
-                my verified deployments, 3D system architecture hub, and skills.
-              </p>
-
-              <div className="mt-7 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('projects')}
-                  className="btn-cosmic inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white"
-                >
-                  <Code2 className="h-4 w-4" aria-hidden="true" />
-                  <span>Explore Projects</span>
-                </button>
-                <a
-                  href={PROFILE.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#7042f8]/45 bg-[#0e0926]/80 px-5 py-2.5 text-sm font-semibold text-white hover:border-[#00d8ff]"
-                >
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>Download Resume</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setEmailModalOpen(true)}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/20 bg-[#0e0926]/60 px-5 py-2.5 text-sm font-semibold text-white hover:border-[#00d8ff]"
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>Email Me</span>
-                </button>
+              <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Select code telemetry view">
+                {HERO_CODE_TABS.map((tab) => {
+                  const selected = tab.id === activeCodeTab;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => setActiveCodeTab(tab.id)}
+                      className={`rounded-md px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                        selected ? 'btn-accent text-white' : 'bg-white/5 text-slate-300 hover:bg-white/10'
+                      }`}
+                    >
+                      {tab.file}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Right Hero: 3D-Tilting Orbital Tech Constellation (Matches Space Portfolio Image) */}
-            <div className="lg:col-span-5">
-              <div
-                onPointerMove={handleConstellationMove}
-                onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
-                className="cosmic-glass relative overflow-hidden rounded-2xl p-6"
-              >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-30"
-                  style={{
-                    backgroundImage:
-                      'radial-gradient(circle at center, rgba(112,66,248,0.45) 0, transparent 62%), linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
-                    backgroundSize: '100% 100%, 34px 34px, 34px 34px'
-                  }}
-                />
-                <div className="relative z-10 mb-4 flex items-center justify-between font-mono text-[11px] text-slate-300">
-                  <span className="text-[#00d8ff]">STACK CONSTELLATION</span>
-                  <span>8.22 CGPA · TOP 5%</span>
+            <div className="grid gap-4 p-4 sm:grid-cols-12 sm:p-5">
+              <div className="space-y-3 sm:col-span-5">
+                <div className="rounded-xl border border-white/10 bg-[var(--bg-inset)] p-3.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] text-slate-400">{currentTab.metricA.label}</span>
+                    <span className="font-mono text-[10px] text-[var(--accent-warm)]">{currentTab.metricA.delta}</span>
+                  </div>
+                  <p className="mt-1 text-2xl font-bold text-white">{currentTab.metricA.value}</p>
+                  <svg viewBox="0 0 220 42" className="mt-2 h-9 w-full" aria-hidden="true">
+                    <path
+                      d="M0,34 L35,28 L72,30 L110,18 L148,22 L185,10 L220,6"
+                      fill="none"
+                      stroke={isBerserk ? '#ef4444' : '#a855f7'}
+                      strokeWidth="2.2"
+                    />
+                    <path
+                      d="M0,34 L35,28 L72,30 L110,18 L148,22 L185,10 L220,6 L220,42 L0,42 Z"
+                      fill={isBerserk ? 'rgba(220,38,38,0.18)' : 'rgba(168,85,247,0.16)'}
+                    />
+                  </svg>
                 </div>
 
-                <div
-                  style={{
-                    transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                    transition: 'transform 160ms ease-out'
-                  }}
-                  className="relative z-10 grid grid-cols-2 gap-2.5 sm:grid-cols-2"
-                >
-                  {CONSTELLATION_TILES.map((tile) => (
-                    <div
-                      key={tile.name}
-                      className="keycap-cosmic flex items-center justify-between rounded-xl px-3.5 py-2.5"
-                    >
-                      <span className="text-xs font-semibold text-white">{tile.name}</span>
-                      <span
-                        className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold"
-                        style={{ color: tile.accent, backgroundColor: 'rgba(255,255,255,0.05)' }}
-                      >
-                        {tile.tag}
+                <div className="rounded-xl border border-white/10 bg-[var(--bg-inset)] p-3.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] text-slate-400">{currentTab.metricB.label}</span>
+                    <span className="font-mono text-[10px] text-[var(--accent-2)]">{currentTab.metricB.delta}</span>
+                  </div>
+                  <p className="mt-1 text-2xl font-bold text-white">{currentTab.metricB.value}</p>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-[var(--bg-inset)] p-4 sm:col-span-7">
+                <p className="mb-2 font-mono text-[11px] text-[var(--accent-2)]">{currentTab.file}</p>
+                <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-slate-200">
+                  {currentTab.code.map((line, i) => (
+                    <div key={i} className="whitespace-nowrap">
+                      <span className="mr-3 select-none text-slate-600">{i + 1}</span>
+                      <span className={line.includes('//') || line.includes('#') ? 'text-[var(--accent-warm)]' : 'text-slate-100'}>
+                        {line}
                       </span>
                     </div>
                   ))}
-                </div>
+                </pre>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 2. PROFESSIONAL SUMMARY, EXPERIENCE & EDUCATION */}
-        <section id="about" className="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="about-heading">
+        {/* 2. PROFESSIONAL SUMMARY, 3D CUBE CLUSTER & 3D DOTTED GLOBE BENTO */}
+        <section id="overview" className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="overview-heading">
           <div className="mb-8">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#00d8ff]">01 // PROFESSIONAL SUMMARY</p>
-            <h2 id="about-heading" className="mt-1 text-3xl font-bold text-white sm:text-4xl">
-              About Me
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-2)]">01 // PROFESSIONAL SUMMARY</p>
+            <h2 id="overview-heading" className="mt-1 text-3xl font-bold text-white sm:text-4xl">
+              About &amp; Engineering Impact
             </h2>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-12">
-            <article className="cosmic-glass rounded-2xl p-6 lg:col-span-7">
-              <h3 className="font-mono text-xs uppercase tracking-wider text-[#a855f7]">EXECUTIVE PROFILE</h3>
+            {/* Executive Summary + NH Internship */}
+            <article className="bento-card rounded-2xl p-6 lg:col-span-7">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-[var(--accent-2)]">EXECUTIVE SUMMARY</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">{PROFILE.summary}</p>
 
-              <div className="mt-6 border-t border-white/10 pt-5">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <h4 className="text-base font-bold text-white">{EXPERIENCE.role}</h4>
-                    <p className="text-xs font-medium text-[#00d8ff]">
-                      {EXPERIENCE.company} · {EXPERIENCE.location}
-                    </p>
+              <div className="mt-6 grid gap-4 border-t border-white/10 pt-5 sm:grid-cols-2">
+                <div className="rounded-xl border border-white/10 bg-[var(--bg-inset)] p-4">
+                  <div className="flex items-center gap-2 font-mono text-xs text-slate-300">
+                    <Terminal className="h-4 w-4 text-[var(--accent-2)]" aria-hidden="true" />
+                    <span>{EXPERIENCE.period}</span>
                   </div>
-                  <span className="rounded-full border border-[#7042f8]/45 bg-[#7042f8]/15 px-3 py-1 font-mono text-xs text-purple-200">
-                    {EXPERIENCE.period}
-                  </span>
+                  <h4 className="mt-2 text-sm font-bold text-white">{EXPERIENCE.role}</h4>
+                  <p className="text-xs text-[var(--accent-2)]">{EXPERIENCE.company}</p>
+                  <p className="mt-2 text-xs text-slate-300">
+                    +20% model predictive accuracy across benchmarks · Top 5% candidate assessment rank.
+                  </p>
                 </div>
-                <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                  {EXPERIENCE.highlights.map((item, idx) => (
-                    <li key={idx} className="flex gap-2">
-                      <Terminal className="mt-0.5 h-4 w-4 shrink-0 text-[#00d8ff]" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+
+                <div className="rounded-xl border border-white/10 bg-[var(--bg-inset)] p-4">
+                  <div className="flex items-center gap-2 font-mono text-xs text-slate-300">
+                    <GraduationCap className="h-4 w-4 text-[var(--accent-2)]" aria-hidden="true" />
+                    <span>{EDUCATION[0].period}</span>
+                  </div>
+                  <h4 className="mt-2 text-sm font-bold text-white">{EDUCATION[0].degree}</h4>
+                  <p className="text-xs text-slate-300">{EDUCATION[0].institution}</p>
+                  <p className="mt-2 font-mono text-xs font-semibold text-[var(--accent-warm)]">{EDUCATION[0].score}</p>
+                </div>
               </div>
             </article>
 
-            <div className="space-y-5 lg:col-span-5">
-              <article className="cosmic-glass rounded-2xl p-6">
-                <h3 className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#00d8ff]">
-                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
-                  <span>EDUCATION</span>
-                </h3>
-                <div className="space-y-4">
-                  {EDUCATION.map((edu) => (
-                    <div key={edu.degree} className="rounded-xl border border-white/10 bg-[#030014]/65 p-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-sm font-bold text-white">{edu.degree}</span>
-                        <span className="font-mono text-xs text-[#00d8ff]">{edu.period}</span>
-                      </div>
-                      <p className="mt-1 text-xs text-slate-300">{edu.institution}</p>
-                      <p className="mt-2 font-mono text-xs font-semibold text-purple-300">{edu.score}</p>
-                    </div>
-                  ))}
-                </div>
-              </article>
+            {/* 3D Isometric Glossy Cube Cluster Bento */}
+            <article className="bento-card flex flex-col justify-between rounded-2xl p-6 lg:col-span-5">
+              <div>
+                <h3 className="text-xl font-bold text-white">Modular Backend &amp; Container Systems</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                  Decoupled microservices, multi-stage Docker builds, and automated JUnit quality gates.
+                </p>
+              </div>
+              <WebGLErrorBoundary fallback={<div className="h-52 rounded-xl border border-white/10 bg-[var(--bg-inset)]" />}>
+                <Suspense fallback={<div className="h-52 rounded-xl border border-white/10 bg-[var(--bg-inset)]" />}>
+                  <CubeCluster3D paused={motionPaused} theme={theme} />
+                </Suspense>
+              </WebGLErrorBoundary>
+              <div className="flex flex-wrap gap-2 font-mono text-[11px] text-slate-200">
+                <span className="inline-flex items-center gap-1 rounded border border-[var(--card-border)] bg-[var(--bg-inset)] px-2.5 py-1">
+                  <Layers className="h-3 w-3 text-[var(--accent-2)]" aria-hidden="true" /> Multi-Stage Docker
+                </span>
+                <span className="inline-flex items-center gap-1 rounded border border-[var(--card-border)] bg-[var(--bg-inset)] px-2.5 py-1">
+                  <ShieldCheck className="h-3 w-3 text-[var(--accent-warm)]" aria-hidden="true" /> JWT &amp; RBAC
+                </span>
+              </div>
+            </article>
+          </div>
 
-              <article className="cosmic-glass rounded-2xl p-6">
-                <h3 className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#a855f7]">
-                  <Award className="h-4 w-4" aria-hidden="true" />
-                  <span>CERTIFICATIONS &amp; HONORS</span>
+          {/* Second Row Bento: 3D Dotted Globe + Certifications */}
+          <div className="mt-6 grid gap-6 lg:grid-cols-12">
+            <article className="bento-card flex flex-col justify-between rounded-2xl p-6 lg:col-span-5">
+              <div>
+                <h3 className="text-xl font-bold text-white">Cloud-Ready Delivery</h3>
+                <p className="mt-1 text-xs text-slate-300">
+                  AWS (EC2, S3), Kubernetes orchestration, Jenkins &amp; GitLab CI automation from Bengaluru, India.
+                </p>
+              </div>
+              <WebGLErrorBoundary fallback={<div className="h-48 rounded-xl border border-white/10 bg-[var(--bg-inset)]" />}>
+                <Suspense fallback={<div className="h-48 rounded-xl border border-white/10 bg-[var(--bg-inset)]" />}>
+                  <DottedGlobe3D paused={motionPaused} theme={theme} />
+                </Suspense>
+              </WebGLErrorBoundary>
+            </article>
+
+            <article className="bento-card flex flex-col justify-between rounded-2xl p-6 lg:col-span-7">
+              <div>
+                <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--accent-2)]">
+                  <Award className="h-4 w-4 text-[var(--accent-warm)]" aria-hidden="true" />
+                  <span>CERTIFICATIONS, HONORS &amp; ACADEMICS</span>
                 </h3>
-                <ul className="space-y-2.5 text-xs text-slate-300">
+                <ul className="mt-4 space-y-3 text-sm text-slate-200">
                   {CERTIFICATIONS.map((c) => (
-                    <li key={c.title} className="flex items-start justify-between gap-3 border-b border-white/10 pb-2 last:border-b-0 last:pb-0">
+                    <li key={c.title} className="flex items-start justify-between gap-4 border-b border-white/10 pb-2.5">
                       <span>{c.title}</span>
-                      <span className="shrink-0 font-mono text-[#00d8ff]">{c.date}</span>
+                      <span className="shrink-0 font-mono text-xs text-[var(--accent-2)]">{c.date}</span>
                     </li>
                   ))}
+                  <li className="flex items-start justify-between gap-4 pb-1">
+                    <span>{EDUCATION[1].degree} — {EDUCATION[1].institution} ({EDUCATION[1].score})</span>
+                    <span className="shrink-0 font-mono text-xs text-[var(--accent-2)]">{EDUCATION[1].period}</span>
+                  </li>
                 </ul>
-              </article>
-            </div>
+              </div>
+
+              {/* 8-Tile Core Stack Matrix */}
+              <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {CORE_STACK_GRID.map((item) => (
+                  <div key={item.name} className="rounded-lg border border-white/10 bg-[var(--bg-inset)] px-3 py-2">
+                    <p className="text-xs font-semibold text-white">{item.name}</p>
+                    <p className="font-mono text-[10px] text-[var(--accent-2)]">{item.role}</p>
+                  </div>
+                ))}
+              </div>
+            </article>
           </div>
         </section>
 
-        {/* 3. INTERACTIVE 3D HARDWARE ARCHITECTURE HUB (Matches Image 1: Isometric 3D Hub) */}
-        <section id="hub" className="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="hub-heading">
+        {/* 3. FUSED 3D HARDWARE ARCHITECTURE HUB */}
+        <section id="architecture" className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="arch-heading">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-[#a855f7]">02 // INTERACTIVE 3D ARCHITECTURE</p>
-              <h2 id="hub-heading" className="mt-1 text-3xl font-bold text-white sm:text-4xl">
-                Developer System Hub
+              <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-2)]">02 // FUSED 3D SYSTEM HUB</p>
+              <h2 id="arch-heading" className="mt-1 text-3xl font-bold text-white sm:text-4xl">
+                Interactive 3D Circuit Board
               </h2>
             </div>
-            <p className="font-mono text-xs text-slate-400">
-              Hover a 3D node to light its cable · Click to jump to section
-            </p>
+            <span className="font-mono text-xs text-slate-400">Hover block to light cable · Click to jump</span>
           </div>
 
-          <div className="cosmic-glass overflow-hidden rounded-2xl">
-            <div className="flex items-center justify-between border-b border-white/10 bg-[#030014]/70 px-4 py-2.5 font-mono text-xs">
-              <span className="flex items-center gap-2 text-[#00d8ff]">
-                <Cpu className="h-4 w-4 text-[#a855f7]" aria-hidden="true" />
-                <span>SCB_CORE // 3D ISOMETRIC CIRCUIT</span>
+          <div className="bento-card overflow-hidden rounded-2xl">
+            <div className="flex items-center justify-between border-b border-white/10 bg-black/80 px-4 py-2.5 font-mono text-xs">
+              <span className="flex items-center gap-2 text-[var(--accent-3)]">
+                <Cpu className="h-4 w-4 text-[var(--accent-2)]" aria-hidden="true" />
+                <span>SCB_PROCESSOR // CONNECTED SYSTEM NODES</span>
               </span>
-              <span className="uppercase text-purple-300">ACTIVE: {activeNav}</span>
+              <span className="uppercase text-[var(--accent-2)]">VIEW: {activeNav}</span>
             </div>
-            <div className="h-[360px] w-full sm:h-[440px]">
+            <div className="h-[360px] w-full sm:h-[430px]">
               {webglSupported ? (
-                <WebGLErrorBoundary fallback={fallback3D}>
-                  <Suspense fallback={fallback3D}>
+                <WebGLErrorBoundary fallback={fallback3DCircuit}>
+                  <Suspense fallback={fallback3DCircuit}>
                     <CircuitScene
                       activeSection={activeNav}
                       onSelectSection={scrollToSection}
                       reducedMotion={motionPaused}
                       compact={isMobile}
+                      theme={theme}
                     />
                   </Suspense>
                 </WebGLErrorBoundary>
               ) : (
-                fallback3D
+                fallback3DCircuit
               )}
             </div>
           </div>
         </section>
 
-        {/* 4. PROJECTS WITH 3D-EFFECT DEVELOPER / CODING VISUALS */}
-        <section id="projects" className="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="projects-heading">
+        {/* 4. PROJECTS: 3D PERSPECTIVE CODING & DEVELOPMENT CARDS */}
+        <section id="projects" className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="projects-heading">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-[#00d8ff]">03 // DEPLOYED SYSTEMS</p>
+              <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-2)]">03 // CODE &amp; DEPLOYMENTS</p>
               <h2 id="projects-heading" className="mt-1 text-3xl font-bold text-white sm:text-4xl">
                 Projects
               </h2>
             </div>
-            <span className="font-mono text-xs text-slate-400">3D CODING PREVIEWS · CLICK TO INSPECT</span>
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400">
+              <GitBranch className="h-3.5 w-3.5 text-[var(--accent-2)]" aria-hidden="true" />
+              <span>Click any project to inspect Problem, Features &amp; Code</span>
+            </span>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
             {PROJECTS.map((project) => (
-              <article key={project.id} className="cosmic-glass group flex flex-col rounded-2xl p-5">
-                {/* 3D-Effect Developer Coding Window Visual */}
-                <div className="code-stage-3d mb-5 overflow-hidden rounded-xl border border-[#7042f8]/30 bg-gradient-to-br from-[#0e092b] via-[#060318] to-[#041824] p-4">
-                  <div className="code-window-3d rounded-lg border border-white/15 bg-[#09061a]/95 p-3.5">
+              <article key={project.id} className="bento-card group flex flex-col rounded-2xl p-5">
+                <div
+                  className={`code-stage-3d mb-5 overflow-hidden rounded-xl border border-[var(--card-border)] p-4 ${
+                    isBerserk
+                      ? 'bg-gradient-to-br from-[#2a080c] via-[#090305] to-[#11080d]'
+                      : 'bg-gradient-to-br from-[#120b34] via-[#060318] to-[#041826]'
+                  }`}
+                >
+                  <div className="code-window-3d rounded-lg border border-white/15 bg-black/85 p-3.5">
                     <div className="mb-2.5 flex items-center justify-between border-b border-white/10 pb-2">
                       <div className="flex items-center gap-1.5">
-                        <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-red-600" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
                       </div>
-                      <span className="font-mono text-[10px] text-[#00d8ff]">{project.codeFile}</span>
+                      <span className="font-mono text-[10px] text-[var(--accent-2)]">{project.codeFile}</span>
                     </div>
-                    <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-purple-200">
+                    <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-slate-200">
                       {project.codeLines.map((line, idx) => (
                         <div key={idx} className="whitespace-nowrap">
                           <span className="mr-2 select-none text-slate-500">{idx + 1}</span>
-                          <span className={idx % 2 === 1 ? 'text-[#2dd4bf]' : 'text-slate-100'}>{line}</span>
+                          <span className={idx % 2 === 1 ? 'text-[var(--accent-warm)]' : 'text-slate-100'}>{line}</span>
                         </div>
                       ))}
                     </pre>
@@ -468,7 +559,7 @@ export default function App() {
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] text-[#00d8ff]">{project.deviceTag}</span>
+                  <span className="font-mono text-[11px] text-[var(--accent-2)]">{project.deviceTag}</span>
                   {project.isPlaceholder && (
                     <span className="rounded bg-amber-400/15 px-2 py-0.5 font-mono text-[10px] text-amber-300">
                       PLACEHOLDER
@@ -477,14 +568,14 @@ export default function App() {
                 </div>
 
                 <h3 className="mt-2 text-xl font-bold text-white">{project.name}</h3>
-                <p className="mt-1 font-mono text-xs text-purple-300">{project.metric}</p>
+                <p className="mt-1 font-mono text-xs text-[var(--accent-warm)]">{project.metric}</p>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-300">{project.summary}</p>
 
                 <ul className="mt-4 flex flex-wrap gap-1.5">
                   {project.techStack.slice(0, 5).map((t) => (
                     <li
                       key={t}
-                      className="rounded border border-white/10 bg-[#030014] px-2 py-0.5 font-mono text-[11px] text-slate-300"
+                      className="rounded border border-white/10 bg-[var(--bg-inset)] px-2 py-0.5 font-mono text-[11px] text-slate-300"
                     >
                       {t}
                     </li>
@@ -494,7 +585,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(project)}
-                  className="btn-cosmic mt-5 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-white"
+                  className="btn-accent mt-5 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-white"
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Open Case Study</span>
@@ -504,10 +595,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* 5. SKILLS (3D Keycap Hardware Tiles) */}
-        <section id="skills" className="mx-auto max-w-6xl px-4 py-14 sm:px-6" aria-labelledby="skills-heading">
+        {/* 5. SKILLS */}
+        <section id="skills" className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="skills-heading">
           <div className="mb-8">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#a855f7]">04 // TECH STACK</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-2)]">04 // TECH STACK</p>
             <h2 id="skills-heading" className="mt-1 text-3xl font-bold text-white sm:text-4xl">
               Skills
             </h2>
@@ -515,8 +606,8 @@ export default function App() {
 
           <div className="grid gap-5 md:grid-cols-3">
             {SKILL_GROUPS.map((group) => (
-              <article key={group.title} className="cosmic-glass rounded-2xl p-5">
-                <h3 className="mb-4 font-mono text-xs uppercase tracking-wider text-[#00d8ff]">
+              <article key={group.title} className="bento-card rounded-2xl p-5">
+                <h3 className="mb-4 font-mono text-xs uppercase tracking-wider text-[var(--accent-2)]">
                   {group.title}
                 </h3>
                 <ul className="flex flex-wrap gap-2">
@@ -536,15 +627,15 @@ export default function App() {
 
         {/* 6. CONTACT */}
         <section id="contact" className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6" aria-labelledby="contact-heading">
-          <div className="cosmic-glass rounded-2xl p-6 sm:p-8">
+          <div className="bento-card rounded-2xl p-6 sm:p-8">
             <div className="mb-6">
-              <p className="font-mono text-xs uppercase tracking-widest text-[#00d8ff]">05 // CONNECT</p>
+              <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-2)]">05 // CONNECT</p>
               <h2 id="contact-heading" className="mt-1 text-3xl font-bold text-white">
                 Contact
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-300">
                 2026 BCA graduate in Bengaluru open to Software Development Engineer (Infrastructure / Backend), AI
-                Engineering, Data Analytics, and Technical Support opportunities.
+                Engineering, Data Analytics, and Technical Support roles.
               </p>
             </div>
 
@@ -552,9 +643,9 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setEmailModalOpen(true)}
-                className="flex min-h-[74px] flex-col justify-center rounded-xl border border-[#7042f8]/45 bg-[#030014]/80 px-4 py-3 text-left hover:border-[#00d8ff]"
+                className="flex min-h-[74px] flex-col justify-center rounded-xl border border-[var(--card-border-hover)] bg-[var(--bg-inset)] px-4 py-3 text-left hover:bg-white/5"
               >
-                <span className="flex items-center gap-2 font-mono text-xs text-[#00d8ff]">
+                <span className="flex items-center gap-2 font-mono text-xs text-[var(--accent-2)]">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>EMAIL</span>
                 </span>
@@ -565,9 +656,9 @@ export default function App() {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[74px] flex-col justify-center rounded-xl border border-white/15 bg-[#030014]/80 px-4 py-3 hover:border-[#00d8ff]"
+                className="flex min-h-[74px] flex-col justify-center rounded-xl border border-white/15 bg-[var(--bg-inset)] px-4 py-3 hover:border-[var(--card-border-hover)]"
               >
-                <span className="flex items-center gap-2 font-mono text-xs text-[#a855f7]">
+                <span className="flex items-center gap-2 font-mono text-xs text-[var(--accent-3)]">
                   <Github className="h-4 w-4" aria-hidden="true" />
                   <span>GITHUB</span>
                 </span>
@@ -578,9 +669,9 @@ export default function App() {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[74px] flex-col justify-center rounded-xl border border-white/15 bg-[#030014]/80 px-4 py-3 hover:border-[#00d8ff]"
+                className="flex min-h-[74px] flex-col justify-center rounded-xl border border-white/15 bg-[var(--bg-inset)] px-4 py-3 hover:border-[var(--card-border-hover)]"
               >
-                <span className="flex items-center gap-2 font-mono text-xs text-[#2dd4bf]">
+                <span className="flex items-center gap-2 font-mono text-xs text-[var(--accent-warm)]">
                   <Linkedin className="h-4 w-4" aria-hidden="true" />
                   <span>LINKEDIN</span>
                 </span>
@@ -591,7 +682,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="relative z-10 border-t border-white/10 bg-[#030014]/90 py-6">
+      <footer className="relative z-10 border-t border-white/10 bg-[var(--bg-void)]/90 py-6">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 font-mono text-xs text-slate-400 sm:px-6">
           <span>S CHARAN BABU // {PROFILE.location.toUpperCase()}</span>
           <span>REACT · THREE FIBER · TAILWIND · GSAP</span>

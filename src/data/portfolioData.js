@@ -2,9 +2,8 @@ export const PROFILE = {
   name: 'S Charan Babu',
   shortCode: 'SCB',
   location: 'Bengaluru, India',
-  headline: 'Providing the best engineering experience.',
   summary:
-    "I'm S Charan Babu, a 2026 BCA graduate (8.22/10.0 CGPA) from Krupanidhi Degree College, Bengaluru, focused on backend infrastructure, full-stack web engineering, AI/ML data pipelines, and data analytics. During my AI Engineering internship at Networkers Home, I engineered automated preprocessing and cross-validation pipelines that boosted predictive accuracy by 20% and ranked in the top 5% of internal engineering assessments. I also build containerized, CI/CD-gated platforms (85%+ JUnit coverage, 100+ concurrent requests, sub-150ms API latency) and won the Best Project Award for cutting processing latency by 30%.",
+    "I'm S Charan Babu, a 2026 BCA graduate (8.22/10.0 CGPA) from Krupanidhi Degree College, Bengaluru, focused on backend infrastructure, full-stack web engineering, AI/ML data pipelines, and data analytics. During my AI Engineering internship at Networkers Home, I engineered automated preprocessing and cross-validation workflows that boosted predictive accuracy by 20% and ranked in the top 5% of internal engineering assessments. I also build containerized, CI/CD-gated platforms (85%+ JUnit coverage, 100+ concurrent requests, sub-150ms API latency) and won the Best Project Award for cutting processing latency by 30%.",
   email: 'scharanbabu9964@gmail.com',
   github: 'https://github.com/scharanbabu9964-cmyk',
   githubHandle: 'github.com/scharanbabu9964-cmyk',
@@ -13,17 +12,49 @@ export const PROFILE = {
   resumeUrl: './S_Charan_Babu_Resume.pdf'
 };
 
-export const CONSTELLATION_TILES = [
-  { name: 'Python', tag: 'PY', accent: '#38bdf8' },
-  { name: 'Java', tag: 'JVM', accent: '#a855f7' },
-  { name: 'Spring Boot', tag: 'BOOT', accent: '#2dd4bf' },
-  { name: 'Docker', tag: 'CTR', accent: '#00d8ff' },
-  { name: 'Kubernetes', tag: 'K8S', accent: '#818cf8' },
-  { name: 'Jenkins', tag: 'CI/CD', accent: '#f472b6' },
-  { name: 'AWS', tag: 'EC2/S3', accent: '#38bdf8' },
-  { name: 'PostgreSQL', tag: 'SQL', accent: '#2dd4bf' },
-  { name: 'React', tag: 'UI', accent: '#a855f7' },
-  { name: 'Redis', tag: 'CACHE', accent: '#00d8ff' }
+export const HERO_CODE_TABS = [
+  {
+    id: 'cicd',
+    file: 'Jenkinsfile · SmartLot',
+    metricA: { label: 'JUnit Coverage Gate', value: '85%+', delta: 'Verified' },
+    metricB: { label: 'Load Benchmark', value: '100+ Reqs', delta: 'Concurrent' },
+    code: [
+      'pipeline {',
+      '  agent { docker { image "maven:3.9-temurin-21" } }',
+      '  stages {',
+      '    stage("Test")  { steps { sh "mvn test jacoco:check" } }',
+      '    stage("Build") { steps { sh "docker build -t smartlot ." } }',
+      '  }',
+      '}'
+    ]
+  },
+  {
+    id: 'docker',
+    file: 'Dockerfile · VisionChef',
+    metricA: { label: 'Upload Latency', value: '<150ms', delta: 'Async' },
+    metricB: { label: 'Auth Security', value: 'JWT + RBAC', delta: 'Multi-Tier' },
+    code: [
+      'FROM node:20-alpine AS build',
+      'WORKDIR /app && COPY package*.json ./ && RUN npm ci',
+      'COPY . . && RUN npm run build',
+      'FROM node:20-alpine AS runtime',
+      'COPY --from=build /app/dist ./dist',
+      'EXPOSE 8080 # Multi-stage container image'
+    ]
+  },
+  {
+    id: 'ml',
+    file: 'pipeline.py · NH Intern',
+    metricA: { label: 'Model Accuracy', value: '+20%', delta: 'Benchmarked' },
+    metricB: { label: 'Assessment Rank', value: 'Top 5%', delta: 'Internal' },
+    code: [
+      'from sklearn.pipeline import Pipeline',
+      'from sklearn.impute import SimpleImputer',
+      'pipe = Pipeline([("imp", SimpleImputer()), ("sc", Scaler())])',
+      'cv = cross_val_score(model, pipe.fit_transform(X), y, cv=5)',
+      '# Automated preprocessing & CV -> +20% accuracy'
+    ]
+  }
 ];
 
 export const PROJECTS = [
@@ -93,7 +124,7 @@ export const PROJECTS = [
     codeFile: 'dataPipeline.js · validator.js',
     codeLines: [
       'const indexMap = buildLookupIndex(records);',
-      '// eliminated redundant O(n^2) scans -> -30% latency',
+      '// eliminated redundant scans -> -30% latency',
       'const verified = validateSchema(payload);',
       '// structured validation -> +20% accuracy'
     ],
@@ -101,7 +132,7 @@ export const PROJECTS = [
     problem:
       'Data retrieval workflows suffered from redundant iterations and unvalidated payloads, creating processing bottlenecks and inconsistent application output.',
     features: [
-      'Led a developer team to design and deploy 3 production-grade web applications in React and JavaScript (ES6+)',
+      'Led a developer team to design and deploy 3 production-grade web applications using React, JavaScript (ES6+), and RESTful API integration',
       'Reduced processing latency by 30% by re-architecting underlying data structures and eliminating redundant iterations',
       'Added structured validation layers improving output accuracy by 20%; won Best Project Award at Krupanidhi Degree College'
     ],
@@ -139,6 +170,17 @@ export const PROJECTS = [
     githubUrl: 'https://github.com/scharanbabu9964-cmyk',
     githubLabel: 'github.com/scharanbabu9964-cmyk (Placeholder)'
   }
+];
+
+export const CORE_STACK_GRID = [
+  { name: 'Java / Spring Boot', role: 'Backend APIs' },
+  { name: 'Python / Scikit-learn', role: 'AI & Data' },
+  { name: 'Docker & Kubernetes', role: 'Containers' },
+  { name: 'Jenkins & GitLab CI', role: 'CI/CD Gates' },
+  { name: 'AWS (EC2, S3)', role: 'Cloud' },
+  { name: 'PostgreSQL & Redis', role: 'Data & Cache' },
+  { name: 'React & JavaScript', role: 'Frontend UI' },
+  { name: 'JUnit & Postman', role: 'Testing' }
 ];
 
 export const SKILL_GROUPS = [

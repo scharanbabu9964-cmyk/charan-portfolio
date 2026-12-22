@@ -71,11 +71,11 @@ export default function EmailModal({ isOpen, onClose }) {
       ref={dialogRef}
       closedby="any"
       aria-labelledby="email-modal-title"
-      className="hw-dialog w-[min(92vw,580px)] rounded-2xl border border-[#00d8ff]/45 bg-[#0b0820] p-0 text-slate-100 shadow-2xl"
+      className="hw-dialog w-[min(92vw,580px)] rounded-2xl border border-[var(--card-border-hover)] bg-[var(--bg-inset)] p-0 text-slate-100 shadow-2xl"
     >
-      <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#7042f8]/25 bg-[#0b0820]/95 px-6 py-4 backdrop-blur">
+      <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[var(--card-border)] bg-[var(--bg-inset)]/95 px-6 py-4 backdrop-blur">
         <div>
-          <p className="font-mono text-xs tracking-wider text-[#00d8ff]">DIRECT COMMS // EMAIL</p>
+          <p className="font-mono text-xs tracking-wider text-[var(--accent-2)]">DIRECT COMMS // EMAIL</p>
           <h1 id="email-modal-title" className="mt-1 text-xl font-bold text-white">
             Message S Charan Babu
           </h1>
@@ -85,7 +85,7 @@ export default function EmailModal({ isOpen, onClose }) {
             type="submit"
             autoFocus
             aria-label="Close email dialog"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#7042f8]/40 bg-[#030014] px-3 py-1.5 font-mono text-xs text-white hover:border-[#00d8ff]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--card-border)] bg-black/70 px-3 py-1.5 font-mono text-xs text-white hover:border-[var(--accent-2)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
             <span>ESC</span>
@@ -94,29 +94,29 @@ export default function EmailModal({ isOpen, onClose }) {
       </div>
 
       <div className="space-y-4 p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#7042f8]/30 bg-[#030014] px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--card-border)] bg-black/60 px-4 py-2.5">
           <div className="text-sm">
-            <span className="mr-2 font-mono text-xs text-[#a855f7]">TO:</span>
+            <span className="mr-2 font-mono text-xs text-[var(--accent-2)]">TO:</span>
             <span className="font-medium">{PROFILE.email}</span>
           </div>
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex min-h-[34px] items-center gap-1.5 rounded border border-[#00d8ff]/50 px-2.5 py-1 font-mono text-xs text-[#00d8ff] hover:bg-[#00d8ff]/10"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded border border-[var(--card-border-hover)] px-2.5 py-1 font-mono text-xs text-[var(--accent-2)] hover:bg-white/5"
           >
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             <span>COPY</span>
           </button>
         </div>
         {copyFeedback && (
-          <p className="font-mono text-xs text-[#2dd4bf]" role="status" aria-live="polite">
+          <p className="font-mono text-xs text-[var(--accent-warm)]" role="status" aria-live="polite">
             {copyFeedback}
           </p>
         )}
 
         <div className="space-y-3">
           <div>
-            <label htmlFor="hw-email-subject" className="mb-1 block font-mono text-xs text-[#a855f7]">
+            <label htmlFor="hw-email-subject" className="mb-1 block font-mono text-xs text-[var(--accent-2)]">
               SUBJECT
             </label>
             <input
@@ -124,11 +124,11 @@ export default function EmailModal({ isOpen, onClose }) {
               type="text"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full rounded-lg border border-[#7042f8]/35 bg-[#030014] px-3.5 py-2 text-sm text-white"
+              className="w-full rounded-lg border border-[var(--card-border)] bg-black/65 px-3.5 py-2 text-sm text-white"
             />
           </div>
           <div>
-            <label htmlFor="hw-email-body" className="mb-1 block font-mono text-xs text-[#a855f7]">
+            <label htmlFor="hw-email-body" className="mb-1 block font-mono text-xs text-[var(--accent-2)]">
               MESSAGE
             </label>
             <textarea
@@ -137,7 +137,7 @@ export default function EmailModal({ isOpen, onClose }) {
               value={body}
               onChange={(e) => setBody(e.target.value)}
               placeholder="Hi Charan, we would like to discuss an SDE, Infrastructure, or Data role..."
-              className="w-full rounded-lg border border-[#7042f8]/35 bg-[#030014] px-3.5 py-2 text-sm text-white"
+              className="w-full rounded-lg border border-[var(--card-border)] bg-black/65 px-3.5 py-2 text-sm text-white"
             />
           </div>
         </div>
@@ -156,13 +156,13 @@ export default function EmailModal({ isOpen, onClose }) {
             href={outlookHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-white/20 bg-[#030014] px-4 py-2 text-sm font-medium text-white hover:border-[#00d8ff]"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-white/20 bg-black/70 px-4 py-2 text-sm font-medium text-white hover:border-[var(--accent-2)]"
           >
             <span>Outlook Web</span>
           </a>
           <a
             href={mailtoHref}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-white/20 bg-[#030014] px-4 py-2 text-sm font-medium text-white hover:border-[#00d8ff]"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-white/20 bg-black/70 px-4 py-2 text-sm font-medium text-white hover:border-[var(--accent-2)]"
           >
             <span>Mail App</span>
           </a>

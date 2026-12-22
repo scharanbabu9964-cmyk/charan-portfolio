@@ -2,11 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-void: #050203;
+  --bg-panel: rgba(12, 5, 7, 0.92);
+  --bg-inset: #070304;
+  --accent-1: #dc2626;
+  --accent-2: #ef4444;
+  --accent-3: #e2e8f0;
+  --accent-warm: #f59e0b;
+  --card-glow: rgba(185, 28, 28, 0.16);
+  --card-border: rgba(220, 38, 38, 0.28);
+  --card-border-hover: rgba(248, 113, 113, 0.62);
+  --focus-ring: #f87171;
+  --keycap-top: #1a0b0f;
+  --keycap-bottom: #090305;
+  --btn-bg-from: #991b1b;
+  --btn-bg-to: #dc2626;
+  --btn-glow: rgba(220, 38, 38, 0.48);
+  --backdrop-tint: rgba(5, 2, 3, 0.88);
+}
+
+html[data-theme='violet'] {
+  --bg-void: #030014;
+  --bg-panel: rgba(8, 5, 22, 0.92);
+  --bg-inset: #040212;
+  --accent-1: #6d28d9;
+  --accent-2: #a855f7;
+  --accent-3: #00d8ff;
+  --accent-warm: #2dd4bf;
+  --card-glow: rgba(124, 58, 237, 0.14);
+  --card-border: rgba(139, 92, 246, 0.24);
+  --card-border-hover: rgba(167, 139, 250, 0.55);
+  --focus-ring: #00d8ff;
+  --keycap-top: #171236;
+  --keycap-bottom: #0b071e;
+  --btn-bg-from: #6d28d9;
+  --btn-bg-to: #7c3aed;
+  --btn-glow: rgba(109, 40, 217, 0.52);
+  --backdrop-tint: rgba(3, 0, 20, 0.85);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 86px;
-    background-color: #030014;
+    background-color: var(--bg-void);
     color: #f1f5f9;
     font-family: "Inter", system-ui, sans-serif;
   }
@@ -22,56 +62,97 @@
   }
 
   :where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
-    outline: 3px solid #00d8ff;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
   }
 }
 
-.cosmic-glass {
-  background: linear-gradient(165deg, rgba(16, 12, 38, 0.78), rgba(7, 5, 22, 0.88));
-  border: 1px solid rgba(112, 66, 248, 0.32);
+.bento-card {
+  background: radial-gradient(circle at 50% 0%, var(--card-glow), var(--bg-panel) 66%);
+  border: 1px solid var(--card-border);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 18px 44px rgba(0, 0, 0, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 18px 44px rgba(0, 0, 0, 0.72);
   backdrop-filter: blur(14px);
 }
 
-.cosmic-glass:hover {
-  border-color: rgba(0, 216, 255, 0.55);
+.bento-card:hover {
+  border-color: var(--card-border-hover);
+}
+
+.btn-accent,
+.btn-cosmic {
+  background: linear-gradient(135deg, var(--btn-bg-from), var(--btn-bg-to));
+  box-shadow: 0 0 22px var(--btn-glow);
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.btn-accent:hover,
+.btn-cosmic:hover {
+  filter: brightness(1.12);
 }
 
 .gradient-text {
-  background: linear-gradient(90deg, #a855f7 0%, #38bdf8 50%, #2dd4bf 100%);
+  background: linear-gradient(180deg, #ffffff 18%, #fecaca 58%, #dc2626 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.btn-cosmic {
-  background: linear-gradient(90deg, #6d28d9 0%, #0891b2 100%);
-  box-shadow: 0 0 24px rgba(109, 40, 217, 0.45);
+html[data-theme='violet'] .gradient-text {
+  background: linear-gradient(180deg, #ffffff 15%, #c4b5fd 60%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.btn-cosmic:hover {
-  filter: brightness(1.12);
+/* Berserk Crimson Black Sun Eclipse vs Cosmic Violet Eclipse */
+.eclipse-sphere {
+  background: radial-gradient(
+    circle at 38% 36%,
+    #020102 0%,
+    #070204 50%,
+    rgba(185, 28, 28, 0.85) 63%,
+    rgba(239, 68, 68, 0.95) 69%,
+    rgba(255, 237, 213, 0.88) 72%,
+    rgba(127, 29, 29, 0.25) 84%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 75px 18px rgba(220, 38, 38, 0.5),
+    0 0 135px 32px rgba(153, 27, 27, 0.28),
+    inset 0 0 32px rgba(239, 68, 68, 0.65);
 }
 
-/* 3D Perspective Coding / Developer Card Stage */
+html[data-theme='violet'] .eclipse-sphere {
+  background: radial-gradient(
+    circle at 30% 24%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(167, 139, 250, 0.72) 14%,
+    rgba(76, 29, 149, 0.35) 36%,
+    #050214 66%
+  );
+  box-shadow:
+    0 0 65px 12px rgba(139, 92, 246, 0.42),
+    inset 0 0 28px rgba(167, 139, 250, 0.38);
+}
+
+/* 3D Perspective Coding Window */
 .code-stage-3d {
-  perspective: 900px;
+  perspective: 950px;
 }
 
 .code-window-3d {
-  transform: rotateX(8deg) rotateY(-10deg) translateZ(0);
+  transform: rotateX(7deg) rotateY(-9deg);
   transform-style: preserve-3d;
   transition: transform 280ms ease;
   box-shadow:
-    -12px 18px 34px rgba(0, 0, 0, 0.65),
-    0 0 26px rgba(112, 66, 248, 0.22);
+    -12px 18px 36px rgba(0, 0, 0, 0.78),
+    0 0 28px var(--card-glow);
 }
 
 .group:hover .code-window-3d {
-  transform: rotateX(2deg) rotateY(-3deg) scale(1.03);
+  transform: rotateX(1deg) rotateY(-2deg) scale(1.02);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -81,24 +162,22 @@
   }
 }
 
-/* 3D Keycap Hardware Tiles */
 .keycap-cosmic {
-  background: linear-gradient(180deg, #171236 0%, #0c0820 100%);
-  border: 1px solid rgba(139, 92, 246, 0.35);
+  background: linear-gradient(180deg, var(--keycap-top) 0%, var(--keycap-bottom) 100%);
+  border: 1px solid var(--card-border);
   box-shadow:
-    0 4px 0 #04020e,
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 0 14px rgba(0, 216, 255, 0.08);
+    0 4px 0 #020102,
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
   transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .keycap-cosmic:hover {
   transform: translateY(-2px);
-  border-color: rgba(0, 216, 255, 0.7);
+  border-color: var(--card-border-hover);
   box-shadow:
-    0 6px 0 #04020e,
-    inset 0 1px 0 rgba(0, 216, 255, 0.22),
-    0 0 20px rgba(0, 216, 255, 0.24);
+    0 6px 0 #020102,
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 18px var(--card-glow);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -107,7 +186,6 @@
   }
 }
 
-/* Native Modal Dialog Scroll Containment */
 dialog.hw-dialog {
   position: fixed;
   inset: 0;
@@ -118,7 +196,7 @@ dialog.hw-dialog {
 }
 
 dialog.hw-dialog::backdrop {
-  background: rgba(3, 0, 20, 0.84);
+  background: var(--backdrop-tint);
   backdrop-filter: blur(8px);
   overflow: hidden;
   overscroll-behavior: contain;

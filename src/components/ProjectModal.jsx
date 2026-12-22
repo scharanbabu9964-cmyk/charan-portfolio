@@ -54,13 +54,13 @@ export default function ProjectModal({ project, onClose }) {
       ref={dialogRef}
       closedby="any"
       aria-labelledby="project-modal-title"
-      className="hw-dialog w-[min(92vw,760px)] rounded-2xl border border-[#7042f8]/50 bg-[#0b0820] p-0 text-slate-100 shadow-2xl"
+      className="hw-dialog w-[min(92vw,760px)] rounded-2xl border border-[var(--card-border-hover)] bg-[var(--bg-inset)] p-0 text-slate-100 shadow-2xl"
     >
       {project && (
         <div>
-          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#7042f8]/25 bg-[#0b0820]/95 px-6 py-4 backdrop-blur">
+          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[var(--card-border)] bg-[var(--bg-inset)]/95 px-6 py-4 backdrop-blur">
             <div>
-              <p className="font-mono text-xs tracking-wider text-[#00d8ff]">{project.deviceTag}</p>
+              <p className="font-mono text-xs tracking-wider text-[var(--accent-2)]">{project.deviceTag}</p>
               <h1 id="project-modal-title" className="mt-1 text-2xl font-bold text-white">
                 {project.name}
               </h1>
@@ -70,7 +70,7 @@ export default function ProjectModal({ project, onClose }) {
                 type="submit"
                 autoFocus
                 aria-label="Close project details"
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#7042f8]/40 bg-[#030014] px-3 py-1.5 font-mono text-xs text-white hover:border-[#00d8ff]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--card-border)] bg-black/70 px-3 py-1.5 font-mono text-xs text-white hover:border-[var(--accent-2)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
                 <span>ESC</span>
@@ -85,30 +85,30 @@ export default function ProjectModal({ project, onClose }) {
               </p>
             )}
 
-            <section className="rounded-xl border border-white/10 bg-[#030014]/80 p-4">
-              <h2 className="font-mono text-xs tracking-wider text-[#a855f7]">01 // PROBLEM</h2>
+            <section className="rounded-xl border border-white/10 bg-black/50 p-4">
+              <h2 className="font-mono text-xs tracking-wider text-[var(--accent-2)]">01 // PROBLEM</h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">{project.problem}</p>
             </section>
 
-            <section className="rounded-xl border border-white/10 bg-[#030014]/80 p-4">
-              <h2 className="font-mono text-xs tracking-wider text-[#00d8ff]">02 // FEATURES &amp; ARCHITECTURE</h2>
+            <section className="rounded-xl border border-white/10 bg-black/50 p-4">
+              <h2 className="font-mono text-xs tracking-wider text-[var(--accent-3)]">02 // FEATURES &amp; ARCHITECTURE</h2>
               <ul className="mt-2 space-y-2 text-sm text-slate-300">
                 {project.features.map((feat, idx) => (
                   <li key={idx} className="flex gap-2">
-                    <span className="font-mono text-[#00d8ff]" aria-hidden="true">&gt;</span>
+                    <span className="font-mono text-[var(--accent-2)]" aria-hidden="true">&gt;</span>
                     <span>{feat}</span>
                   </li>
                 ))}
               </ul>
             </section>
 
-            <section className="rounded-xl border border-white/10 bg-[#030014]/80 p-4">
-              <h2 className="font-mono text-xs tracking-wider text-[#a855f7]">03 // TECH STACK</h2>
+            <section className="rounded-xl border border-white/10 bg-black/50 p-4">
+              <h2 className="font-mono text-xs tracking-wider text-[var(--accent-2)]">03 // TECH STACK</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {project.techStack.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded border border-[#7042f8]/35 bg-[#120d31] px-2.5 py-1 font-mono text-xs text-slate-100"
+                    className="rounded border border-[var(--card-border)] bg-black/70 px-2.5 py-1 font-mono text-xs text-slate-100"
                   >
                     {tech}
                   </li>
@@ -138,7 +138,7 @@ export default function ProjectModal({ project, onClose }) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#00d8ff]/45 bg-[#030014] px-4 py-2 text-sm font-semibold text-[#00d8ff] hover:bg-[#00d8ff]/10"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[var(--card-border-hover)] bg-black/70 px-4 py-2 text-sm font-semibold text-white hover:bg-white/5"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 <span>{project.githubLabel}</span>

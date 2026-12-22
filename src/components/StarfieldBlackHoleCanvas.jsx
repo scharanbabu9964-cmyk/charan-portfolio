@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-export default function StarfieldBlackHoleCanvas({ paused }) {
+export default function StarfieldBlackHoleCanvas({ paused, theme = 'berserk' }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -13,12 +13,13 @@ export default function StarfieldBlackHoleCanvas({ paused }) {
     let w = 0;
     let h = 0;
 
-    const stars = Array.from({ length: 110 }, () => ({
+    const particles = Array.from({ length: 120 }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
-      r: 0.5 + Math.random() * 1.4,
-      speed: 0.00018 + Math.random() * 0.00045,
-      twinkle: Math.random() * Math.PI * 2
+      r: 0.6 + Math.random() * 1.6,
+      speed: 0.00022 + Math.random() * 0.0005,
+      twinkle: Math.random() * Math.PI * 2,
+      ember: i % 3 !== 0
     }));
 
     function resize() {
@@ -38,19 +39,34 @@ export default function StarfieldBlackHoleCanvas({ paused }) {
       if (!paused) t += 0.02;
       ctx.clearRect(0, 0, w, h);
 
-      // Drifting Cosmic Starfield
-      for (const s of stars) {
+      // Subtle atmospheric crimson Eclipse glow in Berserk mode
+      if (theme === 'berserk') {
+        const grad = ctx.createRadialGradient(w * 0.5, 90, 10, w * 0.5, 130, Math.max(w * 0.55, 420));
+        grad.addColorStop(0, 'rgba(185, 28, 28, 0.22)');
+        grad.addColorStop(0.45, 'rgba(127, 29, 29, 0.08)');
+        grad.addColorStop(1, 'rgba(5, 2, 3, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      for (const p of particles) {
         if (!paused) {
-          s.y -= s.speed;
-          if (s.y < 0) {
-            s.y = 1;
-            s.x = Math.random();
+          p.y -= p.speed;
+          if (p.y < 0) {
+            p.y = 1;
+            p.x = Math.random();
           }
         }
-        const alpha = 0.25 + 0.55 * Math.abs(Math.sin(t * 0.8 + s.twinkle));
+        const alpha = 0.25 + 0.6 * Math.abs(Math.sin(t * 0.8 + p.twinkle));
         ctx.beginPath();
-        ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(216, 232, 255, ${alpha})`;
+        ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+        if (theme === 'berserk') {
+          ctx.fillStyle = p.ember
+            ? `rgba(239, 68, 68, ${alpha * 0.82})`
+            : `rgba(226, 232, 240, ${alpha * 0.58})`;
+        } else {
+          ctx.fillStyle = `rgba(216, 232, 255, ${alpha})`;
+        }
         ctx.fill();
       }
 
@@ -65,7 +81,7 @@ export default function StarfieldBlackHoleCanvas({ paused }) {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
     };
-  }, [paused]);
+  }, [paused, theme]);
 
   return (
     <canvas

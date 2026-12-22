@@ -4,11 +4,11 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Html, RoundedBox } from '@react-three/drei';
 
 const BLOCK_CONFIG = [
-  { id: 'projects', label: 'PROJECTS', sub: 'CODE & APPS', pos: [-3.2, 0.22, -1.6], accent: '#00d8ff' },
-  { id: 'skills', label: 'SKILLS', sub: 'TECH MATRIX', pos: [3.2, 0.22, -1.6], accent: '#a855f7' },
-  { id: 'experience', label: 'EXPERIENCE', sub: 'NH INTERN', pos: [-3.2, 0.22, 1.8], accent: '#2dd4bf' },
-  { id: 'education', label: 'EDUCATION', sub: 'BCA 8.22 CGPA', pos: [3.2, 0.22, 1.8], accent: '#00d8ff' },
-  { id: 'contact', label: 'CONTACT', sub: 'CONNECT', pos: [0, 0.22, 3.3], accent: '#a855f7' }
+  { id: 'projects', label: 'PROJECTS', sub: 'CODE & APPS', pos: [-3.2, 0.22, -1.6] },
+  { id: 'skills', label: 'SKILLS', sub: 'TECH MATRIX', pos: [3.2, 0.22, -1.6] },
+  { id: 'experience', label: 'EXPERIENCE', sub: 'NH INTERN', pos: [-3.2, 0.22, 1.8] },
+  { id: 'education', label: 'EDUCATION', sub: 'BCA 8.22 CGPA', pos: [3.2, 0.22, 1.8] },
+  { id: 'contact', label: 'CONTACT', sub: 'CONNECT', pos: [0, 0.22, 3.3] }
 ];
 
 const CAMERA_VIEWS = {
@@ -21,24 +21,25 @@ const CAMERA_VIEWS = {
   contact: { pos: [2.2, 4.5, 7.7], target: [0, 0.22, 2.4] }
 };
 
-function createChipTopTexture() {
+function createChipTopTexture(theme) {
+  const berserk = theme === 'berserk';
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 512;
   const ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = '#09071a';
+  ctx.fillStyle = berserk ? '#0a0405' : '#09071a';
   ctx.fillRect(0, 0, 512, 512);
 
-  ctx.strokeStyle = 'rgba(0, 216, 255, 0.35)';
+  ctx.strokeStyle = berserk ? 'rgba(226, 232, 240, 0.35)' : 'rgba(0, 216, 255, 0.35)';
   ctx.lineWidth = 4;
   ctx.strokeRect(24, 24, 464, 464);
 
-  ctx.strokeStyle = 'rgba(168, 85, 247, 0.85)';
+  ctx.strokeStyle = berserk ? 'rgba(220, 38, 38, 0.92)' : 'rgba(168, 85, 247, 0.85)';
   ctx.lineWidth = 5;
   ctx.strokeRect(42, 42, 428, 428);
 
-  ctx.fillStyle = '#00d8ff';
+  ctx.fillStyle = berserk ? '#ef4444' : '#00d8ff';
   [
     [54, 54],
     [444, 54],
@@ -52,7 +53,7 @@ function createChipTopTexture() {
   ctx.textBaseline = 'middle';
   ctx.fillText('SCB', 256, 224);
 
-  ctx.fillStyle = '#2dd4bf';
+  ctx.fillStyle = berserk ? '#f87171' : '#2dd4bf';
   ctx.font = '600 28px "JetBrains Mono", monospace';
   ctx.fillText('SYSTEM_HUB // 2026', 256, 326);
 
@@ -61,9 +62,10 @@ function createChipTopTexture() {
   return tex;
 }
 
-function ProcessorChip({ reducedMotion }) {
+function ProcessorChip({ reducedMotion, theme }) {
+  const berserk = theme === 'berserk';
   const chipRef = useRef();
-  const topTex = useMemo(() => createChipTopTexture(), []);
+  const topTex = useMemo(() => createChipTopTexture(theme), [theme]);
 
   const pins = useMemo(() => {
     const items = [];
@@ -88,13 +90,18 @@ function ProcessorChip({ reducedMotion }) {
   return (
     <group ref={chipRef} position={[0, 0.18, 0]}>
       <RoundedBox args={[2.1, 0.18, 2.1]} radius={0.05} smoothness={3}>
-        <meshStandardMaterial color="#0b081f" roughness={0.75} metalness={0.25} />
+        <meshStandardMaterial color={berserk ? '#12080a' : '#0b081f'} roughness={0.75} metalness={0.25} />
       </RoundedBox>
       <RoundedBox args={[1.82, 0.08, 1.82]} radius={0.03} smoothness={2} position={[0, 0.12, 0]}>
-        <meshStandardMaterial color="#7042f8" emissive="#7042f8" emissiveIntensity={0.85} roughness={0.35} />
+        <meshStandardMaterial
+          color={berserk ? '#dc2626' : '#7042f8'}
+          emissive={berserk ? '#dc2626' : '#7042f8'}
+          emissiveIntensity={0.9}
+          roughness={0.35}
+        />
       </RoundedBox>
       <RoundedBox args={[1.7, 0.24, 1.7]} radius={0.05} smoothness={3} position={[0, 0.24, 0]}>
-        <meshStandardMaterial color="#120e2e" roughness={0.6} metalness={0.35} />
+        <meshStandardMaterial color={berserk ? '#1a0c10' : '#120e2e'} roughness={0.6} metalness={0.35} />
       </RoundedBox>
       <mesh position={[0, 0.365, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[1.56, 1.56]} />
@@ -103,14 +110,21 @@ function ProcessorChip({ reducedMotion }) {
       {pins.map((p, idx) => (
         <mesh key={idx} position={p}>
           <boxGeometry args={[0.08, 0.05, 0.08]} />
-          <meshStandardMaterial color="#00d8ff" emissive="#00d8ff" emissiveIntensity={0.45} metalness={0.6} roughness={0.25} />
+          <meshStandardMaterial
+            color={berserk ? '#f87171' : '#00d8ff'}
+            emissive={berserk ? '#ef4444' : '#00d8ff'}
+            emissiveIntensity={0.5}
+            metalness={0.6}
+            roughness={0.25}
+          />
         </mesh>
       ))}
     </group>
   );
 }
 
-function CableWithPulses({ endPos, isLit, reducedMotion }) {
+function CableWithPulses({ endPos, isLit, reducedMotion, theme }) {
+  const berserk = theme === 'berserk';
   const pulse1Ref = useRef();
   const pulse2Ref = useRef();
 
@@ -133,7 +147,7 @@ function CableWithPulses({ endPos, isLit, reducedMotion }) {
     if (pulse2Ref.current) pulse2Ref.current.position.copy(curve.getPointAt(t2));
   });
 
-  const cableColor = isLit ? '#00d8ff' : '#2dd4bf';
+  const cableColor = berserk ? (isLit ? '#f87171' : '#991b1b') : (isLit ? '#00d8ff' : '#2dd4bf');
 
   return (
     <group>
@@ -141,7 +155,7 @@ function CableWithPulses({ endPos, isLit, reducedMotion }) {
         <meshStandardMaterial
           color={cableColor}
           emissive={cableColor}
-          emissiveIntensity={isLit ? 1.7 : 0.45}
+          emissiveIntensity={isLit ? 1.7 : 0.5}
           roughness={0.4}
           metalness={0.3}
         />
@@ -150,11 +164,11 @@ function CableWithPulses({ endPos, isLit, reducedMotion }) {
         <>
           <mesh ref={pulse1Ref}>
             <sphereGeometry args={[isLit ? 0.095 : 0.075, 10, 10]} />
-            <meshStandardMaterial color="#ffffff" emissive="#00d8ff" emissiveIntensity={2.5} />
+            <meshStandardMaterial color="#ffffff" emissive={berserk ? '#ef4444' : '#00d8ff'} emissiveIntensity={2.5} />
           </mesh>
           <mesh ref={pulse2Ref}>
             <sphereGeometry args={[isLit ? 0.085 : 0.065, 10, 10]} />
-            <meshStandardMaterial color="#ffffff" emissive="#a855f7" emissiveIntensity={2.2} />
+            <meshStandardMaterial color="#ffffff" emissive={berserk ? '#f59e0b' : '#a855f7'} emissiveIntensity={2.2} />
           </mesh>
         </>
       )}
@@ -162,9 +176,11 @@ function CableWithPulses({ endPos, isLit, reducedMotion }) {
   );
 }
 
-function CircuitBlock({ block, isActive, isHovered, onHover, onSelect, showLabels }) {
+function CircuitBlock({ block, isActive, isHovered, onHover, onSelect, showLabels, theme }) {
+  const berserk = theme === 'berserk';
   const lit = isActive || isHovered;
-  const trimColor = lit ? '#00d8ff' : block.accent;
+  const baseTrim = berserk ? '#dc2626' : '#a855f7';
+  const trimColor = lit ? (berserk ? '#fca5a5' : '#00d8ff') : baseTrim;
 
   return (
     <group position={block.pos}>
@@ -187,14 +203,14 @@ function CircuitBlock({ block, isActive, isHovered, onHover, onSelect, showLabel
           onSelect(block.id);
         }}
       >
-        <meshStandardMaterial color="#120e2e" roughness={0.68} metalness={0.32} />
+        <meshStandardMaterial color={berserk ? '#160b0e' : '#120e2e'} roughness={0.68} metalness={0.32} />
       </RoundedBox>
 
       <RoundedBox args={[1.7, 0.07, 1.2]} radius={0.03} smoothness={2} position={[0, -0.11, 0]}>
         <meshStandardMaterial
           color={trimColor}
           emissive={trimColor}
-          emissiveIntensity={lit ? 1.5 : 0.4}
+          emissiveIntensity={lit ? 1.5 : 0.45}
           roughness={0.4}
         />
       </RoundedBox>
@@ -204,12 +220,16 @@ function CircuitBlock({ block, isActive, isHovered, onHover, onSelect, showLabel
           <div
             className={`whitespace-nowrap rounded-md border px-2.5 py-1 text-center font-mono text-[10px] tracking-wider shadow-lg ${
               lit
-                ? 'border-[#00d8ff] bg-[#030014]/95 text-[#00d8ff]'
-                : 'border-[#7042f8]/50 bg-[#0d0a24]/90 text-slate-100'
+                ? berserk
+                  ? 'border-red-400 bg-[#090304]/95 text-red-200'
+                  : 'border-[#00d8ff] bg-[#030014]/95 text-[#00d8ff]'
+                : berserk
+                  ? 'border-red-600/55 bg-[#120609]/92 text-slate-100'
+                  : 'border-[#7042f8]/50 bg-[#0d0a24]/90 text-slate-100'
             }`}
           >
             <div className="font-bold">{block.label}</div>
-            <div className="text-[9px] text-[#2dd4bf]">{block.sub}</div>
+            <div className={`text-[9px] ${berserk ? 'text-red-400' : 'text-[#2dd4bf]'}`}>{block.sub}</div>
           </div>
         </Html>
       )}
@@ -239,7 +259,7 @@ function CameraRig({ activeSection, hoveredId, reducedMotion }) {
   return null;
 }
 
-function DotGridPoints({ compact }) {
+function DotGridPoints({ compact, theme }) {
   const positions = useMemo(() => {
     const step = compact ? 1.2 : 0.85;
     const range = compact ? 6 : 8.5;
@@ -257,13 +277,15 @@ function DotGridPoints({ compact }) {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" count={positions.length / 3} array={positions} itemSize={3} />
       </bufferGeometry>
-      <pointsMaterial size={0.045} color="#a855f7" transparent opacity={0.4} />
+      <pointsMaterial size={0.045} color={theme === 'berserk' ? '#ef4444' : '#a855f7'} transparent opacity={0.42} />
     </points>
   );
 }
 
-export default function CircuitScene({ activeSection, onSelectSection, reducedMotion, compact }) {
+export default function CircuitScene({ activeSection, onSelectSection, reducedMotion, compact, theme = 'berserk' }) {
   const [hoveredId, setHoveredId] = useState(null);
+  const berserk = theme === 'berserk';
+  const bg = berserk ? '#070204' : '#050318';
 
   return (
     <div className="relative h-full w-full" aria-label="Interactive 3D system architecture hub">
@@ -272,27 +294,27 @@ export default function CircuitScene({ activeSection, onSelectSection, reducedMo
         camera={{ position: [7.4, 7.2, 8.6], fov: compact ? 48 : 42 }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
       >
-        <color attach="background" args={['#050318']} />
-        <fog attach="fog" args={['#050318', 11, 24]} />
+        <color attach="background" args={[bg]} />
+        <fog attach="fog" args={[bg, 11, 24]} />
 
         <ambientLight intensity={0.85} />
-        <directionalLight position={[6, 10, 6]} intensity={1.1} color="#E8EDF5" />
-        <pointLight position={[0, 3.2, 0]} intensity={3.0} distance={11} color="#7042f8" />
-        <pointLight position={[-4, 2.2, 3]} intensity={2.0} distance={10} color="#00d8ff" />
+        <directionalLight position={[6, 10, 6]} intensity={1.15} color="#E8EDF5" />
+        <pointLight position={[0, 3.2, 0]} intensity={3.2} distance={11} color={berserk ? '#dc2626' : '#7042f8'} />
+        <pointLight position={[-4, 2.2, 3]} intensity={2.0} distance={10} color={berserk ? '#f59e0b' : '#00d8ff'} />
 
         <mesh rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[28, 28]} />
-          <meshStandardMaterial color="#050318" roughness={0.95} metalness={0.08} />
+          <meshStandardMaterial color={bg} roughness={0.95} metalness={0.08} />
         </mesh>
-        <DotGridPoints compact={compact} />
+        <DotGridPoints compact={compact} theme={theme} />
 
-        <ProcessorChip reducedMotion={reducedMotion} />
+        <ProcessorChip reducedMotion={reducedMotion} theme={theme} />
 
         {BLOCK_CONFIG.map((block) => {
           const isLit = hoveredId === block.id || activeSection === block.id;
           return (
             <React.Fragment key={block.id}>
-              <CableWithPulses endPos={block.pos} isLit={isLit} reducedMotion={reducedMotion} />
+              <CableWithPulses endPos={block.pos} isLit={isLit} reducedMotion={reducedMotion} theme={theme} />
               <CircuitBlock
                 block={block}
                 isActive={activeSection === block.id}
@@ -300,6 +322,7 @@ export default function CircuitScene({ activeSection, onSelectSection, reducedMo
                 onHover={setHoveredId}
                 onSelect={onSelectSection}
                 showLabels={!compact}
+                theme={theme}
               />
             </React.Fragment>
           );
