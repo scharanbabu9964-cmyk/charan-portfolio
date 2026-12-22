@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="S Charan Babu — Software Development Engineer (Infrastructure). Career as a CI/CD pipeline: automated builds, Docker, Kubernetes, Spring Boot, Python, and AI/ML data pipelines.">
+  <meta name="color-scheme" content="dark">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+          document.documentElement.dataset.theme = saved;
+        } else {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+  <title>S Charan Babu | SDE (Infrastructure) — CI/CD Pipeline Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#hero-title" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark" aria-label="S Charan Babu home">
+        <span class="brand-code" aria-hidden="true">[SCB]</span>
+        <span class="brand-name">CHARAN.INFRA</span>
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>ONLINE</span>
+        </span>
+      </a>
+
+      <nav aria-label="CI/CD Pipeline Stages" class="pipeline-nav">
+        <ol class="pipeline-stages">
+          <li>
+            <a href="#about" class="stage-link" data-stage="about">
+              <span class="stage-index" aria-hidden="true">01</span>
+              <span class="stage-label">Source</span>
+              <span class="stage-sub">About</span>
+            </a>
+          </li>
+          <li>
+            <a href="#skills" class="stage-link" data-stage="skills">
+              <span class="stage-index" aria-hidden="true">02</span>
+              <span class="stage-label">Build</span>
+              <span class="stage-sub">Skills</span>
+            </a>
+          </li>
+          <li>
+            <a href="#experience" class="stage-link" data-stage="experience">
+              <span class="stage-index" aria-hidden="true">03</span>
+              <span class="stage-label">Test</span>
+              <span class="stage-sub">Experience</span>
+            </a>
+          </li>
+          <li>
+            <a href="#projects" class="stage-link" data-stage="projects">
+              <span class="stage-index" aria-hidden="true">04</span>
+              <span class="stage-label">Deploy</span>
+              <span class="stage-sub">Projects</span>
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="stage-link" data-stage="contact">
+              <span class="stage-index" aria-hidden="true">05</span>
+              <span class="stage-label">Monitor</span>
+              <span class="stage-sub">Contact</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="hud-icon-btn" aria-pressed="false" aria-label="Switch to light theme">
+          <span class="mono-tag" id="theme-label">DARK HUD</span>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="hud-icon-btn mobile-only" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <span class="mono-tag">STAGES</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pipeline-progress-track" aria-hidden="true">
+      <div class="pipeline-progress-fill" id="pipeline-progress"></div>
+    </div>
+
+    <nav id="mobile-nav-panel" aria-label="Mobile Pipeline Stages" class="mobile-nav" hidden>
+      <ol class="mobile-stages-list">
+        <li><a href="#about" class="mobile-stage-link" data-stage="about"><span class="mono-tag">01 // SOURCE</span><span>About &amp; Education</span></a></li>
+        <li><a href="#skills" class="mobile-stage-link" data-stage="skills"><span class="mono-tag">02 // BUILD</span><span>Tech Stack &amp; Tooling</span></a></li>
+        <li><a href="#experience" class="mobile-stage-link" data-stage="experience"><span class="mono-tag">03 // TEST</span><span>Internship Experience</span></a></li>
+        <li><a href="#projects" class="mobile-stage-link" data-stage="projects"><span class="mono-tag">04 // DEPLOY</span><span>Production Case Studies</span></a></li>
+        <li><a href="#contact" class="mobile-stage-link" data-stage="contact"><span class="mono-tag">05 // MONITOR</span><span>Contact &amp; Links</span></a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hud-eyebrow">
+            <span class="mono-tag">RUNNER // BENGALURU, INDIA</span>
+            <span class="mono-tag">TARGET // SDE INFRASTRUCTURE</span>
+          </div>
+
+          <h1 id="hero-title" tabindex="-1" class="hero-name">S Charan Babu</h1>
+          <p class="hero-role">Software Development Engineer (Infrastructure)</p>
+          <p class="hero-value">
+            Building automated CI/CD pipelines, containerized backend services, and reliable data workflows with Java, Spring Boot, Python, Docker, and Kubernetes.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="./S_Charan_Babu_Resume.pdf" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              <span class="mono-tag" aria-hidden="true">[PDF]</span>
+              <span>Resume</span>
+            </a>
+            <a href="https://github.com/scharanbabu9964-cmyk" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              <span class="mono-tag" aria-hidden="true">[GIT]</span>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/scharan-babu9964" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              <span class="mono-tag" aria-hidden="true">[IN]</span>
+              <span>LinkedIn</span>
+            </a>
+            <a href="mailto:scharanbabu9964@gmail.com" class="btn btn-secondary">
+              <span class="mono-tag" aria-hidden="true">[MAIL]</span>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-hud-card hud-frame" aria-label="30-Second Recruiter Telemetry">
+          <div class="hud-card-header">
+            <span class="mono-tag">PIPELINE TELEMETRY // 30S BRIEF</span>
+            <span class="mono-tag accent-text">PASSING</span>
+          </div>
+
+          <dl class="telemetry-grid">
+            <div class="telemetry-item">
+              <dt>EDUCATION</dt>
+              <dd>BCA, 8.2 / 10.0 GPA</dd>
+            </div>
+            <div class="telemetry-item">
+              <dt>BEST QUALITY GATE</dt>
+              <dd>85%+ JUnit Coverage</dd>
+            </div>
+            <div class="telemetry-item">
+              <dt>THROUGHPUT BENCHMARK</dt>
+              <dd>100+ Concurrent Reqs</dd>
+            </div>
+            <div class="telemetry-item">
+              <dt>LATENCY GAIN</dt>
+              <dd>-30% Processing Time</dd>
+            </div>
+            <div class="telemetry-item">
+              <dt>INTERNSHIP RANK</dt>
+              <dd>Top 5% Assessment</dd>
+            </div>
+            <div class="telemetry-item">
+              <dt>RECOGNITION</dt>
+              <dd>Best Project Award</dd>
+            </div>
+          </dl>
+
+          <div class="hud-card-footer">
+            <span class="mono-tag">STACK:</span>
+            <span class="mono-tag">Java · Python · Docker · K8s · Jenkins · AWS (EC2, S3)</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STAGE 01: SOURCE (ABOUT) -->
+    <section id="about" class="pipeline-section" data-stage-section="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="stage-kicker"><span class="mono-tag">STAGE 01 // SOURCE</span></p>
+          <h2 id="about-heading">Architecture Origin &amp; Credentials</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="hud-frame panel">
+            <h3 class="panel-title">System Overview</h3>
+            <p class="body-copy">
+              Computer Science graduate (BCA, 8.2/10 GPA) building backend services, RESTful APIs, and automated CI/CD pipelines with Java, Spring Boot, Python, Node.js, Docker, and Jenkins, with working knowledge of Kubernetes and AWS (EC2, S3).
+            </p>
+            <p class="body-copy">
+              Built AI/ML data pipelines during an AI Engineering internship (+20% model predictive accuracy) and containerized, tested, pipeline-gated platforms (85%+ test coverage gates, 100+ concurrent requests). Cut processing latency by 30% and won the Best Project Award, seeking to build internal developer platforms, infrastructure automation, and AI-assisted engineering tools.
+            </p>
+
+            <div class="lang-strip">
+              <span class="mono-tag">LANGUAGES:</span>
+              <span>English (Proficient) · Kannada, Hindi, Telugu (Fluent)</span>
+            </div>
+          </article>
+
+          <div class="credentials-stack">
+            <article class="hud-frame panel">
+              <h3 class="panel-title">Education</h3>
+              <ul class="clean-list timeline-list">
+                <li>
+                  <div class="list-row">
+                    <strong>Bachelor of Computer Applications (BCA)</strong>
+                    <span class="mono-tag">2023 – 2026</span>
+                  </div>
+                  <p class="muted-copy">Krupanidhi Degree College, Bengaluru · GPA: 8.2 / 10.0</p>
+                </li>
+                <li>
+                  <div class="list-row">
+                    <strong>Pre-University Course (PUC) – CEBA</strong>
+                    <span class="mono-tag">2021 – 2023</span>
+                  </div>
+                  <p class="muted-copy">St. Francis PU College, Bengaluru · Score: 89.0%</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="hud-frame panel">
+              <h3 class="panel-title">Certifications &amp; Honors</h3>
+              <ul class="clean-list bullet-accent">
+                <li><strong>Best Project Award</strong> — Final Year Technical Presentation (Dec 2025)</li>
+                <li><strong>AI Internship Certification</strong> — Networkers Home / Victor Chasex (2026)</li>
+                <li><strong>GenAI Data Analytics Job Simulation</strong> — Tata (2026)</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 02: BUILD (SKILLS) -->
+    <section id="skills" class="pipeline-section" data-stage-section="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="stage-kicker"><span class="mono-tag">STAGE 02 // BUILD</span></p>
+          <h2 id="skills-heading">Build Matrix &amp; Infrastructure Stack</h2>
+          <p class="section-lead">Verified production and academic toolchains organized by pipeline layer.</p>
+        </div>
+
+        <div class="skills-matrix">
+          <article class="hud-frame skill-module">
+            <div class="module-head">
+              <span class="mono-tag">MOD_01</span>
+              <h3>Cloud, DevOps &amp; Automation</h3>
+            </div>
+            <ul class="chip-list">
+              <li>Docker</li>
+              <li>Kubernetes</li>
+              <li>AWS (EC2, S3)</li>
+              <li>Jenkins</li>
+              <li>GitLab CI</li>
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>GitLab</li>
+              <li>Maven</li>
+              <li>JUnit</li>
+              <li>Postman</li>
+            </ul>
+          </article>
+
+          <article class="hud-frame skill-module">
+            <div class="module-head">
+              <span class="mono-tag">MOD_02</span>
+              <h3>Backend &amp; APIs</h3>
+            </div>
+            <ul class="chip-list">
+              <li>RESTful APIs</li>
+              <li>Microservices Architecture</li>
+              <li>Spring Boot</li>
+              <li>Spring MVC</li>
+              <li>Node.js</li>
+              <li>Express.js</li>
+              <li>JWT Authentication</li>
+              <li>Role-Based Access Control (RBAC)</li>
+            </ul>
+          </article>
+
+          <article class="hud-frame skill-module">
+            <div class="module-head">
+              <span class="mono-tag">MOD_03</span>
+              <h3>Languages</h3>
+            </div>
+            <ul class="chip-list">
+              <li>Python</li>
+              <li>Java</li>
+              <li>JavaScript (ES6+)</li>
+              <li>C++</li>
+              <li>SQL</li>
+            </ul>
+          </article>
+
+          <article class="hud-frame skill-module">
+            <div class="module-head">
+              <span class="mono-tag">MOD_04</span>
+              <h3>Data &amp; Caching</h3>
+            </div>
+            <ul class="chip-list">
+              <li>PostgreSQL</li>
+              <li>MySQL</li>
+              <li>Redis (Caching)</li>
+              <li>Database Indexing</li>
+              <li>Relational Schema Design</li>
+            </ul>
+          </article>
+
+          <article class="hud-frame skill-module">
+            <div class="module-head">
+              <span class="mono-tag">MOD_05</span>
+              <h3>AI / ML &amp; Analytics</h3>
+            </div>
+            <ul class="chip-list">
+              <li>Scikit-learn</li>
+              <li>Pandas</li>
+              <li>NumPy</li>
+              <li>Data Preprocessing</li>
+              <li>Feature Engineering</li>
+              <li>Model Validation</li>
+            </ul>
+          </article>
+
+          <article class="hud-frame skill-module">
+            <div class="module-head">
+              <span class="mono-tag">MOD_06</span>
+              <h3>Core Disciplines</h3>
+            </div>
+            <ul class="chip-list">
+              <li>Data Structures &amp; Algorithms (DSA)</li>
+              <li>Object-Oriented Programming (OOP)</li>
+              <li>SDLC</li>
+              <li>Agile / Scrum</li>
+            </ul>
+          </article>
+        </div>
+
+        <aside class="hud-frame expansion-banner" aria-label="Infrastructure learning focus">
+          <div class="expansion-copy">
+            <span class="mono-tag accent-text">UP NEXT // INFRASTRUCTURE EXPANSION TRACK</span>
+            <p class="muted-copy">Recommended companion tooling actively aligned with SDE Infrastructure roles (not listed as prior work experience):</p>
+          </div>
+          <ul class="chip-list chip-list-subtle">
+            <li>Linux / Bash Scripting</li>
+            <li>GitHub Actions</li>
+            <li>Terraform (IaC)</li>
+            <li>Prometheus &amp; Grafana</li>
+            <li>Nginx Reverse Proxy</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STAGE 03: TEST (EXPERIENCE) -->
+    <section id="experience" class="pipeline-section" data-stage-section="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="stage-kicker"><span class="mono-tag">STAGE 03 // TEST</span></p>
+          <h2 id="experience-heading">Validation &amp; Engineering Experience</h2>
+        </div>
+
+        <article class="hud-frame experience-card">
+          <div class="exp-header">
+            <div>
+              <span class="mono-tag accent-text">TEST SUITE // PRODUCTION PIPELINES</span>
+              <h3>AI Engineering Intern</h3>
+              <p class="exp-org">Networkers Home (Victor Chasex Pvt. Ltd.) · Bengaluru, India</p>
+            </div>
+            <div class="exp-meta">
+              <span class="mono-tag badge-pill">Feb 2026 – Mar 2026</span>
+              <span class="mono-tag badge-outline">TOP 5% ASSESSMENT</span>
+            </div>
+          </div>
+
+          <ul class="clean-list bullet-accent exp-bullets">
+            <li>Engineered automated data preprocessing, outlier detection, and feature extraction pipelines using <strong>Python, Pandas, and Scikit-learn</strong>, preparing high-dimensional datasets for production modeling.</li>
+            <li>Refined data cleaning, imputation, and cross-validation workflows, <strong>boosting model predictive accuracy by 20%</strong> across internal enterprise benchmark evaluations.</li>
+            <li>Ranked in the <strong>top 5% of candidates</strong> across internal engineering assessments, demonstrating strong algorithmic problem-solving and system implementation skills.</li>
+            <li>Collaborated with cross-functional engineers in daily Agile stand-ups, maintaining modular Git version control, unit tests, and technical documentation for delivery handoffs.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- STAGE 04: DEPLOY (PROJECTS) -->
+    <section id="projects" class="pipeline-section" data-stage-section="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="stage-kicker"><span class="mono-tag">STAGE 04 // DEPLOY</span></p>
+          <h2 id="projects-heading">Production Deployments &amp; Case Studies</h2>
+          <p class="section-lead">Select any deployment card to inspect its Problem, Approach, Architecture diagram, and verified Result.</p>
+        </div>
+
+        <div class="deployments-grid">
+          <!-- Deployment 1: SmartLot -->
+          <article class="hud-frame deploy-card">
+            <div class="deploy-top">
+              <span class="mono-tag accent-text">DEPLOY #01 // CI/CD GATED</span>
+              <span class="mono-tag status-live">VERIFIED</span>
+            </div>
+            <h3>SmartLot — Smart Parking Management System</h3>
+            <p class="deploy-summary">
+              End-to-end reservation backend with automated Jenkins &amp; GitLab CI build, JUnit coverage gating, and container deployment pipelines.
+            </p>
+            <dl class="deploy-metrics">
+              <div>
+                <dt>COVERAGE GATE</dt>
+                <dd>85%+ JUnit</dd>
+              </div>
+              <div>
+                <dt>BENCHMARK</dt>
+                <dd>100+ Concurrent Reqs</dd>
+              </div>
+            </dl>
+            <ul class="chip-list">
+              <li>Java</li>
+              <li>Spring Boot</li>
+              <li>Jenkins</li>
+              <li>GitLab CI</li>
+              <li>JUnit</li>
+              <li>React</li>
+              <li>Recharts</li>
+            </ul>
+            <div class="deploy-actions">
+              <button type="button" class="btn btn-primary case-study-btn" data-project="smartlot">
+                Inspect Case Study
+              </button>
+            </div>
+          </article>
+
+          <!-- Deployment 2: VisionChef -->
+          <article class="hud-frame deploy-card">
+            <div class="deploy-top">
+              <span class="mono-tag accent-text">DEPLOY #02 // CONTAINERIZED</span>
+              <span class="mono-tag status-live">VERIFIED</span>
+            </div>
+            <h3>VisionChef — AI-Powered Culinary Platform</h3>
+            <p class="deploy-summary">
+              Decoupled full-stack platform with multi-stage Docker builds, multi-tier RBAC, JWT authentication, and sub-150ms async multipart uploads.
+            </p>
+            <dl class="deploy-metrics">
+              <div>
+                <dt>API LATENCY</dt>
+                <dd>&lt; 150ms</dd>
+              </div>
+              <div>
+                <dt>SECURITY</dt>
+                <dd>RBAC + JWT</dd>
+              </div>
+            </dl>
+            <ul class="chip-list">
+              <li>Docker</li>
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>React</li>
+              <li>REST APIs</li>
+              <li>JWT / RBAC</li>
+            </ul>
+            <div class="deploy-actions">
+              <button type="button" class="btn btn-primary case-study-btn" data-project="visionchef">
+                Inspect Case Study
+              </button>
+            </div>
+          </article>
+
+          <!-- Deployment 3: Capstone -->
+          <article class="hud-frame deploy-card">
+            <div class="deploy-top">
+              <span class="mono-tag accent-text">DEPLOY #03 // BEST PROJECT AWARD</span>
+              <span class="mono-tag status-live">DEC 2025</span>
+            </div>
+            <h3>Final Year Capstone — Lead Developer</h3>
+            <p class="deploy-summary">
+              Led a team to ship 3 production-grade web applications, re-architecting data structures and validation layers for speed and accuracy.
+            </p>
+            <dl class="deploy-metrics">
+              <div>
+                <dt>LATENCY CUT</dt>
+                <dd>-30%</dd>
+              </div>
+              <div>
+                <dt>OUTPUT ACCURACY</dt>
+                <dd>+20%</dd>
+              </div>
+            </dl>
+            <ul class="chip-list">
+              <li>React</li>
+              <li>JavaScript (ES6+)</li>
+              <li>REST APIs</li>
+              <li>Data Structures</li>
+              <li>Team Lead</li>
+            </ul>
+            <div class="deploy-actions">
+              <button type="button" class="btn btn-primary case-study-btn" data-project="capstone">
+                Inspect Case Study
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Optional Bonus Infrastructure Blueprints (Honest, clearly labeled) -->
+        <div class="blueprint-block">
+          <div class="blueprint-header">
+            <span class="mono-tag">STAGING QUEUE // BONUS INFRASTRUCTURE BLUEPRINTS</span>
+            <p class="muted-copy">Recommended next builds to showcase hands-on Kubernetes &amp; IaC depth alongside your verified deployments.</p>
+          </div>
+          <div class="blueprint-grid">
+            <article class="hud-frame blueprint-card">
+              <div class="deploy-top">
+                <span class="mono-tag">BLUEPRINT A // LAB READY</span>
+                <span class="mono-tag badge-outline">NOT YET DEPLOYED</span>
+              </div>
+              <h3>KubePulse — Kubernetes Autoscaling &amp; Observability Lab</h3>
+              <p class="muted-copy">
+                Deploy a Spring Boot + Redis service onto Kubernetes with Horizontal Pod Autoscaler (HPA), liveness/readiness probes, and Prometheus/Grafana latency dashboards.
+              </p>
+              <ul class="chip-list chip-list-subtle">
+                <li>Kubernetes</li>
+                <li>Docker</li>
+                <li>Spring Boot</li>
+                <li>Redis</li>
+                <li>Prometheus</li>
+              </ul>
+            </article>
+
+            <article class="hud-frame blueprint-card">
+              <div class="deploy-top">
+                <span class="mono-tag">BLUEPRINT B // LAB READY</span>
+                <span class="mono-tag badge-outline">NOT YET DEPLOYED</span>
+              </div>
+              <h3>TerraForge — AWS EC2/S3 &amp; GitHub Actions Release Pipeline</h3>
+              <p class="muted-copy">
+                Automate provisioning of an AWS EC2 compute node and S3 artifact bucket via Terraform, paired with a GitHub Actions zero-downtime container rollout.
+              </p>
+              <ul class="chip-list chip-list-subtle">
+                <li>AWS (EC2, S3)</li>
+                <li>Terraform</li>
+                <li>GitHub Actions</li>
+                <li>Docker</li>
+                <li>Nginx</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 05: MONITOR (CONTACT) -->
+    <section id="contact" class="pipeline-section" data-stage-section="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="stage-kicker"><span class="mono-tag">STAGE 05 // MONITOR</span></p>
+          <h2 id="contact-heading">Open Channel &amp; Direct Endpoints</h2>
+          <p class="section-lead">Available for Software Development Engineer (Infrastructure), Backend, and DevOps / Platform Engineering roles in Bengaluru or remote.</p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="hud-frame contact-card">
+            <span class="mono-tag accent-text">PRIMARY ENDPOINT // EMAIL</span>
+            <h3>scharanbabu9964@gmail.com</h3>
+            <p class="muted-copy">Fastest response channel for interview scheduling and technical assessments.</p>
+            <div class="contact-actions">
+              <a href="mailto:scharanbabu9964@gmail.com" class="btn btn-primary">Send Email</a>
+              <button type="button" id="copy-email-btn" class="btn btn-secondary" data-email="scharanbabu9964@gmail.com">Copy Address</button>
+            </div>
+            <p id="copy-status" class="mono-tag copy-feedback" role="status" aria-live="polite"></p>
+          </article>
+
+          <article class="hud-frame contact-card">
+            <span class="mono-tag accent-text">REPOSITORIES &amp; PROFILE</span>
+            <h3>Code &amp; Credentials</h3>
+            <ul class="clean-list endpoint-list">
+              <li>
+                <a href="https://github.com/scharanbabu9964-cmyk" target="_blank" rel="noopener noreferrer">
+                  <span class="mono-tag">[GITHUB]</span>
+                  <span>github.com/scharanbabu9964-cmyk</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/scharan-babu9964" target="_blank" rel="noopener noreferrer">
+                  <span class="mono-tag">[LINKEDIN]</span>
+                  <span>linkedin.com/in/scharan-babu9964</span>
+                </a>
+              </li>
+              <li>
+                <a href="./S_Charan_Babu_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                  <span class="mono-tag">[RESUME]</span>
+                  <span>Download Public Resume (PDF)</span>
+                </a>
+              </li>
+            </ul>
+            <p class="mono-tag location-tag">BASE LOCATION // BENGALURU, INDIA</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="mono-tag">S CHARAN BABU // SDE (INFRASTRUCTURE)</p>
+      <p class="mono-tag">STATIC BUILD · ZERO FRAMEWORKS · GITHUB PAGES READY</p>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL DIALOG FOR CASE STUDIES -->
+  <dialog id="case-study-dialog" class="case-dialog hud-frame" closedby="any" aria-labelledby="dialog-project-title">
+    <div class="dialog-head">
+      <div>
+        <p id="dialog-project-tag" class="mono-tag accent-text"></p>
+        <h1 id="dialog-project-title" class="dialog-title"></h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="hud-icon-btn dialog-close-btn" aria-label="Close case study" autofocus>
+          <span class="mono-tag">ESC // CLOSE</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="dialog-body">
+      <div class="case-grid">
+        <section class="case-block">
+          <h2 class="case-label">01 // PROBLEM</h2>
+          <p id="dialog-problem" class="body-copy"></p>
+        </section>
+        <section class="case-block">
+          <h2 class="case-label">02 // APPROACH</h2>
+          <p id="dialog-approach" class="body-copy"></p>
+        </section>
+      </div>
+
+      <section class="case-block architecture-block">
+        <h2 class="case-label">03 // ARCHITECTURE DIAGRAM</h2>
+        <div id="dialog-architecture" class="architecture-canvas"></div>
+      </section>
+
+      <section class="case-block">
+        <h2 class="case-label">04 // VERIFIED RESULT</h2>
+        <p id="dialog-result" class="body-copy"></p>
+        <ul id="dialog-stack" class="chip-list"></ul>
+      </section>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
