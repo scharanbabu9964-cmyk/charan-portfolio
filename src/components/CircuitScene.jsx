@@ -309,6 +309,12 @@ export default function CircuitScene({ activeSection, onSelectSection, reducedMo
         <DotGridPoints compact={compact} theme={theme} />
 
         <ProcessorChip reducedMotion={reducedMotion} theme={theme} />
+        {berserk && (
+          <mesh position={[0, 0.3, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <ringGeometry args={[1.52, 1.62, 64]} />
+            <meshBasicMaterial color="#dc2626" transparent opacity={0.45} side={THREE.DoubleSide} />
+          </mesh>
+        )}
 
         {BLOCK_CONFIG.map((block) => {
           const isLit = hoveredId === block.id || activeSection === block.id;

@@ -31,6 +31,7 @@ import {
   SKILL_GROUPS
 } from './data/portfolioData';
 import StarfieldBlackHoleCanvas from './components/StarfieldBlackHoleCanvas';
+import BerserkEclipseBackdrop from './components/BerserkEclipseBackdrop';
 import StaticCircuitFallback from './components/StaticCircuitFallback';
 import ProjectModal from './components/ProjectModal';
 import EmailModal from './components/EmailModal';
@@ -224,18 +225,13 @@ export default function App() {
       </header>
 
       <main id="top" className="relative z-10">
-        {/* 1. HERO: BLACK SUN ECLIPSE + INTERACTIVE CODING TELEMETRY */}
-        <section className="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16" aria-labelledby="hero-title">
-          {/* Concentric Orbital Rings & Glowing Eclipse Sphere */}
-          <div aria-hidden="true" className="pointer-events-none relative mx-auto mb-6 flex justify-center">
-            <div className="absolute -top-10 h-[360px] w-[360px] rounded-full border border-[var(--card-border)] sm:h-[440px] sm:w-[440px]" />
-            <div className="absolute -top-24 h-[480px] w-[480px] rounded-full border border-dashed border-[var(--card-border)] opacity-70 sm:h-[580px] sm:w-[580px]" />
-            <div className="eclipse-sphere h-56 w-56 rounded-full sm:h-72 sm:w-72" />
-          </div>
+        {/* 1. HERO: BERSERK BLACK SUN ECLIPSE + INTERACTIVE CODING TELEMETRY */}
+        <section className="relative mx-auto max-w-6xl overflow-hidden px-4 pb-16 pt-12 sm:px-6 sm:pt-16" aria-labelledby="hero-title">
+          <BerserkEclipseBackdrop isBerserk={isBerserk} />
 
           <div className="relative -mt-44 text-center sm:-mt-56">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--card-border-hover)] bg-black/85 px-3.5 py-1 font-mono text-[11px] text-slate-200">
-              {isBerserk && <EclipseRuneSigil className="h-3.5 w-3.5 text-red-500" />}
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--card-border-hover)] bg-black/90 px-3 py-1 font-mono text-[10px] text-slate-200 shadow-[0_0_24px_rgba(220,38,38,0.3)] sm:px-3.5 sm:text-[11px]">
+              {isBerserk && <EclipseRuneSigil className="h-3.5 w-3.5 shrink-0 text-red-500" />}
               <span>BCA GRADUATE 2026 · BENGALURU · 8.22 CGPA</span>
             </span>
 

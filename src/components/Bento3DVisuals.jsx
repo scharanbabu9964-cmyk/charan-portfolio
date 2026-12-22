@@ -63,10 +63,16 @@ function GlossyCubeCluster({ paused, theme }) {
                     ? '#0e7490'
                     : '#120d2b'
             }
-            emissiveIntensity={idx % 5 === 0 ? 0.6 : 0.26}
+            emissiveIntensity={idx % 5 === 0 ? 0.65 : 0.28}
           />
         </RoundedBox>
       ))}
+      {berserk && (
+        <mesh rotation={[Math.PI / 2.6, 0.35, 0]}>
+          <torusGeometry args={[1.45, 0.02, 12, 72]} />
+          <meshStandardMaterial color="#ef4444" emissive="#dc2626" emissiveIntensity={1.6} />
+        </mesh>
+      )}
     </group>
   );
 }
