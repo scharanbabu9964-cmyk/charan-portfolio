@@ -2,9 +2,9 @@ export const PROFILE = {
   name: 'S Charan Babu',
   shortCode: 'SCB',
   location: 'Bengaluru, India',
-  degree: 'BCA · Krupanidhi Degree College (CGPA 8.22 / 10)',
-  languages: 'English, Kannada, Hindi, Telugu',
-  focus: 'SDE (Infrastructure) · AI Engineer · Data Analyst · Tech Support',
+  headline: 'Providing the best engineering experience.',
+  summary:
+    "I'm S Charan Babu, a 2026 BCA graduate (8.22/10.0 CGPA) from Krupanidhi Degree College, Bengaluru, focused on backend infrastructure, full-stack web engineering, AI/ML data pipelines, and data analytics. During my AI Engineering internship at Networkers Home, I engineered automated preprocessing and cross-validation pipelines that boosted predictive accuracy by 20% and ranked in the top 5% of internal engineering assessments. I also build containerized, CI/CD-gated platforms (85%+ JUnit coverage, 100+ concurrent requests, sub-150ms API latency) and won the Best Project Award for cutting processing latency by 30%.",
   email: 'scharanbabu9964@gmail.com',
   github: 'https://github.com/scharanbabu9964-cmyk',
   githubHandle: 'github.com/scharanbabu9964-cmyk',
@@ -13,34 +13,34 @@ export const PROFILE = {
   resumeUrl: './S_Charan_Babu_Resume.pdf'
 };
 
-export const MARQUEE_ITEMS = [
-  'PYTHON',
-  'JAVA',
-  'SPRING BOOT',
-  'DOCKER',
-  'KUBERNETES',
-  'JENKINS',
-  'GITLAB CI',
-  'AWS (EC2, S3)',
-  'POSTGRESQL',
-  'MYSQL',
-  'REDIS',
-  'REACT',
-  'NODE.JS',
-  'SCIKIT-LEARN',
-  'JUNIT'
+export const CONSTELLATION_TILES = [
+  { name: 'Python', tag: 'PY', accent: '#38bdf8' },
+  { name: 'Java', tag: 'JVM', accent: '#a855f7' },
+  { name: 'Spring Boot', tag: 'BOOT', accent: '#2dd4bf' },
+  { name: 'Docker', tag: 'CTR', accent: '#00d8ff' },
+  { name: 'Kubernetes', tag: 'K8S', accent: '#818cf8' },
+  { name: 'Jenkins', tag: 'CI/CD', accent: '#f472b6' },
+  { name: 'AWS', tag: 'EC2/S3', accent: '#38bdf8' },
+  { name: 'PostgreSQL', tag: 'SQL', accent: '#2dd4bf' },
+  { name: 'React', tag: 'UI', accent: '#a855f7' },
+  { name: 'Redis', tag: 'CACHE', accent: '#00d8ff' }
 ];
 
 export const PROJECTS = [
   {
     id: 'smartlot',
-    name: 'SMARTLOT',
-    deviceTag: 'DEPLOY_01 // CI/CD GATED PARKING PLATFORM',
-    metric: '85%+',
-    metricLabel: 'JUnit coverage gate',
-    year: '2026',
+    name: 'SmartLot',
+    deviceTag: 'DEPLOY_01 // CI/CD GATED PARKING SYSTEM',
+    metric: '85%+ JUnit Gate · 100+ Concurrent Reqs',
     summary:
-      'End-to-end reservation backend with Spring Boot REST APIs, Jenkins & GitLab CI pipelines, and real-time Recharts occupancy maps.',
+      'End-to-end reservation backend with Spring Boot REST APIs, Jenkins & GitLab CI pipelines, and real-time Recharts geospatial occupancy maps.',
+    codeFile: 'Jenkinsfile · SmartLotController.java',
+    codeLines: [
+      'pipeline { agent any',
+      '  stage("Test Gate") { junit coverage >= 85% }',
+      '  stage("Bench") { target: "100+ concurrent reqs" }',
+      '  stage("Deploy") { container("smartlot-api") }'
+    ],
     isPlaceholder: false,
     problem:
       'Manual parking coordination lacked automated multi-role workflows across drivers, hosts, and admins, real-time occupancy visibility, and automated release quality gates.',
@@ -57,13 +57,18 @@ export const PROJECTS = [
   },
   {
     id: 'visionchef',
-    name: 'VISIONCHEF',
+    name: 'VisionChef',
     deviceTag: 'DEPLOY_02 // CONTAINERIZED AI PLATFORM',
-    metric: '<150ms',
-    metricLabel: 'async upload latency',
-    year: '2026',
+    metric: 'Sub-150ms Upload Latency · Multi-Stage Docker',
     summary:
       'Decoupled full-stack culinary AI platform with multi-stage Docker builds, JWT authentication, and multi-tier RBAC.',
+    codeFile: 'Dockerfile · authMiddleware.js',
+    codeLines: [
+      'FROM node:20-alpine AS builder',
+      'RUN npm ci && npm run build',
+      'app.post("/upload", jwtGuard, rbac(["admin"]),',
+      '  asyncHandler) // latency < 150ms'
+    ],
     isPlaceholder: false,
     problem:
       'Full-stack AI media applications often face blocking multipart file upload bottlenecks, environment drift between local and deployment hosts, and unprotected administrative endpoints.',
@@ -80,16 +85,21 @@ export const PROJECTS = [
   },
   {
     id: 'capstone',
-    name: 'CAPSTONE SUITE',
-    deviceTag: 'DEPLOY_03 // BEST PROJECT AWARD',
-    metric: '-30%',
-    metricLabel: 'processing latency',
-    year: 'Dec 2025',
+    name: 'Final Year Capstone Suite',
+    deviceTag: 'DEPLOY_03 // BEST PROJECT AWARD (DEC 2025)',
+    metric: '-30% Processing Latency · +20% Output Accuracy',
     summary:
-      'Led a developer team to ship 3 production-grade React web apps, re-architecting data structures and validation layers (+20% accuracy).',
+      'Led a developer team to ship 3 production-grade React web apps, re-architecting data structures and validation layers.',
+    codeFile: 'dataPipeline.js · validator.js',
+    codeLines: [
+      'const indexMap = buildLookupIndex(records);',
+      '// eliminated redundant O(n^2) scans -> -30% latency',
+      'const verified = validateSchema(payload);',
+      '// structured validation -> +20% accuracy'
+    ],
     isPlaceholder: false,
     problem:
-      'Client-side data retrieval workflows suffered from redundant iterations and unvalidated payloads, creating processing bottlenecks and inconsistent application output.',
+      'Data retrieval workflows suffered from redundant iterations and unvalidated payloads, creating processing bottlenecks and inconsistent application output.',
     features: [
       'Led a developer team to design and deploy 3 production-grade web applications in React and JavaScript (ES6+)',
       'Reduced processing latency by 30% by re-architecting underlying data structures and eliminating redundant iterations',
@@ -103,13 +113,18 @@ export const PROJECTS = [
   },
   {
     id: 'meditriage-ai',
-    name: 'MEDITRIAGE-AI',
+    name: 'MediTriage-AI',
     deviceTag: 'DEPLOY_04 // CONCEPT PLACEHOLDER',
-    metric: 'DRAFT',
-    metricLabel: 'placeholder details',
-    year: '2026',
+    metric: 'Placeholder Entry — Add Verified Metrics',
     summary:
       'AI-assisted triage workflow concept. [Placeholder summary — add verified problem, features, and links when ready.]',
+    codeFile: 'triage_service.py // placeholder',
+    codeLines: [
+      '# Placeholder module for MediTriage-AI',
+      'def evaluate_intake(payload: dict):',
+      '    # Add verified triage logic & metrics',
+      '    return {"status": "placeholder"}'
+    ],
     isPlaceholder: true,
     problem:
       '[Problem Placeholder] Describe the specific patient intake or clinical triage bottleneck MediTriage-AI addresses once finalized.',
@@ -126,59 +141,51 @@ export const PROJECTS = [
   }
 ];
 
-export const MILESTONES = [
+export const SKILL_GROUPS = [
   {
-    title: 'AI Engineering Intern',
-    subtitle: 'NH Networkers Home (Victor Chasex Pvt. Ltd.) · +20% model accuracy · Top 5% rank',
-    date: 'Feb–Mar 2026',
-    tag: 'INTERNSHIP'
+    title: 'Languages',
+    items: ['Java', 'Python', 'SQL', 'C++', 'JavaScript (ES6+)']
   },
   {
-    title: 'GenAI Data Analytics Simulation',
-    subtitle: 'Tata · Enterprise AI analytics & data modeling simulation',
-    date: '2026',
-    tag: 'CERT'
+    title: 'Backend, Data & Caching',
+    items: ['Spring Boot', 'Spring MVC', 'Node.js', 'Express.js', 'REST APIs', 'PostgreSQL', 'MySQL', 'Redis', 'JWT & RBAC']
   },
   {
-    title: 'Best Project Award',
-    subtitle: 'Final Year Technical Presentation · Krupanidhi Degree College',
-    date: 'Dec 2025',
-    tag: 'HONOR'
-  },
-  {
-    title: 'BCA Computer Applications',
-    subtitle: 'Krupanidhi Degree College, Bengaluru · CGPA 8.22 / 10.0',
-    date: '2023–2026',
-    tag: 'DEGREE'
-  },
-  {
-    title: 'PUC – CEBA',
-    subtitle: 'St. Francis PU College, Bengaluru · Score 89.0%',
-    date: '2021–2023',
-    tag: 'SCHOOL'
+    title: 'Cloud, DevOps & AI/ML',
+    items: ['Docker', 'Kubernetes', 'AWS (EC2, S3)', 'Jenkins', 'GitLab CI', 'Git', 'JUnit', 'Postman', 'Scikit-learn', 'Pandas', 'NumPy']
   }
 ];
 
-export const TOOLKIT_CARDS = [
+export const EXPERIENCE = {
+  role: 'AI Engineering Intern',
+  company: 'Networkers Home (Victor Chasex Pvt. Ltd.)',
+  location: 'Bengaluru, India',
+  period: 'Feb 2026 – Mar 2026',
+  highlights: [
+    'Engineered automated data preprocessing, outlier detection, and feature extraction pipelines using Python, Pandas, and Scikit-learn for production modeling.',
+    'Refined data cleaning, imputation, and cross-validation workflows, boosting model predictive accuracy by 20% across internal enterprise benchmark evaluations.',
+    'Ranked in the top 5% of candidates across internal engineering assessments, demonstrating strong algorithmic problem-solving and system implementation skills.',
+    'Collaborated with cross-functional engineers in daily Agile stand-ups, maintaining modular Git version control, unit tests, and technical documentation for delivery handoffs.'
+  ]
+};
+
+export const EDUCATION = [
   {
-    index: '01',
-    title: 'Cloud, DevOps & Infra',
-    description:
-      'Automated build, test, and release pipelines with containerization, branch protection, and cloud compute.',
-    tags: ['Docker', 'Kubernetes', 'AWS (EC2, S3)', 'Jenkins', 'GitLab CI', 'Git', 'JUnit', 'Postman']
+    degree: 'Bachelor of Computer Applications (BCA)',
+    institution: 'Krupanidhi Degree College, Bengaluru',
+    period: '2023 – 2026',
+    score: 'CGPA: 8.22 / 10.0'
   },
   {
-    index: '02',
-    title: 'Backend & Data Systems',
-    description:
-      'RESTful APIs, role-based access control, relational schemas, and low-latency caching layers.',
-    tags: ['Java', 'Spring Boot', 'Node.js', 'Express.js', 'PostgreSQL', 'MySQL', 'Redis', 'JWT / RBAC']
-  },
-  {
-    index: '03',
-    title: 'AI / ML, Analytics & Core',
-    description:
-      'High-dimensional preprocessing, feature extraction, cross-validation, and data-structure optimization.',
-    tags: ['Python', 'SQL', 'C++', 'JavaScript (ES6+)', 'Scikit-learn', 'Pandas', 'NumPy', 'DSA / OOP']
+    degree: 'Pre-University Course (PUC) – CEBA',
+    institution: 'St. Francis PU College, Bengaluru',
+    period: '2021 – 2023',
+    score: 'Score: 89.0%'
   }
+];
+
+export const CERTIFICATIONS = [
+  { title: 'Best Project Award — Final Year Technical Presentation, Krupanidhi Degree College', date: 'Dec 2025' },
+  { title: 'AI Internship Certification — Networkers Home / Victor Chasex Pvt. Ltd.', date: '2026' },
+  { title: 'GenAI Data Analytics Job Simulation — Tata', date: '2026' }
 ];

@@ -4,50 +4,21 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Html, RoundedBox } from '@react-three/drei';
 
 const BLOCK_CONFIG = [
-  {
-    id: 'projects',
-    label: 'PROJECTS',
-    sub: '03 DEVICES',
-    pos: [-3.2, 0.22, -1.6],
-    accent: '#FFB020'
-  },
-  {
-    id: 'skills',
-    label: 'SKILLS',
-    sub: 'KEYCAP MATRIX',
-    pos: [3.2, 0.22, -1.6],
-    accent: '#2DD4BF'
-  },
-  {
-    id: 'experience',
-    label: 'EXPERIENCE',
-    sub: 'NH INTERN',
-    pos: [-3.2, 0.22, 1.8],
-    accent: '#2DD4BF'
-  },
-  {
-    id: 'education',
-    label: 'EDUCATION',
-    sub: 'BCA 2023-26',
-    pos: [3.2, 0.22, 1.8],
-    accent: '#FFB020'
-  },
-  {
-    id: 'contact',
-    label: 'CONTACT',
-    sub: 'I/O BUS',
-    pos: [0, 0.22, 3.3],
-    accent: '#2DD4BF'
-  }
+  { id: 'projects', label: 'PROJECTS', sub: 'CODE & APPS', pos: [-3.2, 0.22, -1.6], accent: '#00d8ff' },
+  { id: 'skills', label: 'SKILLS', sub: 'TECH MATRIX', pos: [3.2, 0.22, -1.6], accent: '#a855f7' },
+  { id: 'experience', label: 'EXPERIENCE', sub: 'NH INTERN', pos: [-3.2, 0.22, 1.8], accent: '#2dd4bf' },
+  { id: 'education', label: 'EDUCATION', sub: 'BCA 8.22 CGPA', pos: [3.2, 0.22, 1.8], accent: '#00d8ff' },
+  { id: 'contact', label: 'CONTACT', sub: 'CONNECT', pos: [0, 0.22, 3.3], accent: '#a855f7' }
 ];
 
 const CAMERA_VIEWS = {
-  hero: { pos: [7.2, 7.0, 8.4], target: [0, 0.15, 0.45] },
-  projects: { pos: [-0.2, 4.8, 3.2], target: [-2.4, 0.22, -1.1] },
-  skills: { pos: [5.8, 4.8, 3.2], target: [2.3, 0.22, -1.1] },
-  experience: { pos: [-0.3, 4.6, 6.2], target: [-2.4, 0.22, 1.4] },
-  education: { pos: [5.8, 4.6, 6.2], target: [2.3, 0.22, 1.4] },
-  contact: { pos: [2.2, 4.4, 7.6], target: [0, 0.22, 2.4] }
+  about: { pos: [7.4, 7.2, 8.6], target: [0, 0.15, 0.45] },
+  hub: { pos: [7.4, 7.2, 8.6], target: [0, 0.15, 0.45] },
+  projects: { pos: [-0.2, 4.9, 3.3], target: [-2.4, 0.22, -1.1] },
+  skills: { pos: [5.8, 4.9, 3.3], target: [2.3, 0.22, -1.1] },
+  experience: { pos: [-0.3, 4.7, 6.2], target: [-2.4, 0.22, 1.4] },
+  education: { pos: [5.8, 4.7, 6.2], target: [2.3, 0.22, 1.4] },
+  contact: { pos: [2.2, 4.5, 7.7], target: [0, 0.22, 2.4] }
 };
 
 function createChipTopTexture() {
@@ -56,38 +27,34 @@ function createChipTopTexture() {
   canvas.height = 512;
   const ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = '#141B2A';
+  ctx.fillStyle = '#09071a';
   ctx.fillRect(0, 0, 512, 512);
 
-  // Subtle circuit traces
-  ctx.strokeStyle = 'rgba(45, 212, 191, 0.25)';
+  ctx.strokeStyle = 'rgba(0, 216, 255, 0.35)';
   ctx.lineWidth = 4;
   ctx.strokeRect(24, 24, 464, 464);
 
-  ctx.strokeStyle = 'rgba(255, 176, 32, 0.75)';
+  ctx.strokeStyle = 'rgba(168, 85, 247, 0.85)';
   ctx.lineWidth = 5;
   ctx.strokeRect(42, 42, 428, 428);
 
-  // Corner pin marks
-  ctx.fillStyle = '#FFB020';
+  ctx.fillStyle = '#00d8ff';
   [
     [54, 54],
     [444, 54],
     [54, 444],
     [444, 444]
-  ].forEach(([x, y]) => {
-    ctx.fillRect(x, y, 14, 14);
-  });
+  ].forEach(([x, y]) => ctx.fillRect(x, y, 14, 14));
 
-  ctx.fillStyle = '#E8EDF5';
-  ctx.font = 'bold 116px "Space Grotesk", Arial, sans-serif';
+  ctx.fillStyle = '#F8FAFC';
+  ctx.font = 'bold 118px "Space Grotesk", Arial, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('SCB', 256, 224);
 
-  ctx.fillStyle = '#2DD4BF';
+  ctx.fillStyle = '#2dd4bf';
   ctx.font = '600 28px "JetBrains Mono", monospace';
-  ctx.fillText('DEV_CORE // 2026', 256, 326);
+  ctx.fillText('SYSTEM_HUB // 2026', 256, 326);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.anisotropy = 4;
@@ -120,38 +87,23 @@ function ProcessorChip({ reducedMotion }) {
 
   return (
     <group ref={chipRef} position={[0, 0.18, 0]}>
-      {/* Matte PCB Base Socket */}
-      <RoundedBox args={[2.1, 0.18, 2.1]} radius={0.05} smoothness={3} position={[0, 0, 0]}>
-        <meshStandardMaterial color="#0f172a" roughness={0.78} metalness={0.22} />
+      <RoundedBox args={[2.1, 0.18, 2.1]} radius={0.05} smoothness={3}>
+        <meshStandardMaterial color="#0b081f" roughness={0.75} metalness={0.25} />
       </RoundedBox>
-
-      {/* Amber Power Collar */}
       <RoundedBox args={[1.82, 0.08, 1.82]} radius={0.03} smoothness={2} position={[0, 0.12, 0]}>
-        <meshStandardMaterial
-          color="#FFB020"
-          emissive="#FFB020"
-          emissiveIntensity={0.65}
-          roughness={0.4}
-          metalness={0.4}
-        />
+        <meshStandardMaterial color="#7042f8" emissive="#7042f8" emissiveIntensity={0.85} roughness={0.35} />
       </RoundedBox>
-
-      {/* Main SCB Silicon Die */}
       <RoundedBox args={[1.7, 0.24, 1.7]} radius={0.05} smoothness={3} position={[0, 0.24, 0]}>
-        <meshStandardMaterial color="#141B2A" roughness={0.65} metalness={0.35} />
+        <meshStandardMaterial color="#120e2e" roughness={0.6} metalness={0.35} />
       </RoundedBox>
-
-      {/* Top Labelled Plate */}
       <mesh position={[0, 0.365, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[1.56, 1.56]} />
-        <meshStandardMaterial map={topTex} roughness={0.5} metalness={0.2} />
+        <meshStandardMaterial map={topTex} roughness={0.45} metalness={0.2} />
       </mesh>
-
-      {/* Gold / Amber Hardware Pins */}
       {pins.map((p, idx) => (
         <mesh key={idx} position={p}>
           <boxGeometry args={[0.08, 0.05, 0.08]} />
-          <meshStandardMaterial color="#FFB020" metalness={0.7} roughness={0.25} />
+          <meshStandardMaterial color="#00d8ff" emissive="#00d8ff" emissiveIntensity={0.45} metalness={0.6} roughness={0.25} />
         </mesh>
       ))}
     </group>
@@ -174,18 +126,14 @@ function CableWithPulses({ endPos, isLit, reducedMotion }) {
 
   useFrame(({ clock }) => {
     if (reducedMotion) return;
-    const speed = isLit ? 0.52 : 0.28;
+    const speed = isLit ? 0.55 : 0.28;
     const t1 = (clock.elapsedTime * speed) % 1;
     const t2 = (clock.elapsedTime * speed + 0.5) % 1;
-    if (pulse1Ref.current) {
-      pulse1Ref.current.position.copy(curve.getPointAt(t1));
-    }
-    if (pulse2Ref.current) {
-      pulse2Ref.current.position.copy(curve.getPointAt(t2));
-    }
+    if (pulse1Ref.current) pulse1Ref.current.position.copy(curve.getPointAt(t1));
+    if (pulse2Ref.current) pulse2Ref.current.position.copy(curve.getPointAt(t2));
   });
 
-  const cableColor = isLit ? '#FFB020' : '#2DD4BF';
+  const cableColor = isLit ? '#00d8ff' : '#2dd4bf';
 
   return (
     <group>
@@ -193,7 +141,7 @@ function CableWithPulses({ endPos, isLit, reducedMotion }) {
         <meshStandardMaterial
           color={cableColor}
           emissive={cableColor}
-          emissiveIntensity={isLit ? 1.55 : 0.45}
+          emissiveIntensity={isLit ? 1.7 : 0.45}
           roughness={0.4}
           metalness={0.3}
         />
@@ -202,11 +150,11 @@ function CableWithPulses({ endPos, isLit, reducedMotion }) {
         <>
           <mesh ref={pulse1Ref}>
             <sphereGeometry args={[isLit ? 0.095 : 0.075, 10, 10]} />
-            <meshStandardMaterial color="#E8EDF5" emissive={cableColor} emissiveIntensity={2.4} />
+            <meshStandardMaterial color="#ffffff" emissive="#00d8ff" emissiveIntensity={2.5} />
           </mesh>
           <mesh ref={pulse2Ref}>
             <sphereGeometry args={[isLit ? 0.085 : 0.065, 10, 10]} />
-            <meshStandardMaterial color="#E8EDF5" emissive="#2DD4BF" emissiveIntensity={2.0} />
+            <meshStandardMaterial color="#ffffff" emissive="#a855f7" emissiveIntensity={2.2} />
           </mesh>
         </>
       )}
@@ -216,11 +164,10 @@ function CableWithPulses({ endPos, isLit, reducedMotion }) {
 
 function CircuitBlock({ block, isActive, isHovered, onHover, onSelect, showLabels }) {
   const lit = isActive || isHovered;
-  const trimColor = lit ? '#FFB020' : block.accent;
+  const trimColor = lit ? '#00d8ff' : block.accent;
 
   return (
     <group position={block.pos}>
-      {/* Matte Hardware Base */}
       <RoundedBox
         args={[1.65, 0.34, 1.15]}
         radius={0.06}
@@ -240,57 +187,29 @@ function CircuitBlock({ block, isActive, isHovered, onHover, onSelect, showLabel
           onSelect(block.id);
         }}
       >
-        <meshStandardMaterial color="#141B2A" roughness={0.72} metalness={0.28} />
+        <meshStandardMaterial color="#120e2e" roughness={0.68} metalness={0.32} />
       </RoundedBox>
 
-      {/* Glowing Rim */}
       <RoundedBox args={[1.7, 0.07, 1.2]} radius={0.03} smoothness={2} position={[0, -0.11, 0]}>
         <meshStandardMaterial
           color={trimColor}
           emissive={trimColor}
-          emissiveIntensity={lit ? 1.4 : 0.35}
+          emissiveIntensity={lit ? 1.5 : 0.4}
           roughness={0.4}
         />
       </RoundedBox>
 
-      {/* Miniature Hardware Detail on Top */}
-      {block.id === 'projects' && (
-        <group position={[0, 0.24, 0]}>
-          {[-0.45, 0, 0.45].map((x, idx) => (
-            <RoundedBox key={idx} args={[0.32, 0.16, 0.56]} radius={0.03} position={[x, 0, 0]}>
-              <meshStandardMaterial
-                color="#1f2937"
-                emissive={idx === 0 ? '#FFB020' : '#2DD4BF'}
-                emissiveIntensity={lit ? 0.65 : 0.2}
-              />
-            </RoundedBox>
-          ))}
-        </group>
-      )}
-
-      {block.id === 'skills' && (
-        <group position={[0, 0.22, 0]}>
-          {[-0.45, 0, 0.45].map((x) =>
-            [-0.22, 0.22].map((z) => (
-              <RoundedBox key={`${x}-${z}`} args={[0.3, 0.12, 0.3]} radius={0.03} position={[x, 0, z]}>
-                <meshStandardMaterial color="#1e293b" emissive="#2DD4BF" emissiveIntensity={lit ? 0.55 : 0.16} />
-              </RoundedBox>
-            ))
-          )}
-        </group>
-      )}
-
       {showLabels && (
         <Html position={[0, 0.52, 0]} center distanceFactor={10} style={{ pointerEvents: 'none' }}>
           <div
-            className={`whitespace-nowrap rounded border px-2.5 py-1 text-center font-mono text-[10px] tracking-wider shadow-lg transition-colors ${
+            className={`whitespace-nowrap rounded-md border px-2.5 py-1 text-center font-mono text-[10px] tracking-wider shadow-lg ${
               lit
-                ? 'border-[#FFB020] bg-[#0A0E17]/95 text-[#FFB020]'
-                : 'border-[#2DD4BF]/40 bg-[#141B2A]/90 text-[#E8EDF5]'
+                ? 'border-[#00d8ff] bg-[#030014]/95 text-[#00d8ff]'
+                : 'border-[#7042f8]/50 bg-[#0d0a24]/90 text-slate-100'
             }`}
           >
             <div className="font-bold">{block.label}</div>
-            <div className="text-[9px] text-[#2DD4BF]">{block.sub}</div>
+            <div className="text-[9px] text-[#2dd4bf]">{block.sub}</div>
           </div>
         </Html>
       )}
@@ -299,11 +218,11 @@ function CircuitBlock({ block, isActive, isHovered, onHover, onSelect, showLabel
 }
 
 function CameraRig({ activeSection, hoveredId, reducedMotion }) {
-  const targetLook = useRef(new THREE.Vector3(0, 0.15, 0.35));
+  const targetLook = useRef(new THREE.Vector3(0, 0.15, 0.45));
 
   useFrame((state, delta) => {
-    const viewKey = hoveredId || activeSection || 'hero';
-    const view = CAMERA_VIEWS[viewKey] || CAMERA_VIEWS.hero;
+    const viewKey = hoveredId || activeSection || 'hub';
+    const view = CAMERA_VIEWS[viewKey] || CAMERA_VIEWS.hub;
     const speed = reducedMotion ? 10 : 3.2;
 
     state.camera.position.x = THREE.MathUtils.damp(state.camera.position.x, view.pos[0], speed, delta);
@@ -338,7 +257,7 @@ function DotGridPoints({ compact }) {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" count={positions.length / 3} array={positions} itemSize={3} />
       </bufferGeometry>
-      <pointsMaterial size={0.045} color="#2DD4BF" transparent opacity={0.35} />
+      <pointsMaterial size={0.045} color="#a855f7" transparent opacity={0.4} />
     </points>
   );
 }
@@ -347,31 +266,28 @@ export default function CircuitScene({ activeSection, onSelectSection, reducedMo
   const [hoveredId, setHoveredId] = useState(null);
 
   return (
-    <div className="relative h-full w-full" aria-label="Interactive 3D developer circuit board">
+    <div className="relative h-full w-full" aria-label="Interactive 3D system architecture hub">
       <Canvas
         dpr={compact ? [1, 1.5] : [1, 2]}
-        camera={{ position: [7.2, 7.0, 8.4], fov: compact ? 48 : 42 }}
+        camera={{ position: [7.4, 7.2, 8.6], fov: compact ? 48 : 42 }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
       >
-        <color attach="background" args={['#0A0E17']} />
-        <fog attach="fog" args={['#0A0E17', 10, 22]} />
+        <color attach="background" args={['#050318']} />
+        <fog attach="fog" args={['#050318', 11, 24]} />
 
-        <ambientLight intensity={0.75} />
+        <ambientLight intensity={0.85} />
         <directionalLight position={[6, 10, 6]} intensity={1.1} color="#E8EDF5" />
-        <pointLight position={[0, 3.2, 0]} intensity={2.6} distance={10} color="#FFB020" />
-        <pointLight position={[-4, 2.2, 3]} intensity={1.6} distance={9} color="#2DD4BF" />
+        <pointLight position={[0, 3.2, 0]} intensity={3.0} distance={11} color="#7042f8" />
+        <pointLight position={[-4, 2.2, 3]} intensity={2.0} distance={10} color="#00d8ff" />
 
-        {/* Matte Hardware Board Surface + Faint Dot Grid */}
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[28, 28]} />
-          <meshStandardMaterial color="#0A0E17" roughness={0.95} metalness={0.08} />
+          <meshStandardMaterial color="#050318" roughness={0.95} metalness={0.08} />
         </mesh>
         <DotGridPoints compact={compact} />
 
-        {/* Central SCB Processor */}
         <ProcessorChip reducedMotion={reducedMotion} />
 
-        {/* Glowing Cables & Hardware Blocks */}
         {BLOCK_CONFIG.map((block) => {
           const isLit = hoveredId === block.id || activeSection === block.id;
           return (

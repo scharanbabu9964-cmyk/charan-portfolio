@@ -5,9 +5,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
-    background-color: #050507;
-    color: #f4f4f6;
+    scroll-padding-top: 86px;
+    background-color: #030014;
+    color: #f1f5f9;
     font-family: "Inter", system-ui, sans-serif;
   }
 
@@ -17,59 +17,93 @@
     }
   }
 
+  h1, h2, h3, h4 {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+  }
+
   :where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
-    outline: 3px solid #ff2a2a;
+    outline: 3px solid #00d8ff;
     outline-offset: 3px;
   }
 }
 
-.font-condensed {
-  font-family: "Barlow Condensed", "Space Grotesk", sans-serif;
+.cosmic-glass {
+  background: linear-gradient(165deg, rgba(16, 12, 38, 0.78), rgba(7, 5, 22, 0.88));
+  border: 1px solid rgba(112, 66, 248, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 44px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(14px);
 }
 
-.font-display {
-  font-family: "Space Grotesk", system-ui, sans-serif;
+.cosmic-glass:hover {
+  border-color: rgba(0, 216, 255, 0.55);
 }
 
-.crimson-vignette {
-  background:
-    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 38, 38, 0.16), transparent 70%),
-    radial-gradient(ellipse 80% 40% at 50% 100%, rgba(255, 38, 38, 0.18), transparent 70%);
+.gradient-text {
+  background: linear-gradient(90deg, #a855f7 0%, #38bdf8 50%, #2dd4bf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.wireframe-box {
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(16, 16, 22, 0.45);
-  transition: border-color 180ms ease, background-color 180ms ease;
+.btn-cosmic {
+  background: linear-gradient(90deg, #6d28d9 0%, #0891b2 100%);
+  box-shadow: 0 0 24px rgba(109, 40, 217, 0.45);
 }
 
-.wireframe-box:hover {
-  border-color: rgba(255, 42, 42, 0.65);
-  background: rgba(24, 16, 20, 0.6);
+.btn-cosmic:hover {
+  filter: brightness(1.12);
 }
 
-/* Marquee Ticker */
-.marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 2.5rem;
+/* 3D Perspective Coding / Developer Card Stage */
+.code-stage-3d {
+  perspective: 900px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  body:not(.fx-paused) .marquee-track {
-    animation: marqueeScroll 26s linear infinite;
+.code-window-3d {
+  transform: rotateX(8deg) rotateY(-10deg) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 280ms ease;
+  box-shadow:
+    -12px 18px 34px rgba(0, 0, 0, 0.65),
+    0 0 26px rgba(112, 66, 248, 0.22);
+}
+
+.group:hover .code-window-3d {
+  transform: rotateX(2deg) rotateY(-3deg) scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-window-3d,
+  .group:hover .code-window-3d {
+    transform: none;
   }
-  body:not(.fx-paused) .marquee-track:hover {
-    animation-play-state: paused;
-  }
 }
 
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
+/* 3D Keycap Hardware Tiles */
+.keycap-cosmic {
+  background: linear-gradient(180deg, #171236 0%, #0c0820 100%);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  box-shadow:
+    0 4px 0 #04020e,
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 14px rgba(0, 216, 255, 0.08);
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.keycap-cosmic:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 216, 255, 0.7);
+  box-shadow:
+    0 6px 0 #04020e,
+    inset 0 1px 0 rgba(0, 216, 255, 0.22),
+    0 0 20px rgba(0, 216, 255, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keycap-cosmic:hover {
+    transform: none;
   }
 }
 
@@ -84,7 +118,7 @@ dialog.hw-dialog {
 }
 
 dialog.hw-dialog::backdrop {
-  background: rgba(4, 4, 7, 0.85);
+  background: rgba(3, 0, 20, 0.84);
   backdrop-filter: blur(8px);
   overflow: hidden;
   overscroll-behavior: contain;
