@@ -25,7 +25,6 @@ export default function ProjectModal({ project, onClose }) {
     };
     dlg.addEventListener('close', handleClose);
 
-    // Safari fallback for closedby="any"
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       let pressedOutside = false;
       const outside = (e) => {
@@ -55,14 +54,14 @@ export default function ProjectModal({ project, onClose }) {
       ref={dialogRef}
       closedby="any"
       aria-labelledby="project-modal-title"
-      className="hw-dialog w-[min(92vw,760px)] rounded-xl border border-[#FFB020]/50 bg-[#141B2A] p-0 text-[#E8EDF5] shadow-2xl"
+      className="hw-dialog w-[min(92vw,760px)] rounded-xl border border-[#FF2A2A]/50 bg-[#0d0d12] p-0 text-[#F4F4F6] shadow-2xl"
     >
       {project && (
         <div>
-          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-700/60 bg-[#141B2A]/95 px-6 py-4 backdrop-blur">
+          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/10 bg-[#0d0d12]/95 px-6 py-4 backdrop-blur">
             <div>
-              <p className="font-mono text-xs tracking-wider text-[#2DD4BF]">{project.deviceTag}</p>
-              <h1 id="project-modal-title" className="mt-1 text-2xl font-bold text-[#E8EDF5]">
+              <p className="font-mono text-xs tracking-wider text-[#FF3B30]">{project.deviceTag}</p>
+              <h1 id="project-modal-title" className="font-condensed mt-1 text-3xl font-extrabold uppercase tracking-wide text-white">
                 {project.name}
               </h1>
             </div>
@@ -71,7 +70,7 @@ export default function ProjectModal({ project, onClose }) {
                 type="submit"
                 autoFocus
                 aria-label="Close project details"
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-600 bg-[#0A0E17] px-3 py-1.5 font-mono text-xs text-[#E8EDF5] hover:border-[#FFB020] hover:text-[#FFB020]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/20 bg-black px-3.5 py-1.5 font-mono text-xs text-white hover:border-[#FF2A2A] hover:text-[#FF2A2A]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
                 <span>ESC</span>
@@ -81,35 +80,35 @@ export default function ProjectModal({ project, onClose }) {
 
           <div className="space-y-5 p-6">
             {project.isPlaceholder && (
-              <p className="rounded-lg border border-[#FFB020]/40 bg-[#FFB020]/10 px-4 py-2.5 text-sm text-[#FFB020]">
+              <p className="rounded-lg border border-[#FF2A2A]/40 bg-[#FF2A2A]/10 px-4 py-2.5 text-sm text-[#FF8A80]">
                 Placeholder entry: MediTriage-AI details and links are marked clearly for you to fill in with verified project facts.
               </p>
             )}
 
-            <section className="rounded-lg border border-slate-700/60 bg-[#0A0E17]/70 p-4">
-              <h2 className="font-mono text-xs tracking-wider text-[#FFB020]">01 // PROBLEM</h2>
+            <section className="rounded-lg border border-white/10 bg-[#050507] p-4">
+              <h2 className="font-mono text-xs tracking-wider text-[#FF3B30]">01 // PROBLEM</h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">{project.problem}</p>
             </section>
 
-            <section className="rounded-lg border border-slate-700/60 bg-[#0A0E17]/70 p-4">
-              <h2 className="font-mono text-xs tracking-wider text-[#2DD4BF]">02 // FEATURES</h2>
+            <section className="rounded-lg border border-white/10 bg-[#050507] p-4">
+              <h2 className="font-mono text-xs tracking-wider text-[#FF3B30]">02 // KEY FEATURES &amp; ARCHITECTURE</h2>
               <ul className="mt-2 space-y-2 text-sm text-slate-300">
                 {project.features.map((feat, idx) => (
                   <li key={idx} className="flex gap-2">
-                    <span className="font-mono text-[#2DD4BF]" aria-hidden="true">&gt;</span>
+                    <span className="font-mono text-[#FF3B30]" aria-hidden="true">&gt;</span>
                     <span>{feat}</span>
                   </li>
                 ))}
               </ul>
             </section>
 
-            <section className="rounded-lg border border-slate-700/60 bg-[#0A0E17]/70 p-4">
-              <h2 className="font-mono text-xs tracking-wider text-[#FFB020]">03 // TECH STACK</h2>
+            <section className="rounded-lg border border-white/10 bg-[#050507] p-4">
+              <h2 className="font-mono text-xs tracking-wider text-[#FF3B30]">03 // TECH STACK</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {project.techStack.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded border border-slate-600/70 bg-[#141B2A] px-2.5 py-1 font-mono text-xs text-[#E8EDF5]"
+                    className="rounded border border-white/15 bg-[#121218] px-2.5 py-1 font-mono text-xs text-white"
                   >
                     {tech}
                   </li>
@@ -123,13 +122,13 @@ export default function ProjectModal({ project, onClose }) {
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#FFB020] px-4 py-2 text-sm font-semibold text-[#0A0E17] hover:brightness-110"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#FF2A2A] px-5 py-2 text-sm font-semibold text-white hover:brightness-110"
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   <span>Live Demo</span>
                 </a>
               ) : (
-                <span className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-dashed border-slate-600 bg-[#0A0E17] px-4 py-2 font-mono text-xs text-slate-400">
+                <span className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-dashed border-white/25 bg-black px-4 py-2 font-mono text-xs text-slate-400">
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   <span>{project.demoLabel}</span>
                 </span>
@@ -139,7 +138,7 @@ export default function ProjectModal({ project, onClose }) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#2DD4BF]/50 bg-[#141B2A] px-4 py-2 text-sm font-semibold text-[#2DD4BF] hover:bg-[#2DD4BF]/10"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-2 text-sm font-semibold text-white hover:border-[#FF2A2A]"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 <span>{project.githubLabel}</span>

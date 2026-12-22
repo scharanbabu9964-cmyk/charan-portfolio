@@ -2,29 +2,28 @@ import React, { Component, Suspense, lazy, useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
+  ArrowUpRight,
   Cpu,
   Download,
-  ExternalLink,
-  FolderGit2,
   Github,
-  GraduationCap,
   Linkedin,
   Mail,
   Pause,
   Play,
-  Terminal
+  X
 } from 'lucide-react';
 import {
-  CIRCUIT_NODES,
-  EDUCATION,
-  EXPERIENCE,
+  MARQUEE_ITEMS,
+  MILESTONES,
   PROFILE,
   PROJECTS,
-  SKILL_GROUPS
+  TOOLKIT_CARDS
 } from './data/portfolioData';
-import StaticCircuitFallback from './components/StaticCircuitFallback';
+import CursorSwarmCanvas from './components/CursorSwarmCanvas';
+import CursorSphere3D from './components/CursorSphere3D';
 import ProjectModal from './components/ProjectModal';
 import EmailModal from './components/EmailModal';
+import StaticCircuitFallback from './components/StaticCircuitFallback';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,11 +31,8 @@ const CircuitScene = lazy(() => import('./components/CircuitScene'));
 
 function isWebGLAvailable() {
   try {
-    const canvas = document.createElement('canvas');
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext('webgl2') || canvas.getContext('webgl'))
-    );
+    const c = document.createElement('canvas');
+    return Boolean(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
   } catch {
     return false;
   }
@@ -53,19 +49,25 @@ class WebGLErrorBoundary extends Component {
   }
 
   render() {
-    if (this.state.hasError) {
-      return this.props.fallback;
-    }
+    if (this.state.hasError) return this.props.fallback;
     return this.props.children;
   }
 }
 
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'work', label: 'Work' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' }
+];
+
 export default function App() {
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeNav, setActiveNav] = useState('home');
   const [selectedProject, setSelectedProject] = useState(null);
   const [emailModalOpen, setEmailModalOpen] = useState(false);
+  const [circuitOpen, setCircuitOpen] = useState(false);
   const [webglSupported, setWebglSupported] = useState(true);
-  const [isMobile, setIsMobile] = useState(false);
   const [motionPaused, setMotionPaused] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -73,25 +75,23 @@ export default function App() {
 
   useEffect(() => {
     setWebglSupported(isWebGLAvailable());
-    const updateViewport = () => setIsMobile(window.innerWidth < 768);
-    updateViewport();
-    window.addEventListener('resize', updateViewport);
-    return () => window.removeEventListener('resize', updateViewport);
   }, []);
 
-  // GSAP ScrollTrigger camera sync across sections
+  useEffect(() => {
+    document.body.classList.toggle('fx-paused', motionPaused);
+  }, [motionPaused]);
+
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const ids = ['hero', 'projects', 'skills', 'experience', 'education', 'contact'];
-      ids.forEach((id) => {
+      NAV_ITEMS.forEach(({ id }) => {
         const el = document.getElementById(id);
         if (!el) return;
         ScrollTrigger.create({
           trigger: el,
-          start: 'top 52%',
+          start: 'top 45%',
           end: 'bottom 45%',
-          onEnter: () => setActiveSection(id),
-          onEnterBack: () => setActiveSection(id)
+          onEnter: () => setActiveNav(id),
+          onEnterBack: () => setActiveNav(id)
         });
       });
     });
@@ -99,74 +99,79 @@ export default function App() {
     return () => ctx.revert();
   }, []);
 
-  const navigateToSection = (sectionId) => {
-    setActiveSection(sectionId);
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: motionPaused ? 'auto' : 'smooth', block: 'start' });
-    }
+  const scrollToSection = (id) => {
+    setActiveNav(id);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: motionPaused ? 'auto' : 'smooth', block: 'start' });
   };
 
-  const fallbackView = (
-    <StaticCircuitFallback activeSection={activeSection} onSelectSection={navigateToSection} />
-  );
-
   return (
-    <div className="pcb-dot-grid min-h-screen text-[#E8EDF5]">
+    <div className="crimson-vignette min-h-screen overflow-x-clip bg-[#050507] text-[#F4F4F6]">
       <a
         href="#hero-title"
-        className="fixed -top-24 left-4 z-50 rounded bg-[#FFB020] px-4 py-2 font-mono text-xs font-bold text-[#0A0E17] focus:top-4"
+        className="fixed -top-24 left-4 z-50 rounded-full bg-[#FF2A2A] px-4 py-2 font-mono text-xs font-bold text-white focus:top-4"
       >
         Skip to main content
       </a>
 
-      {/* Sticky Navigation */}
-      <header className="sticky top-0 z-40 border-b border-slate-800/90 bg-[#0A0E17]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <a href="#hero" onClick={() => setActiveSection('hero')} className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md border border-[#FFB020]/60 bg-[#141B2A] font-mono text-xs font-bold text-[#FFB020]">
-              SCB
-            </span>
-            <span className="font-display text-sm font-bold tracking-wide sm:text-base">
-              S Charan Babu
-            </span>
+      {/* Floating Top Pill Navbar (Matches Video Reference) */}
+      <header className="sticky top-0 z-40 px-3 pt-4 sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
+          <a
+            href="#home"
+            onClick={() => setActiveNav('home')}
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/75 px-3.5 py-1.5 backdrop-blur-md"
+          >
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FF2A2A]" aria-hidden="true" />
+            <span className="font-mono text-xs font-bold tracking-wider text-white">SCB</span>
           </a>
 
-          <nav aria-label="Primary circuit sections" className="hidden items-center gap-1.5 md:flex">
-            {CIRCUIT_NODES.map((node) => {
-              const active = activeSection === node.id;
+          <nav
+            aria-label="Primary sections"
+            className="flex items-center gap-0.5 rounded-full border border-white/15 bg-black/80 p-1 backdrop-blur-md sm:gap-1"
+          >
+            {NAV_ITEMS.map((item) => {
+              const active = activeNav === item.id;
               return (
                 <button
-                  key={node.id}
+                  key={item.id}
                   type="button"
-                  onClick={() => navigateToSection(node.id)}
+                  onClick={() => scrollToSection(item.id)}
                   aria-current={active ? 'location' : undefined}
-                  className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
-                    active
-                      ? 'border-[#FFB020] bg-[#FFB020]/15 text-[#FFB020]'
-                      : 'border-slate-700/70 bg-[#141B2A]/80 text-slate-300 hover:border-[#2DD4BF]/60 hover:text-[#E8EDF5]'
+                  className={`rounded-full px-2.5 py-1.5 text-[11px] font-medium transition-colors sm:px-4 sm:text-xs ${
+                    active ? 'bg-white text-black font-semibold' : 'text-slate-300 hover:text-white'
                   }`}
                 >
-                  {node.label}
+                  {item.label}
                 </button>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => setMotionPaused((prev) => !prev)}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-slate-700 bg-[#141B2A] px-2.5 py-1 font-mono text-xs text-[#2DD4BF] hover:border-[#2DD4BF]"
+              onClick={() => setCircuitOpen(true)}
+              className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-black/75 px-3 py-1.5 font-mono text-[11px] text-slate-200 backdrop-blur-md hover:border-[#FF2A2A] sm:inline-flex"
             >
-              {motionPaused ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}
-              <span>{motionPaused ? 'PLAY 3D' : 'PAUSE 3D'}</span>
+              <Cpu className="h-3.5 w-3.5 text-[#FF2A2A]" aria-hidden="true" />
+              <span>3D BOARD</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setMotionPaused((p) => !p)}
+              className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-white/15 bg-black/75 px-3 py-1.5 font-mono text-[11px] text-slate-200 backdrop-blur-md hover:border-[#FF2A2A]"
+            >
+              {motionPaused ? <Play className="h-3 w-3" aria-hidden="true" /> : <Pause className="h-3 w-3" aria-hidden="true" />}
+              <span>{motionPaused ? 'PLAY FX' : 'PAUSE FX'}</span>
+            </button>
+
             <a
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md bg-[#FFB020] px-3 py-1.5 text-xs font-semibold text-[#0A0E17] hover:brightness-110"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[#FF2A2A] px-3.5 py-1.5 text-xs font-semibold text-white hover:brightness-110"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Resume</span>
@@ -175,307 +180,416 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Split / Responsive Layout: Sticky 3D Circuit Board + Scrollable Hardware Sections */}
-      <main className="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 lg:grid lg:grid-cols-12 lg:gap-8">
-        {/* Left/Top Sticky 3D Isometric Circuit Board Canvas */}
-        <aside className="mb-8 lg:sticky lg:top-24 lg:col-span-5 lg:mb-0 lg:h-[calc(100vh-7.5rem)]">
-          <div className="hardware-card relative flex h-[340px] flex-col overflow-hidden rounded-xl sm:h-[400px] lg:h-full">
-            <div className="flex items-center justify-between border-b border-slate-800 bg-[#0A0E17]/80 px-4 py-2.5">
-              <span className="flex items-center gap-2 font-mono text-xs text-[#2DD4BF]">
-                <Cpu className="h-4 w-4 text-[#FFB020]" aria-hidden="true" />
-                <span>DEVELOPER CIRCUIT BOARD</span>
-              </span>
-              <span className="font-mono text-[11px] uppercase text-[#FFB020]">
-                NODE: {activeSection}
-              </span>
-            </div>
+      <main>
+        {/* 1. HERO: WIREFRAME BENTO + MULTIPLAYER CURSOR SWARM + MARQUEE */}
+        <section id="home" className="relative overflow-hidden pb-8 pt-8 sm:pt-10" aria-labelledby="hero-title">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#08080c]/90 p-4 sm:p-6">
+              {/* Giant Background Display Watermark */}
+              <div
+                aria-hidden="true"
+                className="font-condensed pointer-events-none select-none text-center text-[18vw] font-extrabold uppercase italic leading-[0.82] tracking-tight text-white/[0.04] sm:text-[138px]"
+              >
+                <span className="text-[#FF2A2A]/40">P</span>ORTFOLIO
+              </div>
 
-            <div className="relative flex-1">
-              {webglSupported ? (
-                <WebGLErrorBoundary fallback={fallbackView}>
-                  <Suspense fallback={fallbackView}>
-                    <CircuitScene
-                      activeSection={activeSection}
-                      onSelectSection={navigateToSection}
-                      reducedMotion={motionPaused}
-                      compact={isMobile}
-                    />
-                  </Suspense>
-                </WebGLErrorBoundary>
-              ) : (
-                fallbackView
-              )}
-            </div>
+              {/* Figma Wireframe Bento Grid Overlaid with Live Multiplayer Cursors */}
+              <div className="relative -mt-8 grid gap-3 sm:-mt-14 md:grid-cols-12">
+                <div className="wireframe-box relative rounded-lg p-5 md:col-span-7">
+                  <div className="mb-3 flex items-center justify-between font-mono text-[10px] text-slate-400">
+                    <span>FRAME_01 // IDENTITY</span>
+                    <span className="text-[#FF2A2A]">2026 BCA GRAD</span>
+                  </div>
+                  <h1
+                    id="hero-title"
+                    tabIndex={-1}
+                    className="font-condensed text-5xl font-extrabold uppercase tracking-tight text-white sm:text-7xl"
+                  >
+                    {PROFILE.name}
+                  </h1>
+                  <p className="mt-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#FF3B30] sm:text-sm">
+                    {PROFILE.focus}
+                  </p>
+                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                    I build full-stack, AI-powered, and pipeline-gated systems—from{' '}
+                    <span className="font-semibold text-[#FF3B30]">85%+ JUnit CI/CD gates</span> and{' '}
+                    <span className="font-semibold text-[#FF3B30]">sub-150ms Dockerized APIs</span> to{' '}
+                    <span className="font-semibold text-[#FF3B30]">+20% ML accuracy pipelines</span>.
+                  </p>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-[#0A0E17]/85 px-4 py-2 font-mono text-[11px] text-slate-400">
-              <span>Hover block to light cable · Click to jump</span>
-              <span className="text-[#2DD4BF]">SCB // 60FPS TARGET</span>
+                  <div className="mt-6 flex flex-wrap gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection('work')}
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#FF2A2A] px-5 py-2 text-xs font-semibold text-white hover:brightness-110"
+                    >
+                      <span>View Shipped Work</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <a
+                      href={PROFILE.resumeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/25 bg-black/60 px-5 py-2 text-xs font-semibold text-white hover:border-[#FF2A2A]"
+                    >
+                      <Download className="h-4 w-4" aria-hidden="true" />
+                      <span>Download Resume</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setEmailModalOpen(true)}
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/25 bg-black/60 px-5 py-2 text-xs font-semibold text-white hover:border-[#FF2A2A]"
+                    >
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                      <span>Email</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Right Wireframe Telemetry & Live Multiplayer Cursor Swarm Box */}
+                <div className="wireframe-box relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-lg p-5 md:col-span-5">
+                  <div className="relative z-10 flex items-center justify-between font-mono text-[10px] text-slate-400">
+                    <span>FRAME_02 // LIVE SWARM</span>
+                    <span className="text-[#2DD4BF]">INTERACTIVE</span>
+                  </div>
+                  <div className="relative my-3 h-44 w-full overflow-hidden rounded border border-white/10 bg-black/45">
+                    <CursorSwarmCanvas paused={motionPaused} />
+                  </div>
+                  <div className="relative z-10 grid grid-cols-2 gap-2.5">
+                    <div className="rounded border border-white/10 bg-black/60 px-3 py-2">
+                      <p className="font-mono text-[10px] text-slate-400">DEGREE</p>
+                      <p className="mt-0.5 font-display text-xs font-bold text-white sm:text-sm">BCA 8.22 CGPA</p>
+                    </div>
+                    <div className="rounded border border-white/10 bg-black/60 px-3 py-2">
+                      <p className="font-mono text-[10px] text-slate-400">INTERN RANK</p>
+                      <p className="mt-0.5 font-display text-xs font-bold text-[#FF3B30] sm:text-sm">TOP 5% · +20%</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </aside>
 
-        {/* Right/Main Content Stack */}
-        <div className="space-y-16 lg:col-span-7">
-          {/* 1. HERO */}
-          <section id="hero" className="hardware-card rounded-xl p-6 sm:p-8" aria-labelledby="hero-title">
-            <div className="mb-4 flex flex-wrap gap-2">
-              <span className="rounded border border-[#FFB020]/40 bg-[#FFB020]/10 px-2.5 py-1 font-mono text-xs text-[#FFB020]">
-                BCA GRADUATE 2026 // BENGALURU
-              </span>
-              <span className="rounded border border-[#2DD4BF]/40 bg-[#2DD4BF]/10 px-2.5 py-1 font-mono text-xs text-[#2DD4BF]">
-                SOFTWARE &amp; DATA ANALYTICS
-              </span>
+          {/* Scrolling Tech Marquee Strip (Matches Video Frame 1) */}
+          <div className="mt-6 overflow-hidden border-y border-white/15 bg-black/80 py-3">
+            <div className="marquee-track font-condensed text-base font-extrabold uppercase tracking-widest text-white">
+              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+                <span key={idx} className="inline-flex items-center gap-4">
+                  <span className="h-1.5 w-1.5 rotate-45 bg-[#FF2A2A]" aria-hidden="true" />
+                  <span>{item}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 2. ABOUT / BACKGROUND & PHILOSOPHY (Matches Video Frame 2) */}
+        <section id="about" className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="about-heading">
+          <div className="grid gap-10 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <p className="font-mono text-xs uppercase tracking-widest text-[#FF3B30]">01 // ABOUT</p>
+              <h2 id="about-heading" className="font-display mt-2 text-3xl font-bold text-white">
+                Background &amp; Philosophy
+              </h2>
+              <dl className="mt-6 space-y-3 border-t border-white/10 pt-4 text-xs">
+                <div className="flex justify-between gap-4 border-b border-white/10 pb-2">
+                  <dt className="font-mono text-slate-400">BASED IN</dt>
+                  <dd className="text-right font-medium text-white">{PROFILE.location}</dd>
+                </div>
+                <div className="flex justify-between gap-4 border-b border-white/10 pb-2">
+                  <dt className="font-mono text-slate-400">EDUCATION</dt>
+                  <dd className="text-right font-medium text-white">BCA · 8.22 CGPA</dd>
+                </div>
+                <div className="flex justify-between gap-4 border-b border-white/10 pb-2">
+                  <dt className="font-mono text-slate-400">LANGUAGES</dt>
+                  <dd className="text-right font-medium text-white">{PROFILE.languages}</dd>
+                </div>
+                <div className="flex justify-between gap-4 pb-1">
+                  <dt className="font-mono text-slate-400">TARGET</dt>
+                  <dd className="text-right font-medium text-[#FF3B30]">Infra · AI · Data · Support</dd>
+                </div>
+              </dl>
             </div>
 
-            <h1 id="hero-title" tabIndex={-1} className="text-4xl font-bold tracking-tight text-[#E8EDF5] sm:text-5xl">
-              {PROFILE.name}
-            </h1>
-            <p className="mt-3 font-display text-xl font-semibold text-[#FFB020] sm:text-2xl">
-              {PROFILE.headline}
-            </p>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              {PROFILE.subheadline}
-            </p>
+            <div className="md:col-span-8">
+              <p className="font-display text-2xl font-medium leading-snug text-white sm:text-3xl">
+                I build backend services, AI data pipelines, and automated CI/CD systems designed to survive{' '}
+                <span className="font-bold text-[#FF3B30]">strict 85%+ quality gates</span>,{' '}
+                <span className="font-bold text-[#FF3B30]">100+ concurrent requests</span>, and{' '}
+                <span className="font-bold text-[#FF3B30]">sub-150ms API latency</span>. From data preprocessing to
+                multi-stage Docker containers, I focus on reliability that makes production feel effortless.
+              </p>
+            </div>
+          </div>
+        </section>
 
-            <div className="mt-6 flex flex-wrap gap-3">
+        {/* 3. WORK / SHIPPED. (Matches Video Frame 3) */}
+        <section id="work" className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="work-heading">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2
+              id="work-heading"
+              className="font-condensed text-6xl font-extrabold uppercase italic leading-none tracking-tight text-[#FF2A2A] sm:text-7xl"
+            >
+              SHIPPED.
+            </h2>
+            <p className="max-w-sm text-right text-xs text-slate-400">
+              Production &amp; academic deployments—click any row to open problem, architecture, and verified results.
+            </p>
+          </div>
+
+          <div className="divide-y divide-white/15 border-y border-white/15">
+            {PROJECTS.map((project) => (
               <button
+                key={project.id}
                 type="button"
-                onClick={() => navigateToSection('projects')}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#FFB020] px-5 py-2.5 text-sm font-semibold text-[#0A0E17] hover:brightness-110"
+                onClick={() => setSelectedProject(project)}
+                className="group grid w-full items-center gap-4 px-2 py-6 text-left transition-colors hover:bg-white/[0.03] sm:grid-cols-12"
               >
-                <FolderGit2 className="h-4 w-4" aria-hidden="true" />
-                <span>View projects</span>
-              </button>
-              <a
-                href={PROFILE.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#2DD4BF]/50 bg-[#0A0E17] px-5 py-2.5 text-sm font-semibold text-[#E8EDF5] hover:border-[#2DD4BF] hover:text-[#2DD4BF]"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download resume</span>
-              </a>
-            </div>
-          </section>
+                <div className="sm:col-span-4">
+                  <span className="font-condensed block text-3xl font-extrabold uppercase italic tracking-wide text-white group-hover:text-[#FF2A2A] sm:text-4xl">
+                    {project.name}
+                  </span>
+                  {project.isPlaceholder && (
+                    <span className="font-mono text-[10px] text-[#FF8A80]">[PLACEHOLDER ENTRY]</span>
+                  )}
+                </div>
 
-          {/* 2. PROJECTS */}
-          <section id="projects" className="space-y-5" aria-labelledby="projects-heading">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="font-mono text-xs tracking-wider text-[#FFB020]">BLOCK 01 // HARDWARE DEVICES</p>
-                <h2 id="projects-heading" className="mt-1 text-2xl font-bold sm:text-3xl">
-                  Projects
-                </h2>
-              </div>
-              <span className="font-mono text-xs text-[#2DD4BF]">CLICK DEVICE TO INSPECT</span>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {PROJECTS.map((project) => (
-                <article
-                  key={project.id}
-                  className="hardware-card group flex flex-col rounded-xl p-5 transition-transform duration-150 hover:-translate-y-0.5"
-                >
-                  {/* 3D Matte Device Miniature Header */}
-                  <div className="mb-4 flex items-center justify-between rounded-lg border border-slate-700/70 bg-[#0A0E17] px-3 py-2.5 shadow-inner">
-                    <span className="font-mono text-[11px] text-[#2DD4BF]">{project.deviceTag.split(' // ')[0]}</span>
-                    <span
-                      className={`h-2.5 w-2.5 rounded-full ${
-                        project.isPlaceholder ? 'bg-[#FFB020]/70' : 'bg-[#2DD4BF]'
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <h3 className="text-lg font-bold text-[#E8EDF5]">{project.name}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-300">{project.summary}</p>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {project.techStack.slice(0, 4).map((t) => (
+                <div className="sm:col-span-6">
+                  <p className="text-sm text-slate-300">{project.summary}</p>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {project.techStack.slice(0, 5).map((tag) => (
                       <span
-                        key={t}
-                        className="rounded border border-slate-700 bg-[#0A0E17]/80 px-2 py-0.5 font-mono text-[11px] text-slate-300"
+                        key={tag}
+                        className="rounded border border-white/15 bg-black px-2 py-0.5 font-mono text-[11px] text-slate-300"
                       >
-                        {t}
+                        {tag}
                       </span>
                     ))}
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="mt-5 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-[#FFB020]/60 bg-[#FFB020]/10 px-4 py-2 text-xs font-semibold text-[#FFB020] hover:bg-[#FFB020] hover:text-[#0A0E17]"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Inspect Device</span>
-                  </button>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {/* 3. SKILLS (Keycap-Style Matte Hardware Tiles) */}
-          <section id="skills" className="space-y-5" aria-labelledby="skills-heading">
-            <div>
-              <p className="font-mono text-xs tracking-wider text-[#2DD4BF]">BLOCK 02 // KEYCAP MATRIX</p>
-              <h2 id="skills-heading" className="mt-1 text-2xl font-bold sm:text-3xl">
-                Skills
-              </h2>
-            </div>
-
-            <div className="space-y-4">
-              {SKILL_GROUPS.map((group) => (
-                <article key={group.title} className="hardware-card rounded-xl p-5">
-                  <h3 className="mb-3 font-mono text-xs uppercase tracking-wider text-[#FFB020]">
-                    {group.title}
-                  </h3>
-                  <ul className="flex flex-wrap gap-2.5">
-                    {group.items.map((item) => (
-                      <li
-                        key={item}
-                        className="keycap-tile inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3.5 py-2 font-mono text-xs font-medium text-[#E8EDF5]"
-                      >
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full ${
-                            group.accent === 'amber' ? 'bg-[#FFB020]' : 'bg-[#2DD4BF]'
-                          }`}
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {/* 4. EXPERIENCE */}
-          <section id="experience" className="space-y-5" aria-labelledby="experience-heading">
-            <div>
-              <p className="font-mono text-xs tracking-wider text-[#2DD4BF]">BLOCK 03 // EXECUTION LOG</p>
-              <h2 id="experience-heading" className="mt-1 text-2xl font-bold sm:text-3xl">
-                Experience
-              </h2>
-            </div>
-
-            <article className="hardware-card rounded-xl p-6">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-700/60 pb-4">
-                <div>
-                  <h3 className="text-xl font-bold text-[#E8EDF5]">{EXPERIENCE.role}</h3>
-                  <p className="mt-1 text-sm font-medium text-[#2DD4BF]">
-                    {EXPERIENCE.company} · {EXPERIENCE.location}
-                  </p>
                 </div>
-                <span className="rounded border border-[#FFB020]/50 bg-[#FFB020]/10 px-3 py-1 font-mono text-xs text-[#FFB020]">
-                  {EXPERIENCE.period}
-                </span>
+
+                <div className="flex items-baseline justify-between gap-2 sm:col-span-2 sm:flex-col sm:items-end">
+                  <span className="font-condensed text-3xl font-extrabold text-white">{project.metric}</span>
+                  <span className="font-mono text-[11px] text-slate-400">{project.metricLabel}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. IMPACT STAT + EXPERIENCE / CREDENTIAL TIMELINE (Matches Video Frame 4) */}
+        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="impact-heading">
+          <div className="grid items-start gap-10 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <p className="font-mono text-xs uppercase tracking-widest text-[#FF3B30]">03 // IMPACT &amp; TIMELINE</p>
+              <div className="font-condensed mt-2 text-7xl font-extrabold italic leading-none text-[#FF2A2A] sm:text-8xl">
+                +20%
               </div>
-
-              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-300">
-                {EXPERIENCE.highlights.map((bullet, idx) => (
-                  <li key={idx} className="flex gap-2.5">
-                    <Terminal className="mt-0.5 h-4 w-4 shrink-0 text-[#FFB020]" aria-hidden="true" />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </section>
-
-          {/* 5. EDUCATION */}
-          <section id="education" className="space-y-5" aria-labelledby="education-heading">
-            <div>
-              <p className="font-mono text-xs tracking-wider text-[#FFB020]">BLOCK 04 // CREDENTIALS</p>
-              <h2 id="education-heading" className="mt-1 text-2xl font-bold sm:text-3xl">
-                Education
-              </h2>
+              <p className="mt-3 max-w-xs text-sm text-slate-300">
+                Predictive model accuracy improvement achieved during AI Engineering internship at NH Networkers Home,
+                ranking in the <strong className="text-white">top 5%</strong> of engineering assessments.
+              </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              {EDUCATION.map((edu) => (
-                <article key={edu.degree} className="hardware-card rounded-xl p-5">
-                  <div className="mb-3 flex items-center justify-between">
-                    <GraduationCap className="h-5 w-5 text-[#FFB020]" aria-hidden="true" />
-                    <span className="font-mono text-xs text-[#2DD4BF]">{edu.period}</span>
+            <div className="divide-y divide-white/15 border-t border-white/15 md:col-span-7">
+              <h2 id="impact-heading" className="sr-only">
+                Experience and Education Timeline
+              </h2>
+              {MILESTONES.map((m) => (
+                <div key={m.title} className="flex items-center justify-between gap-4 py-4">
+                  <div>
+                    <h3 className="text-base font-semibold text-white">{m.title}</h3>
+                    <p className="mt-0.5 text-xs text-slate-400">{m.subtitle}</p>
                   </div>
-                  <h3 className="text-base font-bold text-[#E8EDF5]">{edu.degree}</h3>
-                  <p className="mt-1 text-sm text-slate-300">{edu.institution}</p>
-                  <p className="mt-3 font-mono text-xs font-semibold text-[#FFB020]">{edu.score}</p>
-                </article>
+                  <span className="font-condensed shrink-0 text-xl font-bold italic text-[#FF2A2A]">{m.date}</span>
+                </div>
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* 6. CONTACT */}
-          <section id="contact" className="space-y-5" aria-labelledby="contact-heading">
+        {/* 5. THE TOOLKIT. (Matches Video Frame 5) */}
+        <section id="skills" className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="skills-heading">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs tracking-wider text-[#2DD4BF]">BLOCK 05 // I/O INTERFACE</p>
-              <h2 id="contact-heading" className="mt-1 text-2xl font-bold sm:text-3xl">
-                Contact
+              <p className="font-mono text-xs uppercase tracking-widest text-slate-400">04 // CAPABILITIES</p>
+              <h2
+                id="skills-heading"
+                className="font-condensed mt-1 text-6xl font-extrabold uppercase italic leading-none tracking-tight text-[#FF2A2A] sm:text-7xl"
+              >
+                THE TOOLKIT.
               </h2>
             </div>
+            <p className="max-w-xs text-xs text-slate-400">
+              Verified backend, infrastructure, and AI/ML stack across production-style builds.
+            </p>
+          </div>
 
-            <article className="hardware-card rounded-xl p-6">
-              <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-3">
+            {TOOLKIT_CARDS.map((card) => (
+              <article
+                key={card.index}
+                className="wireframe-box flex flex-col justify-between rounded-xl border border-white/15 p-6 shadow-[0_0_24px_rgba(255,42,42,0.06)]"
+              >
+                <div>
+                  <span className="font-mono text-xs text-[#FF3B30]">{card.index}</span>
+                  <h3 className="mt-2 text-lg font-bold text-white">{card.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-400">{card.description}</p>
+                </div>
+
+                <ul className="mt-5 flex flex-wrap gap-1.5">
+                  {card.tags.map((t) => (
+                    <li
+                      key={t}
+                      className="rounded border border-white/15 bg-black/70 px-2.5 py-1 font-mono text-[11px] text-white"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 6. CLOSING CTA + 3D CURSOR SPHERE (Matches Video Frame 6) */}
+        <section id="contact" className="mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6" aria-labelledby="contact-heading">
+          <div className="grid items-center gap-8 rounded-2xl border border-white/15 bg-[#08080c]/90 p-6 sm:p-10 md:grid-cols-12">
+            <div className="md:col-span-6">
+              <p className="font-mono text-xs uppercase tracking-widest text-slate-400">05 // CONTACT</p>
+              <h2
+                id="contact-heading"
+                className="font-condensed mt-2 text-6xl font-extrabold uppercase italic leading-[0.88] tracking-tight sm:text-7xl"
+              >
+                <span className="block text-white">LET&apos;S BUILD</span>
+                <span className="block text-[#FF2A2A]">SOMETHING BOLD.</span>
+              </h2>
+              <p className="mt-4 max-w-md text-sm text-slate-300">
+                2026 BCA Graduate open to Infrastructure, Software Engineering, AI Engineering, Data Analytics, and
+                Technical Support roles in Bengaluru or remote.
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={() => setEmailModalOpen(true)}
-                  className="flex min-h-[72px] flex-col justify-center rounded-lg border border-[#FFB020]/50 bg-[#0A0E17] px-4 py-3 text-left hover:border-[#FFB020] hover:bg-[#FFB020]/10"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#FF2A2A] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110"
                 >
-                  <span className="flex items-center gap-2 font-mono text-xs text-[#FFB020]">
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                    <span>EMAIL</span>
-                  </span>
-                  <span className="mt-1 truncate text-sm font-medium text-[#E8EDF5]">
-                    {PROFILE.email}
-                  </span>
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span>Email Me</span>
                 </button>
-
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[72px] flex-col justify-center rounded-lg border border-slate-700 bg-[#0A0E17] px-4 py-3 hover:border-[#2DD4BF]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-black px-4 py-2.5 text-sm font-medium text-white hover:border-[#FF2A2A]"
                 >
-                  <span className="flex items-center gap-2 font-mono text-xs text-[#2DD4BF]">
-                    <Github className="h-4 w-4" aria-hidden="true" />
-                    <span>GITHUB</span>
-                  </span>
-                  <span className="mt-1 truncate text-sm font-medium text-[#E8EDF5]">
-                    {PROFILE.githubHandle}
-                  </span>
+                  <Github className="h-4 w-4" aria-hidden="true" />
+                  <span>GitHub</span>
                 </a>
-
                 <a
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[72px] flex-col justify-center rounded-lg border border-slate-700 bg-[#0A0E17] px-4 py-3 hover:border-[#2DD4BF]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-black px-4 py-2.5 text-sm font-medium text-white hover:border-[#FF2A2A]"
                 >
-                  <span className="flex items-center gap-2 font-mono text-xs text-[#2DD4BF]">
-                    <Linkedin className="h-4 w-4" aria-hidden="true" />
-                    <span>LINKEDIN</span>
-                  </span>
-                  <span className="mt-1 truncate text-sm font-medium text-[#E8EDF5]">
-                    {PROFILE.linkedinHandle}
-                  </span>
+                  <Linkedin className="h-4 w-4" aria-hidden="true" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={PROFILE.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-black px-4 py-2.5 text-sm font-medium text-white hover:border-[#FF2A2A]"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>Resume PDF</span>
                 </a>
               </div>
-            </article>
-          </section>
-        </div>
+            </div>
+
+            <div className="md:col-span-6">
+              <CursorSphere3D paused={motionPaused} />
+            </div>
+          </div>
+        </section>
       </main>
 
-      <footer className="border-t border-slate-800/80 bg-[#0A0E17] py-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 font-mono text-xs text-slate-400 sm:px-6">
-          <span>S CHARAN BABU // DEVELOPER CIRCUIT BOARD</span>
-          <span>REACT · THREE FIBER · GSAP · TAILWIND</span>
+      <footer className="border-t border-white/10 bg-[#050507] py-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 font-mono text-xs text-slate-400 sm:px-6">
+          <span>S CHARAN BABU // {PROFILE.email}</span>
+          <button
+            type="button"
+            onClick={() => setCircuitOpen(true)}
+            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#FF2A2A]"
+          >
+            <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Open 3D Circuit Board View</span>
+          </button>
         </div>
       </footer>
 
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
       <EmailModal isOpen={emailModalOpen} onClose={() => setEmailModalOpen(false)} />
+
+      {/* Optional Interactive 3D SCB Circuit Board Overlay */}
+      {circuitOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="3D Developer Circuit Board"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+        >
+          <div className="relative flex h-[82vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#FF2A2A]/50 bg-[#0A0E17]">
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
+              <span className="font-mono text-xs text-[#2DD4BF]">INTERACTIVE 3D SCB CIRCUIT BOARD</span>
+              <button
+                type="button"
+                onClick={() => setCircuitOpen(false)}
+                className="inline-flex items-center gap-1 rounded-full border border-white/20 px-3 py-1 font-mono text-xs text-white hover:border-[#FF2A2A]"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+                <span>CLOSE</span>
+              </button>
+            </div>
+            <div className="flex-1">
+              {webglSupported ? (
+                <WebGLErrorBoundary
+                  fallback={
+                    <StaticCircuitFallback
+                      activeSection="projects"
+                      onSelectSection={(id) => {
+                        setCircuitOpen(false);
+                        scrollToSection(id === 'projects' ? 'work' : id);
+                      }}
+                    />
+                  }
+                >
+                  <Suspense fallback={<div className="p-8 font-mono text-xs text-slate-400">Loading 3D scene...</div>}>
+                    <CircuitScene
+                      activeSection="hero"
+                      onSelectSection={(id) => {
+                        setCircuitOpen(false);
+                        scrollToSection(id === 'projects' ? 'work' : id);
+                      }}
+                      reducedMotion={motionPaused}
+                      compact={false}
+                    />
+                  </Suspense>
+                </WebGLErrorBoundary>
+              ) : (
+                <StaticCircuitFallback
+                  activeSection="projects"
+                  onSelectSection={(id) => {
+                    setCircuitOpen(false);
+                    scrollToSection(id === 'projects' ? 'work' : id);
+                  }}
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

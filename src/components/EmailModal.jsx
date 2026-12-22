@@ -4,7 +4,7 @@ import { PROFILE } from '../data/portfolioData';
 
 export default function EmailModal({ isOpen, onClose }) {
   const dialogRef = useRef(null);
-  const [subject, setSubject] = useState('Software Engineering / Data Analytics Opportunity');
+  const [subject, setSubject] = useState('Software Engineering / Data Analytics / Infra Opportunity');
   const [body, setBody] = useState('');
   const [copyFeedback, setCopyFeedback] = useState('');
 
@@ -71,12 +71,12 @@ export default function EmailModal({ isOpen, onClose }) {
       ref={dialogRef}
       closedby="any"
       aria-labelledby="email-modal-title"
-      className="hw-dialog w-[min(92vw,580px)] rounded-xl border border-[#2DD4BF]/50 bg-[#141B2A] p-0 text-[#E8EDF5] shadow-2xl"
+      className="hw-dialog w-[min(92vw,580px)] rounded-xl border border-[#FF2A2A]/50 bg-[#0d0d12] p-0 text-[#F4F4F6] shadow-2xl"
     >
-      <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-700/60 bg-[#141B2A]/95 px-6 py-4 backdrop-blur">
+      <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/10 bg-[#0d0d12]/95 px-6 py-4 backdrop-blur">
         <div>
-          <p className="font-mono text-xs tracking-wider text-[#2DD4BF]">DIRECT COMMS // EMAIL</p>
-          <h1 id="email-modal-title" className="mt-1 text-xl font-bold">
+          <p className="font-mono text-xs tracking-wider text-[#FF3B30]">DIRECT COMMS // EMAIL</p>
+          <h1 id="email-modal-title" className="font-condensed mt-1 text-2xl font-bold uppercase tracking-wide text-white">
             Message S Charan Babu
           </h1>
         </div>
@@ -85,7 +85,7 @@ export default function EmailModal({ isOpen, onClose }) {
             type="submit"
             autoFocus
             aria-label="Close email dialog"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-600 bg-[#0A0E17] px-3 py-1.5 font-mono text-xs text-[#E8EDF5] hover:border-[#FFB020]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/20 bg-black px-3.5 py-1.5 font-mono text-xs text-white hover:border-[#FF2A2A]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
             <span>ESC</span>
@@ -94,15 +94,15 @@ export default function EmailModal({ isOpen, onClose }) {
       </div>
 
       <div className="space-y-4 p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-700 bg-[#0A0E17] px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/15 bg-[#050507] px-4 py-2.5">
           <div className="text-sm">
-            <span className="mr-2 font-mono text-xs text-[#FFB020]">TO:</span>
+            <span className="mr-2 font-mono text-xs text-[#FF3B30]">TO:</span>
             <span className="font-medium">{PROFILE.email}</span>
           </div>
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex min-h-[34px] items-center gap-1.5 rounded border border-[#2DD4BF]/50 px-2.5 py-1 font-mono text-xs text-[#2DD4BF] hover:bg-[#2DD4BF]/10"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-white/20 px-3 py-1 font-mono text-xs text-white hover:border-[#FF2A2A]"
           >
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             <span>COPY</span>
@@ -116,7 +116,7 @@ export default function EmailModal({ isOpen, onClose }) {
 
         <div className="space-y-3">
           <div>
-            <label htmlFor="hw-email-subject" className="mb-1 block font-mono text-xs text-[#FFB020]">
+            <label htmlFor="hw-email-subject" className="mb-1 block font-mono text-xs text-[#FF3B30]">
               SUBJECT
             </label>
             <input
@@ -124,11 +124,11 @@ export default function EmailModal({ isOpen, onClose }) {
               type="text"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full rounded-lg border border-slate-700 bg-[#0A0E17] px-3.5 py-2 text-sm text-[#E8EDF5]"
+              className="w-full rounded-lg border border-white/15 bg-[#050507] px-3.5 py-2 text-sm text-white"
             />
           </div>
           <div>
-            <label htmlFor="hw-email-body" className="mb-1 block font-mono text-xs text-[#FFB020]">
+            <label htmlFor="hw-email-body" className="mb-1 block font-mono text-xs text-[#FF3B30]">
               MESSAGE
             </label>
             <textarea
@@ -136,8 +136,8 @@ export default function EmailModal({ isOpen, onClose }) {
               rows={4}
               value={body}
               onChange={(e) => setBody(e.target.value)}
-              placeholder="Hi Charan, we would like to discuss a software engineering or data analytics role..."
-              className="w-full rounded-lg border border-slate-700 bg-[#0A0E17] px-3.5 py-2 text-sm text-[#E8EDF5]"
+              placeholder="Hi Charan, we would like to discuss a software engineering, infrastructure, or data analytics role..."
+              className="w-full rounded-lg border border-white/15 bg-[#050507] px-3.5 py-2 text-sm text-white"
             />
           </div>
         </div>
@@ -147,7 +147,7 @@ export default function EmailModal({ isOpen, onClose }) {
             href={gmailHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#FFB020] px-4 py-2 text-sm font-semibold text-[#0A0E17] hover:brightness-110"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#FF2A2A] px-5 py-2 text-sm font-semibold text-white hover:brightness-110"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             <span>Open in Gmail Web</span>
@@ -156,13 +156,13 @@ export default function EmailModal({ isOpen, onClose }) {
             href={outlookHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-slate-600 bg-[#0A0E17] px-4 py-2 text-sm font-medium text-[#E8EDF5] hover:border-[#2DD4BF]"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/20 bg-[#050507] px-4 py-2 text-sm font-medium text-white hover:border-[#FF2A2A]"
           >
             <span>Outlook Web</span>
           </a>
           <a
             href={mailtoHref}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-slate-600 bg-[#0A0E17] px-4 py-2 text-sm font-medium text-[#E8EDF5] hover:border-[#2DD4BF]"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/20 bg-[#050507] px-4 py-2 text-sm font-medium text-white hover:border-[#FF2A2A]"
           >
             <span>Mail App</span>
           </a>
