@@ -8,9 +8,9 @@
   const TEMPLATE_STORAGE_KEY = 'portfolio-template';
 
   const TEMPLATE_NAMES = {
+    shonen: 'ACTIVE: CRIMSON ANIME',
     cyber: 'ACTIVE: CYBER MECHA HUD',
-    shonen: 'ACTIVE: SHONEN ARCADE UI',
-    system: 'ACTIVE: SYSTEM RPG WINDOW'
+    system: 'ACTIVE: ECLIPSE RPG WINDOW'
   };
 
   function getActiveTheme() {
@@ -48,7 +48,7 @@
   const templateStatus = document.getElementById('template-status');
 
   function applyTemplate(tpl) {
-    const valid = TEMPLATE_NAMES[tpl] ? tpl : 'cyber';
+    const valid = TEMPLATE_NAMES[tpl] ? tpl : 'shonen';
     document.documentElement.dataset.template = valid;
     templateButtons.forEach((btn) => {
       const selected = btn.dataset.templateChoice === valid;
@@ -60,7 +60,7 @@
     }
   }
 
-  applyTemplate(document.documentElement.dataset.template || 'cyber');
+  applyTemplate(document.documentElement.dataset.template || 'shonen');
 
   templateButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -82,6 +82,148 @@
       applyTemplate(event.newValue);
     }
   });
+
+  // =========================================================
+  // MOVING VISUALS CANVAS ENGINE (With WCAG Pause/Play Control)
+  // =========================================================
+  const canvas = document.getElementById('fx-canvas');
+  const motionBtn = document.getElementById('motion-toggle');
+  const motionLabel = document.getElementById('motion-label');
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let fxEnabled = !prefersReducedMotion;
+  let rafId = null;
+
+  function syncMotionUI() {
+    document.body.classList.toggle('fx-paused', !fxEnabled);
+    if (motionLabel) {
+      motionLabel.textContent = fxEnabled ? 'PAUSE FX' : 'PLAY FX';
+    }
+  }
+
+  if (canvas && canvas.getContext) {
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    const PARTICLE_COUNT = 48;
+    let width = 0;
+    let height = 0;
+    let mouseX = 0.5;
+    let mouseY = 0.35;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createParticle(randomY) {
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : height + 10,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -(0.35 + Math.random() * 0.9),
+        size: 1.4 + Math.random() * 2.6,
+        alpha: 0.25 + Math.random() * 0.55,
+        streak: 8 + Math.random() * 22
+      };
+    }
+
+    resizeCanvas();
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      particles.push(createParticle(true));
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('pointermove', (e) => {
+      if (width > 0 && height > 0) {
+        mouseX = e.clientX / width;
+        mouseY = e.clientY / height;
+      }
+    }, { passive: true });
+
+    function getAccentRgb() {
+      const tpl = document.documentElement.dataset.template;
+      const isLight = getActiveTheme() === 'light';
+      if (tpl === 'cyber') return isLight ? '0, 108, 133' : '0, 229, 255';
+      if (tpl === 'system') return isLight ? '156, 87, 0' : '255, 157, 26';
+      return isLight ? '189, 15, 48' : '255, 36, 66';
+    }
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, width, height);
+      const rgb = getAccentRgb();
+      const tpl = document.documentElement.dataset.template;
+
+      // Subtle mouse-reactive ambient aura
+      const glowX = mouseX * width;
+      const glowY = mouseY * height;
+      const grad = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, 320);
+      grad.addColorStop(0, `rgba(${rgb}, 0.10)`);
+      grad.addColorStop(1, `rgba(${rgb}, 0)`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.y < -30 || p.x < -30 || p.x > width + 30) {
+          particles[i] = createParticle(false);
+          continue;
+        }
+
+        if (tpl === 'shonen') {
+          // Rising anime battle embers + speed sparks
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - p.vx * 8, p.y + p.streak * 0.55);
+          ctx.strokeStyle = `rgba(${rgb}, ${p.alpha})`;
+          ctx.lineWidth = p.size * 0.8;
+          ctx.stroke();
+        } else if (tpl === 'cyber') {
+          // Vertical cyber data packets
+          ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
+          ctx.fillRect(p.x, p.y, p.size, p.size * 3.2);
+        } else {
+          // Glowing eclipse orbs
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
+          ctx.fill();
+        }
+      }
+
+      if (fxEnabled) {
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+    }
+
+    function startFx() {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (fxEnabled) {
+        rafId = window.requestAnimationFrame(drawFrame);
+      } else {
+        ctx.clearRect(0, 0, width, height);
+      }
+    }
+
+    syncMotionUI();
+    startFx();
+
+    if (motionBtn) {
+      motionBtn.addEventListener('click', () => {
+        fxEnabled = !fxEnabled;
+        syncMotionUI();
+        startFx();
+      });
+    }
+  } else {
+    syncMotionUI();
+  }
 
   // Mobile Stage Drawer Toggle
   const mobileBtn = document.getElementById('mobile-menu-btn');

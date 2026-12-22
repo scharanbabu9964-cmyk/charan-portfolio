@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-template="cyber">
+<html lang="en" data-template="shonen">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="S Charan Babu — Software Development Engineer (Infrastructure). Gaming & anime inspired CI/CD pipeline portfolio with selectable UX templates.">
+  <meta name="description" content="S Charan Babu — Software Development Engineer (Infrastructure). Dark anime & gaming inspired CI/CD pipeline portfolio with moving visuals and 3 selectable UX templates.">
   <meta name="color-scheme" content="dark">
   <script>
     (function () {
@@ -13,15 +13,15 @@
         var savedTheme = localStorage.getItem('portfolio-theme');
         var savedTpl = localStorage.getItem('portfolio-template');
         var theme = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : 'dark';
-        var tpl = (urlTpl === 'cyber' || urlTpl === 'shonen' || urlTpl === 'system')
+        var tpl = (urlTpl === 'shonen' || urlTpl === 'cyber' || urlTpl === 'system')
           ? urlTpl
-          : ((savedTpl === 'cyber' || savedTpl === 'shonen' || savedTpl === 'system') ? savedTpl : 'cyber');
+          : ((savedTpl === 'shonen' || savedTpl === 'cyber' || savedTpl === 'system') ? savedTpl : 'shonen');
         document.querySelector('meta[name="color-scheme"]').content = theme;
         document.documentElement.dataset.theme = theme;
         document.documentElement.dataset.template = tpl;
       } catch (e) {
         document.documentElement.dataset.theme = 'dark';
-        document.documentElement.dataset.template = 'cyber';
+        document.documentElement.dataset.template = 'shonen';
       }
     })();
   </script>
@@ -33,6 +33,9 @@
 </head>
 <body>
   <a href="#hero-title" class="skip-link">Skip to main content</a>
+
+  <!-- Real-Time Moving Visuals Particle / Energy Canvas -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="header-inner">
@@ -86,6 +89,9 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" id="motion-toggle" class="hud-icon-btn">
+          <span class="mono-tag" id="motion-label">PAUSE FX</span>
+        </button>
         <button type="button" id="theme-toggle" class="hud-icon-btn" aria-pressed="false" aria-label="Switch to light theme">
           <span class="mono-tag" id="theme-label">DARK HUD</span>
         </button>
@@ -98,22 +104,22 @@
     <!-- Template Switcher Bar -->
     <div class="template-bar">
       <div class="template-bar-inner">
-        <span class="mono-tag template-bar-label">UX TEMPLATE // CHOOSE STYLE:</span>
+        <span class="mono-tag template-bar-label">UX TEMPLATE // CHOOSE VISUAL STYLE:</span>
         <div class="template-switcher" role="group" aria-label="Choose portfolio visual template">
-          <button type="button" class="tpl-btn is-selected" data-template-choice="cyber" aria-pressed="true">
+          <button type="button" class="tpl-btn is-selected" data-template-choice="shonen" aria-pressed="true">
             <span class="mono-tag">01</span>
-            <span>Cyber Mecha</span>
+            <span>Crimson Anime</span>
           </button>
-          <button type="button" class="tpl-btn" data-template-choice="shonen" aria-pressed="false">
+          <button type="button" class="tpl-btn" data-template-choice="cyber" aria-pressed="false">
             <span class="mono-tag">02</span>
-            <span>Shonen Arcade</span>
+            <span>Cyber Mecha</span>
           </button>
           <button type="button" class="tpl-btn" data-template-choice="system" aria-pressed="false">
             <span class="mono-tag">03</span>
-            <span>System RPG</span>
+            <span>Eclipse RPG</span>
           </button>
         </div>
-        <span class="mono-tag template-active-hint" id="template-status" aria-live="polite">ACTIVE: CYBER MECHA HUD</span>
+        <span class="mono-tag template-active-hint" id="template-status" aria-live="polite">ACTIVE: CRIMSON ANIME</span>
       </div>
     </div>
 
@@ -133,20 +139,28 @@
   </header>
 
   <main id="top">
-    <!-- HERO -->
+    <!-- HERO WITH CINEMATIC MOVING ANIME BACKDROP -->
     <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="assets/aot-liberio.jpg" alt="" class="hero-bg-img bg-shonen" decoding="async">
+        <img src="assets/aot-clash.jpg" alt="" class="hero-bg-img bg-cyber" decoding="async">
+        <img src="assets/berserk-eclipse.jpg" alt="" class="hero-bg-img bg-system" decoding="async">
+        <div class="hero-scrim"></div>
+        <div class="hero-aura"></div>
+      </div>
+
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hud-eyebrow">
-            <span class="mono-tag badge-eyebrow">RUNNER // BENGALURU, INDIA</span>
-            <span class="mono-tag badge-eyebrow">CLASS // SDE INFRASTRUCTURE</span>
+            <span class="mono-tag badge-eyebrow">BCA GRADUATE // BENGALURU, INDIA</span>
+            <span class="mono-tag badge-eyebrow">8.2 / 10.0 GPA</span>
             <span class="mono-tag badge-eyebrow" aria-hidden="true">システム稼働中</span>
           </div>
 
           <h1 id="hero-title" tabindex="-1" class="hero-name">S Charan Babu</h1>
-          <p class="hero-role">Software Development Engineer (Infrastructure)</p>
+          <p class="hero-role">SDE (Infrastructure) · AI Engineer · Data Analyst · Technical Support Engineer</p>
           <p class="hero-value">
-            Building automated CI/CD pipelines, containerized backend services, and reliable data workflows with Java, Spring Boot, Python, Docker, and Kubernetes.
+            BCA Computer Science graduate building automated CI/CD pipelines, AI/ML data workflows, analytics dashboards, and resilient containerized backend systems with Python, Java, Docker, and Kubernetes.
           </p>
 
           <div class="hero-cta-row">
@@ -169,79 +183,63 @@
           </div>
         </div>
 
-        <aside class="hero-hud-card hud-frame" aria-label="Infrastructure Command Core and 30-Second Recruiter Telemetry">
+        <aside class="hero-hud-card hud-frame" aria-label="Live CI/CD Telemetry and 30-Second Recruiter Brief">
           <div class="hud-card-header">
             <span class="mono-tag">COMMAND CORE // 30S TELEMETRY</span>
             <span class="mono-tag accent-text">GATE: PASSING</span>
           </div>
 
-          <!-- Custom Gaming / Anime Cyber-Core Graphic -->
+          <!-- Live Animated Pipeline Conduit SVG -->
           <div class="hero-art-frame">
-            <svg class="hero-art-svg" viewBox="0 0 560 220" role="img" aria-labelledby="hero-art-title">
-              <title id="hero-art-title">Futuristic Cyber Infrastructure Reactor and CI/CD Pipeline Core</title>
+            <svg class="hero-art-svg" viewBox="0 0 560 155" role="img" aria-labelledby="hero-art-title">
+              <title id="hero-art-title">Animated CI/CD Pipeline Conduit from Source to Monitor</title>
               <defs>
-                <linearGradient id="coreGlow" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35"/>
-                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.03"/>
-                </linearGradient>
-                <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.1"/>
-                  <stop offset="50%" stop-color="var(--accent)" stop-opacity="0.9"/>
-                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.1"/>
-                </linearGradient>
+                <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
               </defs>
 
-              <!-- Perspective Isometric Grid Floor -->
-              <g stroke="var(--accent)" stroke-opacity="0.18" stroke-width="1">
-                <line x1="20" y1="185" x2="540" y2="185"/>
-                <line x1="60" y1="165" x2="500" y2="165"/>
-                <line x1="110" y1="145" x2="450" y2="145"/>
-                <line x1="140" y1="145" x2="60" y2="205"/>
-                <line x1="210" y1="145" x2="165" y2="205"/>
-                <line x1="280" y1="145" x2="280" y2="205"/>
-                <line x1="350" y1="145" x2="395" y2="205"/>
-                <line x1="420" y1="145" x2="500" y2="205"/>
+              <!-- Pipeline Track -->
+              <line x1="48" y1="62" x2="512" y2="62" stroke="var(--accent)" stroke-opacity="0.28" stroke-width="2"/>
+              <line x1="48" y1="62" x2="512" y2="62" class="pipeline-pulse-line" stroke="var(--accent)" stroke-width="2.5" filter="url(#neonGlow)"/>
+
+              <!-- 5 Pipeline Nodes -->
+              <g transform="translate(56, 62)">
+                <circle r="18" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="2"/>
+                <circle r="24" fill="none" stroke="var(--accent)" stroke-opacity="0.3" class="node-pulse"/>
+                <text y="4" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">01</text>
+                <text y="36" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="9">SOURCE</text>
               </g>
 
-              <!-- Outer Mecha Targeting Rings -->
-              <circle cx="280" cy="105" r="82" fill="none" stroke="var(--accent)" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="10 6"/>
-              <circle cx="280" cy="105" r="64" fill="url(#coreGlow)" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
-              <path d="M 190 105 L 210 105 M 350 105 L 370 105 M 280 18 L 280 34 M 280 176 L 280 192" stroke="var(--accent)" stroke-width="2"/>
-
-              <!-- Left Server Blade Cluster -->
-              <g transform="translate(44, 48)">
-                <polygon points="0,12 16,0 92,0 92,102 76,114 0,114" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-opacity="0.65" stroke-width="1.5"/>
-                <line x1="14" y1="26" x2="78" y2="26" stroke="var(--accent)" stroke-width="2" stroke-opacity="0.8"/>
-                <line x1="14" y1="44" x2="62" y2="44" stroke="var(--text-muted)" stroke-width="2"/>
-                <line x1="14" y1="62" x2="78" y2="62" stroke="var(--accent)" stroke-width="2" stroke-opacity="0.55"/>
-                <line x1="14" y1="80" x2="54" y2="80" stroke="var(--text-muted)" stroke-width="2"/>
-                <circle cx="72" cy="96" r="4" fill="var(--accent)"/>
-                <text x="14" y="100" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9">NODE_01</text>
+              <g transform="translate(168, 62)">
+                <circle r="18" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="2"/>
+                <text y="4" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">02</text>
+                <text y="36" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="9">BUILD</text>
               </g>
 
-              <!-- Right Container / K8s Cluster -->
-              <g transform="translate(424, 48)">
-                <polygon points="0,0 76,0 92,12 92,114 16,114 0,102" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-opacity="0.65" stroke-width="1.5"/>
-                <rect x="16" y="20" width="26" height="22" rx="2" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.2"/>
-                <rect x="50" y="20" width="26" height="22" rx="2" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.2"/>
-                <rect x="16" y="50" width="26" height="22" rx="2" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.2"/>
-                <rect x="50" y="50" width="26" height="22" rx="2" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.2"/>
-                <circle cx="20" cy="96" r="4" fill="var(--accent)"/>
-                <text x="32" y="100" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9">POD_GRID</text>
+              <g transform="translate(280, 62)">
+                <polygon points="0,-22 22,0 0,22 -22,0" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2"/>
+                <text y="4" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">85%</text>
+                <text y="36" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="9">TEST GATE</text>
               </g>
 
-              <!-- Energy Conduits -->
-              <path d="M 136 105 L 216 105" stroke="url(#beamGrad)" stroke-width="2.5"/>
-              <path d="M 344 105 L 424 105" stroke="url(#beamGrad)" stroke-width="2.5"/>
+              <g transform="translate(392, 62)">
+                <circle r="18" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="2"/>
+                <text y="4" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">04</text>
+                <text y="36" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="9">DEPLOY</text>
+              </g>
 
-              <!-- Center Hexagonal Anime Reactor Core -->
-              <polygon points="280,54 324,79 324,131 280,156 236,131 236,79" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="2.2"/>
-              <polygon points="280,68 312,86 312,124 280,142 248,124 248,86" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.2"/>
-              <text x="280" y="102" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">CI/CD</text>
-              <text x="280" y="118" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="9">CORE_85%+</text>
+              <g transform="translate(504, 62)">
+                <circle r="18" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/>
+                <text y="4" text-anchor="middle" fill="var(--accent-on-fill)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">05</text>
+                <text y="36" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">MONITOR</text>
+              </g>
 
-              <!-- Corner HUD Reticles -->
-              <path d="M 12 24 L 12 10 L 28 10 M 532 10 L 548 10 L 548 24 M 12 196 L 12 210 L 28 210 M 532 210 L 548 210 L 548 196" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-opacity="0.7"/>
+              <text x="280" y="132" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">JENKINS · GITLAB CI · DOCKER · KUBERNETES · AWS (EC2, S3)</text>
             </svg>
           </div>
 
@@ -502,25 +500,12 @@
           <!-- Deployment 1: SmartLot -->
           <article class="hud-frame deploy-card">
             <div class="deploy-art-wrap" aria-hidden="true">
-              <svg viewBox="0 0 360 140" class="deploy-art-svg">
-                <rect width="360" height="140" fill="var(--bg-elevated)"/>
-                <g stroke="var(--accent)" stroke-opacity="0.16">
-                  <line x1="0" y1="35" x2="360" y2="35"/>
-                  <line x1="0" y1="70" x2="360" y2="70"/>
-                  <line x1="0" y1="105" x2="360" y2="105"/>
-                  <line x1="90" y1="0" x2="90" y2="140"/>
-                  <line x1="180" y1="0" x2="180" y2="140"/>
-                  <line x1="270" y1="0" x2="270" y2="140"/>
-                </g>
-                <polygon points="32,102 88,42 204,42 148,102" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.5"/>
-                <rect x="68" y="56" width="32" height="16" rx="2" fill="var(--bg-surface)" stroke="var(--accent)"/>
-                <rect x="114" y="56" width="32" height="16" rx="2" fill="var(--accent)" fill-opacity="0.3" stroke="var(--accent)"/>
-                <rect x="92" y="78" width="32" height="16" rx="2" fill="var(--bg-surface)" stroke="var(--accent)"/>
-                <path d="M 204 70 L 238 70" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/>
-                <polygon points="240,42 326,42 336,52 336,98 240,98" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.6"/>
-                <text x="288" y="66" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">GATE: 85%+</text>
-                <text x="288" y="83" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="8.5">100+ REQS</text>
-              </svg>
+              <img src="assets/aot-clash.jpg" alt="" class="deploy-bg-img" loading="lazy" decoding="async">
+              <div class="deploy-art-scrim"></div>
+              <div class="deploy-art-overlay">
+                <span class="mono-tag overlay-badge">JENKINS + GITLAB CI</span>
+                <span class="mono-tag overlay-stat">85%+ JUNIT GATE</span>
+              </div>
             </div>
             <div class="deploy-top">
               <span class="mono-tag accent-text">DEPLOY #01 // CI/CD GATED</span>
@@ -559,21 +544,12 @@
           <!-- Deployment 2: VisionChef -->
           <article class="hud-frame deploy-card">
             <div class="deploy-art-wrap" aria-hidden="true">
-              <svg viewBox="0 0 360 140" class="deploy-art-svg">
-                <rect width="360" height="140" fill="var(--bg-elevated)"/>
-                <circle cx="180" cy="70" r="52" fill="none" stroke="var(--accent)" stroke-opacity="0.24" stroke-dasharray="6 4"/>
-                <polygon points="180,26 220,49 220,91 180,114 140,91 140,49" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.8"/>
-                <rect x="34" y="34" width="66" height="30" rx="3" fill="var(--bg-surface)" stroke="var(--accent)"/>
-                <text x="67" y="53" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9">REACT IMG</text>
-                <rect x="34" y="76" width="66" height="30" rx="3" fill="var(--bg-surface)" stroke="var(--accent)"/>
-                <text x="67" y="95" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9">NODE IMG</text>
-                <path d="M 100 49 L 140 62 M 100 91 L 140 78" stroke="var(--accent)" stroke-width="1.5"/>
-                <rect x="256" y="45" width="74" height="50" rx="3" fill="var(--bg-surface)" stroke="var(--accent)"/>
-                <text x="293" y="67" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">JWT+RBAC</text>
-                <text x="293" y="83" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="8.5">&lt;150ms</text>
-                <path d="M 220 70 L 256 70" stroke="var(--accent)" stroke-width="1.8"/>
-                <text x="180" y="74" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">DOCKER</text>
-              </svg>
+              <img src="assets/aot-liberio.jpg" alt="" class="deploy-bg-img" loading="lazy" decoding="async">
+              <div class="deploy-art-scrim"></div>
+              <div class="deploy-art-overlay">
+                <span class="mono-tag overlay-badge">MULTI-STAGE DOCKER</span>
+                <span class="mono-tag overlay-stat">SUB-150MS API</span>
+              </div>
             </div>
             <div class="deploy-top">
               <span class="mono-tag accent-text">DEPLOY #02 // CONTAINERIZED</span>
@@ -611,18 +587,12 @@
           <!-- Deployment 3: Capstone -->
           <article class="hud-frame deploy-card">
             <div class="deploy-art-wrap" aria-hidden="true">
-              <svg viewBox="0 0 360 140" class="deploy-art-svg">
-                <rect width="360" height="140" fill="var(--bg-elevated)"/>
-                <polygon points="84,32 124,70 84,108 44,70" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1.8"/>
-                <text x="84" y="74" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">-30%</text>
-                <path d="M 124 70 L 178 36 M 124 70 L 178 70 M 124 70 L 178 104" stroke="var(--accent)" stroke-width="1.6"/>
-                <rect x="180" y="22" width="144" height="24" rx="2" fill="var(--bg-surface)" stroke="var(--accent)"/>
-                <text x="252" y="38" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="9">WEB_APP_01 // PROD</text>
-                <rect x="180" y="58" width="144" height="24" rx="2" fill="var(--bg-surface)" stroke="var(--accent)"/>
-                <text x="252" y="74" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="9">WEB_APP_02 // PROD</text>
-                <rect x="180" y="94" width="144" height="24" rx="2" fill="var(--bg-surface)" stroke="var(--accent)"/>
-                <text x="252" y="110" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">BEST PROJECT AWARD</text>
-              </svg>
+              <img src="assets/berserk-eclipse.jpg" alt="" class="deploy-bg-img" loading="lazy" decoding="async">
+              <div class="deploy-art-scrim"></div>
+              <div class="deploy-art-overlay">
+                <span class="mono-tag overlay-badge">3 PROD WEB APPS</span>
+                <span class="mono-tag overlay-stat">-30% LATENCY</span>
+              </div>
             </div>
             <div class="deploy-top">
               <span class="mono-tag accent-text">DEPLOY #03 // BEST PROJECT</span>
@@ -710,7 +680,7 @@
         <div class="section-header">
           <p class="stage-kicker"><span class="mono-tag">STAGE 05 // MONITOR</span></p>
           <h2 id="contact-heading">Open Channel &amp; Direct Endpoints</h2>
-          <p class="section-lead">Available for Software Development Engineer (Infrastructure), Backend, and DevOps / Platform Engineering roles in Bengaluru or remote.</p>
+          <p class="section-lead">BCA Graduate (2026) open to Software Development Engineer (Infrastructure / Backend), AI Engineer, Data Analyst, and Technical Support / Cloud Operations roles in Bengaluru or remote.</p>
         </div>
 
         <div class="contact-grid">
@@ -759,7 +729,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="mono-tag">S CHARAN BABU // SDE (INFRASTRUCTURE)</p>
-      <p class="mono-tag">STATIC BUILD · 3 INTERACTIVE TEMPLATES · GITHUB PAGES</p>
+      <p class="mono-tag">MOVING VISUALS · 3 ANIME/GAMING TEMPLATES · GITHUB PAGES</p>
     </div>
   </footer>
 
