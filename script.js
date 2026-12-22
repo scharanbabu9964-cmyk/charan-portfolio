@@ -4,7 +4,14 @@
   const META_THEME = document.querySelector('meta[name="color-scheme"]');
   const THEME_TOGGLE = document.getElementById('theme-toggle');
   const THEME_LABEL = document.getElementById('theme-label');
-  const STORAGE_KEY = 'portfolio-theme';
+  const THEME_STORAGE_KEY = 'portfolio-theme';
+  const TEMPLATE_STORAGE_KEY = 'portfolio-template';
+
+  const TEMPLATE_NAMES = {
+    cyber: 'ACTIVE: CYBER MECHA HUD',
+    shonen: 'ACTIVE: SHONEN ARCADE UI',
+    system: 'ACTIVE: SYSTEM RPG WINDOW'
+  };
 
   function getActiveTheme() {
     return META_THEME && META_THEME.content === 'light' ? 'light' : 'dark';
@@ -29,16 +36,50 @@
       const nextTheme = getActiveTheme() === 'dark' ? 'light' : 'dark';
       applyTheme(nextTheme);
       try {
-        localStorage.setItem(STORAGE_KEY, nextTheme);
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
       } catch (e) {
-        // Ignore storage errors when blocked by browser privacy settings
+        // Ignore storage errors
       }
     });
   }
 
+  // Template Switcher (3 Distinct UX Templates)
+  const templateButtons = document.querySelectorAll('[data-template-choice]');
+  const templateStatus = document.getElementById('template-status');
+
+  function applyTemplate(tpl) {
+    const valid = TEMPLATE_NAMES[tpl] ? tpl : 'cyber';
+    document.documentElement.dataset.template = valid;
+    templateButtons.forEach((btn) => {
+      const selected = btn.dataset.templateChoice === valid;
+      btn.classList.toggle('is-selected', selected);
+      btn.setAttribute('aria-pressed', String(selected));
+    });
+    if (templateStatus) {
+      templateStatus.textContent = TEMPLATE_NAMES[valid];
+    }
+  }
+
+  applyTemplate(document.documentElement.dataset.template || 'cyber');
+
+  templateButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chosen = btn.dataset.templateChoice;
+      applyTemplate(chosen);
+      try {
+        localStorage.setItem(TEMPLATE_STORAGE_KEY, chosen);
+      } catch (e) {
+        // Ignore storage errors
+      }
+    });
+  });
+
   window.addEventListener('storage', (event) => {
-    if (event.key === STORAGE_KEY && (event.newValue === 'light' || event.newValue === 'dark')) {
+    if (event.key === THEME_STORAGE_KEY && (event.newValue === 'light' || event.newValue === 'dark')) {
       applyTheme(event.newValue);
+    }
+    if (event.key === TEMPLATE_STORAGE_KEY && TEMPLATE_NAMES[event.newValue]) {
+      applyTemplate(event.newValue);
     }
   });
 
@@ -102,20 +143,62 @@
     sections.forEach((sec) => observer.observe(sec));
   }
 
-  // Copy Email Helper
+  // Reliable Email Copy + Multi-Channel Composer Dialog
+  const EMAIL_ADDRESS = 'scharanbabu9964@gmail.com';
   const copyBtn = document.getElementById('copy-email-btn');
   const copyStatus = document.getElementById('copy-status');
-  if (copyBtn && copyStatus) {
-    copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.dataset.email || '';
-      try {
-        await navigator.clipboard.writeText(email);
-        copyStatus.textContent = 'COPIED: scharanbabu9964@gmail.com';
-      } catch (e) {
-        copyStatus.textContent = 'EMAIL: scharanbabu9964@gmail.com';
-      }
-    });
+  const emailDialog = document.getElementById('email-dialog');
+  const modalCopyBtn = document.getElementById('modal-copy-email');
+  const modalCopyStatus = document.getElementById('modal-copy-status');
+  const subjectInput = document.getElementById('email-subject');
+  const bodyInput = document.getElementById('email-body');
+  const gmailLink = document.getElementById('gmail-compose-link');
+  const outlookLink = document.getElementById('outlook-compose-link');
+  const mailtoLink = document.getElementById('mailto-compose-link');
+
+  async function copyEmailToClipboard(statusTarget) {
+    try {
+      await navigator.clipboard.writeText(EMAIL_ADDRESS);
+      if (statusTarget) statusTarget.textContent = `COPIED: ${EMAIL_ADDRESS}`;
+    } catch (e) {
+      if (statusTarget) statusTarget.textContent = `EMAIL: ${EMAIL_ADDRESS}`;
+    }
   }
+
+  function updateEmailLinks() {
+    const subject = encodeURIComponent((subjectInput && subjectInput.value) || 'SDE Infrastructure Opportunity');
+    const body = encodeURIComponent((bodyInput && bodyInput.value) || '');
+    if (gmailLink) {
+      gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ADDRESS}&su=${subject}&body=${body}`;
+    }
+    if (outlookLink) {
+      outlookLink.href = `https://outlook.live.com/mail/0/deeplink/compose?to=${EMAIL_ADDRESS}&subject=${subject}&body=${body}`;
+    }
+    if (mailtoLink) {
+      mailtoLink.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+    }
+  }
+
+  if (copyBtn && copyStatus) {
+    copyBtn.addEventListener('click', () => copyEmailToClipboard(copyStatus));
+  }
+
+  if (modalCopyBtn && modalCopyStatus) {
+    modalCopyBtn.addEventListener('click', () => copyEmailToClipboard(modalCopyStatus));
+  }
+
+  if (subjectInput) subjectInput.addEventListener('input', updateEmailLinks);
+  if (bodyInput) bodyInput.addEventListener('input', updateEmailLinks);
+  updateEmailLinks();
+
+  document.querySelectorAll('.open-email-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!emailDialog) return;
+      updateEmailLinks();
+      if (modalCopyStatus) modalCopyStatus.textContent = '';
+      emailDialog.showModal();
+    });
+  });
 
   // Case Study Data (Strictly from S Charan Babu's resume)
   const CASE_STUDIES = {
@@ -249,8 +332,7 @@
     }
   };
 
-  // Native <dialog> Case Study Modal
-  const dialog = document.getElementById('case-study-dialog');
+  const caseDialog = document.getElementById('case-study-dialog');
   const dialogTag = document.getElementById('dialog-project-tag');
   const dialogTitle = document.getElementById('dialog-project-title');
   const dialogProblem = document.getElementById('dialog-problem');
@@ -261,7 +343,7 @@
 
   function openCaseStudy(projectKey) {
     const data = CASE_STUDIES[projectKey];
-    if (!data || !dialog) return;
+    if (!data || !caseDialog) return;
 
     dialogTag.textContent = data.tag;
     dialogTitle.textContent = data.title;
@@ -278,7 +360,7 @@
       })
     );
 
-    dialog.showModal();
+    caseDialog.showModal();
   }
 
   document.querySelectorAll('.case-study-btn').forEach((btn) => {
@@ -287,26 +369,27 @@
     });
   });
 
-  if (dialog) {
-    dialog.addEventListener('close', () => {
-      dialog.returnValue = '';
+  // Shared dialog close + Safari light-dismiss fallback
+  [caseDialog, emailDialog].forEach((dlg) => {
+    if (!dlg) return;
+    dlg.addEventListener('close', () => {
+      dlg.returnValue = '';
     });
 
-    // Fallback light-dismiss for browsers without HTMLDialogElement closedBy support (e.g. Safari)
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       const isOutside = (e) => {
-        const r = dialog.getBoundingClientRect();
+        const r = dlg.getBoundingClientRect();
         return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
       };
       let pressedOutside = false;
-      dialog.addEventListener('pointerdown', (e) => {
+      dlg.addEventListener('pointerdown', (e) => {
         pressedOutside = isOutside(e);
       });
-      dialog.addEventListener('pointerup', (e) => {
+      dlg.addEventListener('pointerup', (e) => {
         if (pressedOutside && isOutside(e)) {
-          dialog.close();
+          dlg.close();
         }
       });
     }
-  }
+  });
 })();
