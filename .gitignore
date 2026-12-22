@@ -1,2 +1,6 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+
 # Keep private phone-numbered resume files local only
 resume/
