@@ -2,12 +2,12 @@
   color-scheme: light dark;
 
   /* =========================================================
-     TEMPLATE 01 DEFAULT: CRIMSON ANIME (Dark Obsidian + Red)
+     TEMPLATE 01 DEFAULT: CRIMSON CORE (Dark Obsidian + Red)
      ========================================================= */
-  --bg-canvas: #060609;
-  --bg-surface: #0e0c12;
-  --bg-elevated: #17131d;
-  --bg-chip: #201a28;
+  --bg-canvas: #050508;
+  --bg-surface: #0d0b11;
+  --bg-elevated: #16121c;
+  --bg-chip: #1f1927;
   --text-primary: #fbf6f8;
   --text-secondary: #d5c7d0;
   --text-muted: #9e8e98;
@@ -52,13 +52,13 @@
 }
 
 /* =========================================================
-   TEMPLATE 02: CYBER MECHA (Dark Obsidian + Electric Cyan)
+   TEMPLATE 02: CYBER TURBINE (Dark Obsidian + Electric Cyan)
    ========================================================= */
 :root[data-template="cyber"] {
   --font-display: "Space Grotesk", sans-serif;
-  --bg-canvas: #070b12;
-  --bg-surface: #0d1422;
-  --bg-elevated: #121c2e;
+  --bg-canvas: #060910;
+  --bg-surface: #0c1220;
+  --bg-elevated: #121b2e;
   --bg-chip: #162238;
   --text-primary: #eef4ff;
   --text-secondary: #b4c2db;
@@ -96,14 +96,14 @@
 }
 
 /* =========================================================
-   TEMPLATE 03: ECLIPSE RPG (Berserk / Solo Leveling Amber)
+   TEMPLATE 03: ECLIPSE STRIKE (Obsidian + Amber-Gold)
    ========================================================= */
 :root[data-template="system"] {
   --font-display: "Rajdhani", "Space Grotesk", sans-serif;
-  --bg-canvas: #080706;
-  --bg-surface: #12100d;
-  --bg-elevated: #1c1813;
-  --bg-chip: #252019;
+  --bg-canvas: #070605;
+  --bg-surface: #110f0c;
+  --bg-elevated: #1b1712;
+  --bg-chip: #251f18;
   --text-primary: #f8f3e8;
   --text-secondary: #d4cab4;
   --text-muted: #9e947d;
@@ -140,7 +140,6 @@
   --shadow-hud: 0 12px 28px rgba(26, 21, 11, 0.08);
 }
 
-/* Template-specific visual accents */
 :root[data-template="shonen"] .stage-kicker,
 :root[data-template="shonen"] .badge-eyebrow {
   transform: skewX(-8deg);
@@ -157,7 +156,7 @@
 }
 
 /* =========================================================
-   BASE LAYOUT & MOVING VISUALS
+   BASE LAYOUT & PROCEDURAL MOVING VISUALS
    ========================================================= */
 *,
 *::before,
@@ -189,7 +188,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Ambient Particle Canvas */
 .fx-canvas {
   position: fixed;
   inset: 0;
@@ -205,7 +203,6 @@ main,
   z-index: 2;
 }
 
-/* Accessible Focus Indicators */
 :where(a:any-link, button, input, textarea, summary, [tabindex]):focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
@@ -262,10 +259,9 @@ main,
   font-size: 0.92rem;
 }
 
-/* HUD Frames */
 .hud-frame {
   position: relative;
-  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -621,7 +617,7 @@ main,
   background: var(--accent);
   color: var(--accent-on-fill);
   border-color: var(--accent);
-  box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.35);
+  box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.4);
 }
 
 .btn-primary:hover {
@@ -639,7 +635,7 @@ main,
   background: var(--accent-dim);
 }
 
-/* Hero with Full-Bleed Anime Visual Backdrop */
+/* Hero with Full-Bleed Procedural Graphics Canvas */
 .hero-section {
   position: relative;
   overflow: hidden;
@@ -647,68 +643,23 @@ main,
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.hero-backdrop {
+.hero-fx-canvas {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
   pointer-events: none;
-}
-
-.hero-bg-img {
-  display: none;
-  position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
-  object-fit: cover;
-  object-position: center 25%;
-  opacity: 0.42;
-  filter: saturate(1.15) contrast(1.08);
-}
-
-:root[data-template="shonen"] .hero-bg-img.bg-shonen {
-  display: block;
-}
-
-:root[data-template="cyber"] .hero-bg-img.bg-cyber {
-  display: block;
-}
-
-:root[data-template="system"] .hero-bg-img.bg-system {
-  display: block;
-}
-
-:root:has(> head > meta[name="color-scheme"][content="light"]) .hero-bg-img {
-  opacity: 0.14;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  body:not(.fx-paused) .hero-bg-img {
-    animation: heroKenBurns 22s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes heroKenBurns {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  100% {
-    transform: scale(1.07) translate3d(-1.5%, -1%, 0);
-  }
 }
 
 .hero-scrim {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
   background:
-    linear-gradient(95deg, var(--bg-canvas) 24%, color-mix(in srgb, var(--bg-canvas) 72%, transparent) 62%, color-mix(in srgb, var(--bg-canvas) 86%, transparent) 100%),
-    linear-gradient(180deg, transparent 55%, var(--bg-canvas) 100%);
-}
-
-.hero-aura {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 72% 35%, rgba(var(--accent-rgb), 0.22), transparent 52%);
+    linear-gradient(95deg, var(--bg-canvas) 18%, color-mix(in srgb, var(--bg-canvas) 55%, transparent) 58%, transparent 100%),
+    linear-gradient(180deg, transparent 65%, var(--bg-canvas) 100%);
 }
 
 .hero-grid {
@@ -746,7 +697,7 @@ main,
 .hero-role {
   margin: 0 0 0.9rem;
   font-family: var(--font-mono);
-  font-size: clamp(0.95rem, 2vw, 1.14rem);
+  font-size: clamp(0.92rem, 1.9vw, 1.1rem);
   color: var(--accent);
   font-weight: 700;
 }
@@ -811,6 +762,16 @@ main,
   body:not(.fx-paused) .node-pulse {
     animation: ringPulse 2.4s ease-out infinite;
   }
+  body:not(.fx-paused) .art-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: slowSpin 18s linear infinite;
+  }
+  body:not(.fx-paused) .art-spin-rev {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: slowSpin 24s linear infinite reverse;
+  }
 }
 
 @keyframes pulseFlow {
@@ -827,6 +788,12 @@ main,
   100% {
     transform: scale(1.32);
     opacity: 0;
+  }
+}
+
+@keyframes slowSpin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -1086,7 +1053,7 @@ main,
   border-radius: var(--radius-sm);
 }
 
-/* Deployments (Projects) with Cinematic Visual Headers */
+/* Deployments (Projects) with Original Sculptural SVG Art */
 .deployments-grid {
   display: grid;
   gap: 1.25rem;
@@ -1105,31 +1072,20 @@ main,
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background: var(--bg-elevated);
+  background: var(--bg-canvas);
 }
 
-.deploy-bg-img {
-  position: absolute;
-  inset: 0;
+.deploy-art-svg {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  filter: contrast(1.12) saturate(1.1);
   transition: transform 360ms ease;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  body:not(.fx-paused) .deploy-card:hover .deploy-bg-img {
-    transform: scale(1.06);
+  body:not(.fx-paused) .deploy-card:hover .deploy-art-svg {
+    transform: scale(1.04);
   }
-}
-
-.deploy-art-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(6, 6, 10, 0.25) 0%, rgba(6, 6, 10, 0.85) 100%),
-    linear-gradient(135deg, rgba(var(--accent-rgb), 0.25), transparent 60%);
 }
 
 .deploy-art-overlay {

@@ -8,9 +8,9 @@
   const TEMPLATE_STORAGE_KEY = 'portfolio-template';
 
   const TEMPLATE_NAMES = {
-    shonen: 'ACTIVE: CRIMSON ANIME',
-    cyber: 'ACTIVE: CYBER MECHA HUD',
-    system: 'ACTIVE: ECLIPSE RPG WINDOW'
+    shonen: 'ACTIVE: CRIMSON CORE',
+    cyber: 'ACTIVE: CYBER TURBINE',
+    system: 'ACTIVE: ECLIPSE STRIKE'
   };
 
   function getActiveTheme() {
@@ -84,15 +84,19 @@
   });
 
   // =========================================================
-  // MOVING VISUALS CANVAS ENGINE (With WCAG Pause/Play Control)
+  // PROCEDURAL GRAPHICS & MOVING VISUALS ENGINE
   // =========================================================
-  const canvas = document.getElementById('fx-canvas');
+  const fxCanvas = document.getElementById('fx-canvas');
+  const heroCanvas = document.getElementById('hero-fx-canvas');
   const motionBtn = document.getElementById('motion-toggle');
   const motionLabel = document.getElementById('motion-label');
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let fxEnabled = !prefersReducedMotion;
   let rafId = null;
+  let tick = 0;
+  let mouseX = 0.65;
+  let mouseY = 0.42;
 
   function syncMotionUI() {
     document.body.classList.toggle('fx-paused', !fxEnabled);
@@ -101,99 +105,238 @@
     }
   }
 
-  if (canvas && canvas.getContext) {
-    const ctx = canvas.getContext('2d');
-    const particles = [];
-    const PARTICLE_COUNT = 48;
-    let width = 0;
-    let height = 0;
-    let mouseX = 0.5;
-    let mouseY = 0.35;
-
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function createParticle(randomY) {
+  function getPalette() {
+    const tpl = document.documentElement.dataset.template;
+    const isLight = getActiveTheme() === 'light';
+    if (tpl === 'cyber') {
       return {
-        x: Math.random() * width,
-        y: randomY ? Math.random() * height : height + 10,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: -(0.35 + Math.random() * 0.9),
-        size: 1.4 + Math.random() * 2.6,
-        alpha: 0.25 + Math.random() * 0.55,
-        streak: 8 + Math.random() * 22
+        rgb: isLight ? '0, 108, 133' : '0, 229, 255',
+        secRgb: isLight ? '189, 15, 48' : '255, 42, 109',
+        voidColor: isLight ? '#dbeafe' : '#050811'
       };
     }
+    if (tpl === 'system') {
+      return {
+        rgb: isLight ? '156, 87, 0' : '255, 157, 26',
+        secRgb: isLight ? '189, 15, 48' : '255, 48, 64',
+        voidColor: isLight ? '#f3ead8' : '#050403'
+      };
+    }
+    return {
+      rgb: isLight ? '189, 15, 48' : '255, 36, 66',
+      secRgb: isLight ? '0, 108, 133' : '0, 210, 255',
+      voidColor: isLight ? '#f2dce1' : '#040306'
+    };
+  }
 
-    resizeCanvas();
+  // Hero Sculptural Graphics Renderer (Procedural Tendrils, Eclipse Corona, Cyber Turbine, Spotlights)
+  let heroW = 0;
+  let heroH = 0;
+  let heroCtx = heroCanvas && heroCanvas.getContext ? heroCanvas.getContext('2d') : null;
+
+  function resizeHeroCanvas() {
+    if (!heroCanvas || !heroCtx) return;
+    const rect = heroCanvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    heroW = rect.width;
+    heroH = rect.height;
+    heroCanvas.width = Math.floor(heroW * dpr);
+    heroCanvas.height = Math.floor(heroH * dpr);
+    heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawHeroGraphic(t) {
+    if (!heroCtx || heroW <= 0 || heroH <= 0) return;
+    const ctx = heroCtx;
+    const pal = getPalette();
+    const tpl = document.documentElement.dataset.template;
+    const isLight = getActiveTheme() === 'light';
+    const alphaScale = isLight ? 0.38 : 1;
+
+    ctx.clearRect(0, 0, heroW, heroH);
+
+    const cx = heroW * (heroW > 900 ? 0.72 : 0.54) + (mouseX - 0.5) * 28;
+    const cy = heroH * 0.48 + (mouseY - 0.5) * 20;
+    const baseR = Math.min(heroW, heroH) * 0.24;
+
+    // 1. Deep Atmospheric Corona Bloom
+    const aura = ctx.createRadialGradient(cx, cy, baseR * 0.2, cx, cy, baseR * 2.5);
+    aura.addColorStop(0, `rgba(${pal.rgb}, ${0.42 * alphaScale})`);
+    aura.addColorStop(0.45, `rgba(${pal.rgb}, ${0.14 * alphaScale})`);
+    aura.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, heroW, heroH);
+
+    // 2. Sculptural Cyber-Organic Sweeping Ribbons / Energy Tendrils
+    const ribbonCount = 7;
+    for (let i = 0; i < ribbonCount; i++) {
+      const phase = t * 0.014 + i * 0.85;
+      const spread = (i - 3) * (heroH * 0.09);
+      const startX = cx - baseR * 2.4;
+      const endX = heroW + 40;
+      const cp1y = cy + spread + Math.sin(phase) * 48;
+      const cp2y = cy - spread * 0.8 + Math.cos(phase * 1.2) * 52;
+
+      ctx.beginPath();
+      ctx.moveTo(startX, cy + spread * 1.4);
+      ctx.bezierCurveTo(cx - baseR * 0.6, cp1y, cx + baseR * 0.7, cp2y, endX, cy + spread * 0.7);
+      ctx.strokeStyle = i % 3 === 0
+        ? `rgba(${pal.secRgb}, ${(0.22 + (i % 2) * 0.14) * alphaScale})`
+        : `rgba(${pal.rgb}, ${(0.24 + (i % 3) * 0.14) * alphaScale})`;
+      ctx.lineWidth = i === 3 ? 3.2 : 1.6;
+      ctx.stroke();
+    }
+
+    // 3. Template-Specific Centerpiece Focal Sculpture
+    if (tpl === 'cyber') {
+      // Cyber Biomechanical Turbine Core
+      for (let ring = 0; ring < 3; ring++) {
+        const r = baseR * (0.65 + ring * 0.36);
+        const angleOffset = t * (ring % 2 === 0 ? 0.012 : -0.009);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angleOffset);
+        ctx.beginPath();
+        ctx.setLineDash([18, 12]);
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${pal.rgb}, ${(0.65 - ring * 0.16) * alphaScale})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseR * 0.42, 0, Math.PI * 2);
+      ctx.fillStyle = pal.voidColor;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(${pal.rgb}, ${0.85 * alphaScale})`;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    } else if (tpl === 'system') {
+      // Volumetric Diagonal Spotlights + Winged Eclipse Core
+      for (let s = -1; s <= 1; s++) {
+        const beamX = cx + s * baseR * 1.15;
+        ctx.beginPath();
+        ctx.moveTo(beamX - 24, 0);
+        ctx.lineTo(beamX + 24, 0);
+        ctx.lineTo(cx + s * 60 + Math.sin(t * 0.015 + s) * 24, heroH);
+        ctx.lineTo(cx + s * 60 - 70, heroH);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(${pal.rgb}, ${0.07 * alphaScale})`;
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseR * 0.72, 0, Math.PI * 2);
+      ctx.fillStyle = pal.voidColor;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(${pal.rgb}, ${0.9 * alphaScale})`;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    } else {
+      // Crimson Core: Blazing Eclipse Sphere + Anime Speed-Lines
+      for (let k = 0; k < 14; k++) {
+        const ang = (k / 14) * Math.PI * 2 + t * 0.004;
+        const inner = baseR * 0.92;
+        const outer = baseR * (1.35 + (k % 3) * 0.32);
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * inner, cy + Math.sin(ang) * inner);
+        ctx.lineTo(cx + Math.cos(ang) * outer, cy + Math.sin(ang) * outer);
+        ctx.strokeStyle = `rgba(${pal.rgb}, ${(0.35 + (k % 2) * 0.25) * alphaScale})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseR * 0.78, 0, Math.PI * 2);
+      ctx.fillStyle = pal.voidColor;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(${pal.rgb}, ${0.92 * alphaScale})`;
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+    }
+  }
+
+  // Ambient Viewport Particle Canvas
+  let fxW = 0;
+  let fxH = 0;
+  const fxCtx = fxCanvas && fxCanvas.getContext ? fxCanvas.getContext('2d') : null;
+  const particles = [];
+  const PARTICLE_COUNT = 44;
+
+  function resizeFxCanvas() {
+    if (!fxCanvas || !fxCtx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fxW = window.innerWidth;
+    fxH = window.innerHeight;
+    fxCanvas.width = Math.floor(fxW * dpr);
+    fxCanvas.height = Math.floor(fxH * dpr);
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function createParticle(randomY) {
+    return {
+      x: Math.random() * (fxW || 1200),
+      y: randomY ? Math.random() * (fxH || 800) : (fxH || 800) + 12,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: -(0.35 + Math.random() * 0.9),
+      size: 1.4 + Math.random() * 2.4,
+      alpha: 0.22 + Math.random() * 0.52,
+      streak: 8 + Math.random() * 20
+    };
+  }
+
+  if (fxCtx || heroCtx) {
+    resizeFxCanvas();
+    resizeHeroCanvas();
     for (let i = 0; i < PARTICLE_COUNT; i++) {
       particles.push(createParticle(true));
     }
 
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', () => {
+      resizeFxCanvas();
+      resizeHeroCanvas();
+      if (!fxEnabled) drawHeroGraphic(tick);
+    });
+
     window.addEventListener('pointermove', (e) => {
-      if (width > 0 && height > 0) {
-        mouseX = e.clientX / width;
-        mouseY = e.clientY / height;
+      if (fxW > 0 && fxH > 0) {
+        mouseX = e.clientX / fxW;
+        mouseY = e.clientY / fxH;
       }
     }, { passive: true });
 
-    function getAccentRgb() {
-      const tpl = document.documentElement.dataset.template;
-      const isLight = getActiveTheme() === 'light';
-      if (tpl === 'cyber') return isLight ? '0, 108, 133' : '0, 229, 255';
-      if (tpl === 'system') return isLight ? '156, 87, 0' : '255, 157, 26';
-      return isLight ? '189, 15, 48' : '255, 36, 66';
-    }
-
     function drawFrame() {
-      ctx.clearRect(0, 0, width, height);
-      const rgb = getAccentRgb();
-      const tpl = document.documentElement.dataset.template;
+      tick += 1;
+      drawHeroGraphic(tick);
 
-      // Subtle mouse-reactive ambient aura
-      const glowX = mouseX * width;
-      const glowY = mouseY * height;
-      const grad = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, 320);
-      grad.addColorStop(0, `rgba(${rgb}, 0.10)`);
-      grad.addColorStop(1, `rgba(${rgb}, 0)`);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
+      if (fxCtx) {
+        fxCtx.clearRect(0, 0, fxW, fxH);
+        const pal = getPalette();
+        const tpl = document.documentElement.dataset.template;
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -30 || p.x < -30 || p.x > fxW + 30) {
+            particles[i] = createParticle(false);
+            continue;
+          }
 
-        if (p.y < -30 || p.x < -30 || p.x > width + 30) {
-          particles[i] = createParticle(false);
-          continue;
-        }
-
-        if (tpl === 'shonen') {
-          // Rising anime battle embers + speed sparks
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p.x - p.vx * 8, p.y + p.streak * 0.55);
-          ctx.strokeStyle = `rgba(${rgb}, ${p.alpha})`;
-          ctx.lineWidth = p.size * 0.8;
-          ctx.stroke();
-        } else if (tpl === 'cyber') {
-          // Vertical cyber data packets
-          ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
-          ctx.fillRect(p.x, p.y, p.size, p.size * 3.2);
-        } else {
-          // Glowing eclipse orbs
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
-          ctx.fill();
+          if (tpl === 'shonen') {
+            fxCtx.beginPath();
+            fxCtx.moveTo(p.x, p.y);
+            fxCtx.lineTo(p.x - p.vx * 8, p.y + p.streak * 0.55);
+            fxCtx.strokeStyle = `rgba(${pal.rgb}, ${p.alpha})`;
+            fxCtx.lineWidth = p.size * 0.8;
+            fxCtx.stroke();
+          } else if (tpl === 'cyber') {
+            fxCtx.fillStyle = `rgba(${pal.rgb}, ${p.alpha})`;
+            fxCtx.fillRect(p.x, p.y, p.size, p.size * 3.2);
+          } else {
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            fxCtx.fillStyle = `rgba(${pal.rgb}, ${p.alpha})`;
+            fxCtx.fill();
+          }
         }
       }
 
@@ -204,10 +347,11 @@
 
     function startFx() {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      drawHeroGraphic(tick);
       if (fxEnabled) {
         rafId = window.requestAnimationFrame(drawFrame);
-      } else {
-        ctx.clearRect(0, 0, width, height);
+      } else if (fxCtx) {
+        fxCtx.clearRect(0, 0, fxW, fxH);
       }
     }
 
@@ -221,6 +365,10 @@
         startFx();
       });
     }
+
+    // Re-draw static hero graphic immediately on theme or template change when paused
+    templateButtons.forEach((btn) => btn.addEventListener('click', () => { if (!fxEnabled) drawHeroGraphic(tick); }));
+    if (THEME_TOGGLE) THEME_TOGGLE.addEventListener('click', () => { if (!fxEnabled) drawHeroGraphic(tick); });
   } else {
     syncMotionUI();
   }
@@ -511,7 +659,6 @@
     });
   });
 
-  // Shared dialog close + Safari light-dismiss fallback
   [caseDialog, emailDialog].forEach((dlg) => {
     if (!dlg) return;
     dlg.addEventListener('close', () => {
